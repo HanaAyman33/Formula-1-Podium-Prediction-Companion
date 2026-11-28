@@ -131,7 +131,7 @@ def prerace_features(race_id, driver_id, constructor_id, grid, quali_pos=None, q
     q = t["qualifying"]
     q = q[~((q["raceId"].astype(int) == race_id) & (q["driverId"].astype(int) == driver_id))]
     if quali_pos is not None:
-        nan = lambda v: np.nan if v is None else v
+        nan = lambda v: np.nan if v is None or pd.isna(v) else v      # pd.NA (knocked out in Q1/Q2) must become NaN too
         q = pd.concat([q, pd.DataFrame([dict(raceId=race_id, driverId=driver_id, position=quali_pos,
                                              q1=nan(q1), q2=nan(q2), q3=nan(q3))])], ignore_index=True)
     t["qualifying"] = q

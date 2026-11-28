@@ -1,0 +1,289 @@
+{
+ "run_at": "2026-11-28 20:10:52",
+ "model_guard": {
+  "ok": true,
+  "max_diff_vs_saved_predictions": 3.3306690738754696e-16
+ },
+ "cases": [
+  {
+   "id": "PR-01",
+   "mode": "stored",
+   "why": "pole position in the dominant car",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true,
+    "matches_expected_class": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 830,
+   "constructor_id": 9,
+   "race_id": 1098,
+   "probability": 0.953,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "podium",
+   "actual_finish": 1,
+   "top_positive": [
+    "grid_clean",
+    "team_best_grid",
+    "drv_podium_rate_w10"
+   ],
+   "top_negative": [
+    "q1_gap_pct",
+    "con_pts_share_prev",
+    "drv_pts_share_prev"
+   ],
+   "missing_features": [
+    "drv_champ_pos_prev",
+    "con_champ_pos_prev"
+   ]
+  },
+  {
+   "id": "PR-02",
+   "mode": "stored",
+   "why": "pole position, strong early-season form",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true,
+    "matches_expected_class": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 844,
+   "constructor_id": 6,
+   "race_id": 1074,
+   "probability": 0.8204,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "podium",
+   "actual_finish": 1,
+   "top_positive": [
+    "grid_clean",
+    "team_best_grid",
+    "quali_pos"
+   ],
+   "top_negative": [
+    "q1_gap_pct",
+    "drv_podium_rate_w10",
+    "con_pts_share_prev"
+   ],
+   "missing_features": [
+    "drv_champ_pos_prev",
+    "con_champ_pos_prev"
+   ]
+  },
+  {
+   "id": "PR-03",
+   "mode": "stored",
+   "why": "front row, dominant team, record at the circuit",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true,
+    "matches_expected_class": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 1,
+   "constructor_id": 131,
+   "race_id": 1019,
+   "probability": 0.9751,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "podium",
+   "actual_finish": 1,
+   "top_positive": [
+    "grid_clean",
+    "team_best_grid",
+    "team_podium_rate_w10"
+   ],
+   "top_negative": [
+    "q1_gap_pct",
+    "age",
+    "home_race"
+   ],
+   "missing_features": []
+  },
+  {
+   "id": "PR-04",
+   "mode": "stored",
+   "why": "debutant in the slowest car, back of the grid",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true,
+    "matches_expected_class": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 853,
+   "constructor_id": 210,
+   "race_id": 1052,
+   "probability": 0.0119,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "not podium",
+   "actual_finish": 20,
+   "top_positive": [
+    "q1_gap_pct",
+    "season_progress",
+    "age"
+   ],
+   "top_negative": [
+    "grid_clean",
+    "team_best_grid",
+    "quali_pos"
+   ],
+   "missing_features": [
+    "drv_podium_rate_w10",
+    "drv_finish_rel_w10",
+    "drv_career_podium_rate",
+    "drv_champ_pos_prev",
+    "con_champ_pos_prev"
+   ]
+  },
+  {
+   "id": "PR-05",
+   "mode": "stored",
+   "why": "backmarker team, no podium form",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true,
+    "matches_expected_class": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 849,
+   "constructor_id": 3,
+   "race_id": 1065,
+   "probability": 0.038,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "not podium",
+   "actual_finish": 11,
+   "top_positive": [
+    "q1_gap_pct",
+    "age",
+    "drv_circuit_prev_starts"
+   ],
+   "top_negative": [
+    "grid_clean",
+    "team_best_grid",
+    "quali_pos"
+   ],
+   "missing_features": []
+  },
+  {
+   "id": "PR-06",
+   "mode": "what_if",
+   "why": "borderline: strong car, mid-front start (the 'starting from 5th' example question)",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 4,
+   "constructor_id": 117,
+   "race_id": 1098,
+   "probability": 0.6832,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "podium",
+   "actual_finish": 3,
+   "top_positive": [
+    "grid_clean",
+    "q1_gap_pct",
+    "quali_gap_pct"
+   ],
+   "top_negative": [
+    "age",
+    "drv_podium_rate_w10",
+    "team_podium_rate_w10"
+   ],
+   "missing_features": [
+    "quali_gap_pct",
+    "q1_gap_pct",
+    "drv_champ_pos_prev",
+    "con_champ_pos_prev"
+   ],
+   "note": "weak expectation 'podium': met (reported only)"
+  },
+  {
+   "id": "PR-07",
+   "mode": "what_if",
+   "why": "sensitivity: same driver and race as PR-01 but starting 20th with no qualifying time must score lower",
+   "checks": {
+    "probability_in_0_1": true,
+    "class_follows_threshold": true,
+    "shap_present": true,
+    "actual_finish_matches_graph": true,
+    "prerace_facts_before_race_date": true,
+    "prerace_facts_not_empty": true,
+    "relation_to_PR-01": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 830,
+   "constructor_id": 9,
+   "race_id": 1098,
+   "probability": 0.506,
+   "threshold": 0.6709677970491027,
+   "predicted_class": "not podium",
+   "actual_finish": 1,
+   "top_positive": [
+    "team_best_grid",
+    "drv_podium_rate_w10",
+    "q1_gap_pct"
+   ],
+   "top_negative": [
+    "grid_clean",
+    "grid_vs_team",
+    "quali_pos"
+   ],
+   "missing_features": [
+    "quali_pos",
+    "quali_gap_pct",
+    "q1_gap_pct",
+    "grid_minus_quali",
+    "drv_champ_pos_prev",
+    "con_champ_pos_prev"
+   ]
+  },
+  {
+   "id": "PR-08",
+   "mode": "invalid_race",
+   "why": "an unknown race must raise, never produce a made-up prediction",
+   "checks": {
+    "raises_on_unknown_race": true
+   },
+   "errors": [],
+   "ok": true,
+   "driver_id": 830,
+   "constructor_id": 9,
+   "race_id": 99999999
+  }
+ ],
+ "coverage": {
+  "predicted_podium": true,
+  "predicted_non_podium": true,
+  "ok": true
+ }
+}

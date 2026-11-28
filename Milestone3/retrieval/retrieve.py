@@ -123,7 +123,7 @@ def choose_template(intent, n, message=""):
     if intent == "head_to_head":
         if n["circuit_id"]:
             return "head_to_head.at_circuit"
-        if _has(m, "qualif", "pole", "grid"):
+        if _has(m, "qualif", "outqualif", "pole", "grid"):
             return "head_to_head.qualifying_battle"
         if _has(m, "point", "score"):
             return "head_to_head.points_comparison"

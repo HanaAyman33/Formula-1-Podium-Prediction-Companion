@@ -1,0 +1,243 @@
+{
+ "run_at": "2026-11-28 20:15:29",
+ "followup_message": "current",
+ "results": [
+  {
+   "id": "QA-001",
+   "category": "standard",
+   "turns": [
+    "How many points did Max Verstappen score in 2023?"
+   ],
+   "expected": {
+    "intent": "driver_stats",
+    "behavior": "answer"
+   },
+   "probe": null,
+   "passed": false,
+   "stage": "rows_misread",
+   "detail": "answer lacks [530.0]",
+   "seconds": 0.2,
+   "got": {
+    "label": "driver_stats",
+    "intent": "driver_stats",
+    "behavior": "answer",
+    "question": null,
+    "template": "driver_stats.season_points",
+    "params": {
+     "driverId": 830,
+     "year": 2023
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "season": 2023,
+      "points": 530.0,
+      "races_entered": 22
+     }
+    ],
+    "cypher": "MATCH (d:Driver {driverId: $driverId})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(r:Race)-[:IN_SEASON]->(s:Season {year: $year})\nRETURN d.forename + ' ' + d.surname AS driver, s.year AS season, sum(res.points) AS points, count(res) AS races_entered"
+   },
+   "gold": {
+    "template": "driver_stats.season_points",
+    "params": {
+     "yearFrom": null,
+     "yearTo": null,
+     "constructorId": null,
+     "driverId": 830,
+     "year": 2023
+    },
+    "rows": [
+     {
+      "driver": "Max Verstappen",
+      "season": 2023,
+      "points": 530.0,
+      "races_entered": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "QA-005",
+   "category": "standard",
+   "turns": [
+    "How many points did Ferrari score in 2018?"
+   ],
+   "expected": {
+    "intent": "constructor_stats",
+    "behavior": "answer"
+   },
+   "probe": null,
+   "passed": false,
+   "stage": "rows_misread",
+   "detail": "answer lacks [571.0]",
+   "seconds": 0.07,
+   "got": {
+    "label": "constructor_stats",
+    "intent": "constructor_stats",
+    "behavior": "answer",
+    "question": null,
+    "template": "constructor_stats.season_points",
+    "params": {
+     "constructorId": 6,
+     "year": 2018
+    },
+    "rows": [
+     {
+      "constructor": "Ferrari",
+      "season": 2018,
+      "points": 571.0,
+      "races": 21
+     }
+    ],
+    "cypher": "MATCH (c:Constructor {constructorId: $constructorId})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(r:Race)-[:IN_SEASON]->(s:Season {year: $year})\nRETURN c.constructor_name AS constructor, s.year AS season, sum(res.points) AS points, count(DISTINCT r) AS races"
+   },
+   "gold": {
+    "template": "constructor_stats.season_points",
+    "params": {
+     "yearFrom": null,
+     "yearTo": null,
+     "constructorId": 6,
+     "year": 2018
+    },
+    "rows": [
+     {
+      "constructor": "Ferrari",
+      "season": 2018,
+      "points": 571.0,
+      "races": 21
+     }
+    ]
+   }
+  },
+  {
+   "id": "QA-013",
+   "category": "standard",
+   "turns": [
+    "Who was on the podium at the 2019 German Grand Prix?"
+   ],
+   "expected": {
+    "intent": "race_result",
+    "behavior": "answer"
+   },
+   "probe": null,
+   "passed": false,
+   "stage": "rows_misread",
+   "detail": "answer lacks ['Max Verstappen']",
+   "seconds": 0.17,
+   "got": {
+    "label": "race_result",
+    "intent": "race_result",
+    "behavior": "answer",
+    "question": null,
+    "template": "race_result.podium",
+    "params": {
+     "raceName": "German Grand Prix",
+     "year": 2019
+    },
+    "rows": [
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "position": 1,
+      "driver": "Max Verstappen",
+      "constructor": "Red Bull"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "position": 2,
+      "driver": "Sebastian Vettel",
+      "constructor": "Ferrari"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "position": 3,
+      "driver": "Daniil Kvyat",
+      "constructor": "Toro Rosso"
+     }
+    ],
+    "cypher": "MATCH (res:Result)-[:FOR_RACE]->(r:Race {name: $raceName, year: $year}),\n      (res)-[:BY_DRIVER]->(d:Driver), (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE res.position <= 3\nRETURN r.name AS race, r.year AS year, toString(r.date) AS date, res.position AS position,\n       d.forename + ' ' + d.surname AS driver, c.constructor_name AS constructor\nORDER BY position\nLIMIT 3"
+   },
+   "gold": {
+    "template": "race_result.podium",
+    "params": {
+     "yearFrom": null,
+     "yearTo": null,
+     "constructorId": null,
+     "raceName": "German Grand Prix",
+     "year": 2019
+    },
+    "rows": [
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "position": 1,
+      "driver": "Max Verstappen",
+      "constructor": "Red Bull"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "position": 2,
+      "driver": "Sebastian Vettel",
+      "constructor": "Ferrari"
+     },
+     {
+      "race": "German Grand Prix",
+      "year": 2019,
+      "date": "2019-07-28",
+      "position": 3,
+      "driver": "Daniil Kvyat",
+      "constructor": "Toro Rosso"
+     }
+    ]
+   }
+  },
+  {
+   "id": "QA-033",
+   "category": "empty_result",
+   "turns": [
+    "How many points did Max Verstappen score in 2005?"
+   ],
+   "expected": {
+    "intent": "driver_stats",
+    "behavior": "no_data"
+   },
+   "probe": null,
+   "passed": true,
+   "stage": null,
+   "detail": "The knowledge graph has no data for that question.",
+   "seconds": 0.07,
+   "got": {
+    "label": "driver_stats",
+    "intent": "driver_stats",
+    "behavior": "no_data",
+    "question": null,
+    "template": "driver_stats.season_points",
+    "params": {
+     "driverId": 830,
+     "year": 2005
+    },
+    "rows": [],
+    "cypher": "MATCH (d:Driver {driverId: $driverId})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(r:Race)-[:IN_SEASON]->(s:Season {year: $year})\nRETURN d.forename + ' ' + d.surname AS driver, s.year AS season, sum(res.points) AS points, count(res) AS races_entered"
+   },
+   "gold": {
+    "template": "driver_stats.season_points",
+    "params": {
+     "yearFrom": null,
+     "yearTo": null,
+     "constructorId": null,
+     "driverId": 830,
+     "year": 2005
+    },
+    "rows": []
+   }
+  }
+ ]
+}

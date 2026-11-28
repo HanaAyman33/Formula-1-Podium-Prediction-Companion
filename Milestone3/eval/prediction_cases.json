@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "purpose": "Milestone 3 Task E: prediction cases (>= 5, with at least one predicted podium and one predicted non-podium)",
+ "notes": [
+  "expect_class is a hint chosen from the sport, not typed from model output; 'strong' hints are scored, 'weak' ones are only reported",
+  "the run also checks that the observed predictions contain >= 1 podium and >= 1 non-podium (coverage); --auto-pick adds fillers if not",
+  "actual_finish is compared with the graph at run time; nothing about the result is typed here"
+ ],
+ "cases": [
+  {
+   "id": "PR-01",
+   "mode": "stored",
+   "driver": "Max Verstappen",
+   "constructor": "red_bull",
+   "race": {
+    "name": "Bahrain Grand Prix",
+    "year": 2023
+   },
+   "expect_class": "podium",
+   "strength": "strong",
+   "why": "pole position in the dominant car"
+  },
+  {
+   "id": "PR-02",
+   "mode": "stored",
+   "driver": "Charles Leclerc",
+   "constructor": "ferrari",
+   "race": {
+    "name": "Bahrain Grand Prix",
+    "year": 2022
+   },
+   "expect_class": "podium",
+   "strength": "strong",
+   "why": "pole position, strong early-season form"
+  },
+  {
+   "id": "PR-03",
+   "mode": "stored",
+   "driver": "Lewis Hamilton",
+   "constructor": "mercedes",
+   "race": {
+    "name": "British Grand Prix",
+    "year": 2019
+   },
+   "expect_class": "podium",
+   "strength": "strong",
+   "why": "front row, dominant team, record at the circuit"
+  },
+  {
+   "id": "PR-04",
+   "mode": "stored",
+   "driver": "Nikita Mazepin",
+   "constructor": "haas",
+   "race": {
+    "name": "Bahrain Grand Prix",
+    "year": 2021
+   },
+   "expect_class": "not podium",
+   "strength": "strong",
+   "why": "debutant in the slowest car, back of the grid"
+  },
+  {
+   "id": "PR-05",
+   "mode": "stored",
+   "driver": "Nicholas Latifi",
+   "constructor": "williams",
+   "race": {
+    "name": "Italian Grand Prix",
+    "year": 2021
+   },
+   "expect_class": "not podium",
+   "strength": "strong",
+   "why": "backmarker team, no podium form"
+  },
+  {
+   "id": "PR-06",
+   "mode": "what_if",
+   "driver": "Fernando Alonso",
+   "constructor": "aston_martin",
+   "race": {
+    "name": "Bahrain Grand Prix",
+    "year": 2023
+   },
+   "what_if": {
+    "grid": 5,
+    "quali_pos": 5
+   },
+   "expect_class": "podium",
+   "strength": "weak",
+   "why": "borderline: strong car, mid-front start (the 'starting from 5th' example question)"
+  },
+  {
+   "id": "PR-07",
+   "mode": "what_if",
+   "driver": "Max Verstappen",
+   "constructor": "red_bull",
+   "race": {
+    "name": "Bahrain Grand Prix",
+    "year": 2023
+   },
+   "what_if": {
+    "grid": 20
+   },
+   "compare_to": {
+    "case": "PR-01",
+    "relation": "lower"
+   },
+   "why": "sensitivity: same driver and race as PR-01 but starting 20th with no qualifying time must score lower"
+  },
+  {
+   "id": "PR-08",
+   "mode": "invalid_race",
+   "driver": "Max Verstappen",
+   "constructor": "red_bull",
+   "race_id": 99999999,
+   "expect_error": "ValueError",
+   "why": "an unknown race must raise, never produce a made-up prediction"
+  }
+ ]
+}
