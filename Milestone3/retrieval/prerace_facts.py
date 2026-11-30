@@ -5,7 +5,7 @@ Seven parameterised Cypher templates that describe one driver going into one rac
 strictly before the scored race's date (`r.date < scored.date`), so the explanation can never see the answer.
 
     from prerace_facts import prerace_facts
-    facts = prerace_facts(session, race_id=1073, driver_id=830, constructor_id=9)
+    facts = prerace_facts(session, race_id=1065, driver_id=830, constructor_id=9)
     facts["prompt_block"]    # paste into Member 3's explanation prompt
     facts["sentences"]       # the same facts as a list of plain sentences
     facts["queries"]         # [{template, cypher, params, rows}] for the "Cypher used" panel
@@ -16,7 +16,7 @@ Leakage rules
   * the scored race's own Result is only read for `grid` and the constructor (both known before the start), never
     for position / points / status; its Qualifying node is read for the qualifying position and times
   * every history template returns `latest_race_used`; prerace_facts() raises LeakageError if it is >= the cutoff
-  * windows match the model's features (last 5 / 10 races, last 8 races at the circuit), so the facts and the
+  * windows match the model's features (last 10 races for drivers and teams, last 8 races at the circuit), so the facts and the
     SHAP contributions talk about the same things
 
 Other rules from Task A are kept: $parameters only, named columns, ends with an aggregation or LIMIT, Milestone 2
@@ -30,7 +30,7 @@ import sys
 
 from cypher_templates import DRIVER, FINISHED, NON_MECHANICAL
 
-DEFAULTS = {"constructorId": None, "nRaces": 5, "teamRaces": 10, "circuitRaces": 8}
+DEFAULTS = {"constructorId": None, "nRaces": 10, "teamRaces": 10, "circuitRaces": 8}
 
 P = {}
 
@@ -57,7 +57,7 @@ RETURN scored.name AS race, s.year AS season, scored.round AS round, toString(sc
        c.constructorId AS constructor_id, c.constructor_name AS constructor,
        res.grid AS grid, q.position AS quali_position, q.q1 AS q1, q.q2 AS q2, q.q3 AS q3
 LIMIT 1
-""", {"raceId": 1073, "driverId": 830})
+""", {"raceId": 1065, "driverId": 830})
 
 # ---------------------------------------------------------------- 1. driver at this circuit
 add("driver_circuit_record", ["race", "driver"],
@@ -77,7 +77,7 @@ RETURN {DRIVER} AS driver, ci.circuit_name AS circuit, toString(scored.date) AS 
 
 # ---------------------------------------------------------------- 2. driver form (last n races)
 add("driver_recent_form", ["race", "driver"],
-    "How has the driver finished in the last 5 races before this one?",
+    "How has the driver finished in the last 10 races before this one?",
     f"""
 MATCH (scored:Race {{raceId: $raceId}})
 MATCH (d:Driver {{driverId: $driverId}})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(r:Race)
@@ -272,7 +272,7 @@ def to_prompt_block(sentences, cutoff):
     return head + "\n" + "\n".join(f"- {s}" for s in sentences)
 
 
-def prerace_facts(session, race_id, driver_id, constructor_id=None, n_races=5, team_races=10, circuit_races=8):
+def prerace_facts(session, race_id, driver_id, constructor_id=None, n_races=10, team_races=10, circuit_races=8):
     """All Task D facts for one driver-race. constructor_id is only needed when the entry is not stored in the graph."""
     base = {"raceId": int(race_id), "driverId": int(driver_id),
             "nRaces": n_races, "teamRaces": team_races, "circuitRaces": circuit_races}

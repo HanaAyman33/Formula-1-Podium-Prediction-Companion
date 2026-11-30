@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28 20:10:52",
+ "run_at": "2026-12-01 01:33:44",
  "model_guard": {
   "ok": true,
   "max_diff_vs_saved_predictions": 3.3306690738754696e-16

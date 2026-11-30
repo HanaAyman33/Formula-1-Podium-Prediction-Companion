@@ -1,0 +1,340 @@
+{
+ "n_rows": 400,
+ "split": "test",
+ "years": [
+  2022,
+  2024
+ ],
+ "n_permutations": 6,
+ "base_value": 0.3775498184015121,
+ "units": "change in model score (probability scale)",
+ "podium_rate_in_sample": 0.1575,
+ "group_share_pct": {
+  "starting position": 50.75503337280463,
+  "driver form and record": 18.698166545592375,
+  "team form and standing": 17.33530408396808,
+  "qualifying pace gap": 7.238788667854939,
+  "race context": 5.9727073297799755
+ },
+ "features": [
+  {
+   "feature": "grid_clean",
+   "mean_abs_shap": 0.10812686906711359,
+   "share_pct": 26.2185729379185,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.965796732218638,
+   "corr_value_podium": -0.49290823072233936,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 1
+  },
+  {
+   "feature": "team_best_grid",
+   "mean_abs_shap": 0.059865586709321426,
+   "share_pct": 14.516190704045952,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9573824832805153,
+   "corr_value_podium": -0.47715469566555,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 2
+  },
+  {
+   "feature": "team_finish_rel_w10",
+   "mean_abs_shap": 0.02794839608598118,
+   "share_pct": 6.776919257907211,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9724079855186288,
+   "corr_value_podium": -0.500540985306995,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 3
+  },
+  {
+   "feature": "quali_pos",
+   "mean_abs_shap": 0.025384129133669494,
+   "share_pct": 6.155136525256847,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9689649827279156,
+   "corr_value_podium": -0.5113145040886536,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 4
+  },
+  {
+   "feature": "drv_podium_rate_w10",
+   "mean_abs_shap": 0.021860344605797884,
+   "share_pct": 5.300690239531459,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9785569199690218,
+   "corr_value_podium": 0.5206866917722893,
+   "sign_flip": false,
+   "share_missing_pct": 0.5,
+   "rank": 5
+  },
+  {
+   "feature": "team_podium_rate_w10",
+   "mean_abs_shap": 0.01944483491082284,
+   "share_pct": 4.71497812499087,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9802112908625181,
+   "corr_value_podium": 0.49395931106527263,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 6
+  },
+  {
+   "feature": "quali_gap_pct",
+   "mean_abs_shap": 0.018645892773204466,
+   "share_pct": 4.521250859149832,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9722555174940478,
+   "corr_value_podium": -0.11898708399715927,
+   "sign_flip": false,
+   "share_missing_pct": 1.7500000000000002,
+   "rank": 7
+  },
+  {
+   "feature": "drv_career_podium_rate",
+   "mean_abs_shap": 0.018563605049866094,
+   "share_pct": 4.501297755033748,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9712502215298103,
+   "corr_value_podium": 0.4012247619961438,
+   "sign_flip": false,
+   "share_missing_pct": 0.5,
+   "rank": 8
+  },
+  {
+   "feature": "con_pts_share_prev",
+   "mean_abs_shap": 0.011642798732600615,
+   "share_pct": 2.8231425769178893,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.98100140444649,
+   "corr_value_podium": 0.5054170429849898,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 9
+  },
+  {
+   "feature": "con_champ_pos_prev",
+   "mean_abs_shap": 0.011335589788012327,
+   "share_pct": 2.748650638046807,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9674171416421752,
+   "corr_value_podium": -0.4500136847158623,
+   "sign_flip": false,
+   "share_missing_pct": 2.25,
+   "rank": 10
+  },
+  {
+   "feature": "q1_gap_pct",
+   "mean_abs_shap": 0.011207278730331836,
+   "share_pct": 2.717537808705107,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9251038448208692,
+   "corr_value_podium": -0.3671655811771302,
+   "sign_flip": true,
+   "share_missing_pct": 1.7500000000000002,
+   "rank": 11
+  },
+  {
+   "feature": "drv_pts_share_prev",
+   "mean_abs_shap": 0.009880203905121595,
+   "share_pct": 2.3957490766439413,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9776552038656263,
+   "corr_value_podium": 0.5541054034309967,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 12
+  },
+  {
+   "feature": "season_progress",
+   "mean_abs_shap": 0.009700320281945365,
+   "share_pct": 2.3521309460601763,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9611627927417965,
+   "corr_value_podium": 0.06762189287341326,
+   "sign_flip": true,
+   "share_missing_pct": 0.0,
+   "rank": 13
+  },
+  {
+   "feature": "age",
+   "mean_abs_shap": 0.009439980118783867,
+   "share_pct": 2.2890037361870905,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9710942418478047,
+   "corr_value_podium": -0.01513866619391236,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 14
+  },
+  {
+   "feature": "drv_career_starts",
+   "mean_abs_shap": 0.008024318285422861,
+   "share_pct": 1.9457344511922117,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9691626116149743,
+   "corr_value_podium": 0.12113462904683168,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 15
+  },
+  {
+   "feature": "grid_minus_quali",
+   "mean_abs_shap": 0.006711352393232229,
+   "share_pct": 1.6273668492594071,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9663057686929143,
+   "corr_value_podium": 0.1219974869230903,
+   "sign_flip": false,
+   "share_missing_pct": 3.0,
+   "rank": 16
+  },
+  {
+   "feature": "grid_vs_team",
+   "mean_abs_shap": 0.006601145548256464,
+   "share_pct": 1.6006439243455124,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9741588588360743,
+   "corr_value_podium": -0.14491783833554592,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 17
+  },
+  {
+   "feature": "drv_champ_pos_prev",
+   "mean_abs_shap": 0.0063872736058527115,
+   "share_pct": 1.5487843156315433,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.96560902889209,
+   "corr_value_podium": -0.47810103368010853,
+   "sign_flip": false,
+   "share_missing_pct": 2.75,
+   "rank": 18
+  },
+  {
+   "feature": "drv_wins_prev",
+   "mean_abs_shap": 0.005425629077797925,
+   "share_pct": 1.315605019711071,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9744071329661691,
+   "corr_value_podium": 0.41536137276680263,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 19
+  },
+  {
+   "feature": "circuit_front_row_podium_rate",
+   "mean_abs_shap": 0.004597994870048452,
+   "share_pct": 1.11492050873788,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9528760619437173,
+   "corr_value_podium": -0.01308969056447145,
+   "sign_flip": false,
+   "share_missing_pct": 12.0,
+   "rank": 20
+  },
+  {
+   "feature": "drv_finish_rel_w10",
+   "mean_abs_shap": 0.0033925104051896336,
+   "share_pct": 0.8226149732117297,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.967310394461213,
+   "corr_value_podium": -0.5075718058497556,
+   "sign_flip": false,
+   "share_missing_pct": 0.5,
+   "rank": 21
+  },
+  {
+   "feature": "front_row",
+   "mean_abs_shap": 0.0025879450981382947,
+   "share_pct": 0.6275242028209669,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9847849865650298,
+   "corr_value_podium": 0.5410926621848244,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 22
+  },
+  {
+   "feature": "drv_circuit_prev_podiums",
+   "mean_abs_shap": 0.001885560718927905,
+   "share_pct": 0.45721023520435333,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.980000552406527,
+   "corr_value_podium": 0.1839047092143224,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 23
+  },
+  {
+   "feature": "drv_circuit_prev_starts",
+   "mean_abs_shap": 0.001692844578508479,
+   "share_pct": 0.41048047943231974,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9699252286566524,
+   "corr_value_podium": 0.06312859713517194,
+   "sign_flip": true,
+   "share_missing_pct": 0.0,
+   "rank": 24
+  },
+  {
+   "feature": "con_wins_prev",
+   "mean_abs_shap": 0.0011201492895326817,
+   "share_pct": 0.2716134861053014,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9805769579372253,
+   "corr_value_podium": 0.3751662443901157,
+   "sign_flip": true,
+   "share_missing_pct": 0.0,
+   "rank": 25
+  },
+  {
+   "feature": "home_race",
+   "mean_abs_shap": 0.000502069903289529,
+   "share_pct": 0.12174176957958224,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9634561358927257,
+   "corr_value_podium": 0.10437558153884943,
+   "sign_flip": true,
+   "share_missing_pct": 0.0,
+   "rank": 26
+  },
+  {
+   "feature": "field_size",
+   "mean_abs_shap": 0.0003914156994565647,
+   "share_pct": 0.09491036921524613,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.9020668496319547,
+   "corr_value_podium": -0.08245879283349639,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 27
+  },
+  {
+   "feature": "pole",
+   "mean_abs_shap": 2.486382039382562e-05,
+   "share_pct": 0.006028972207696095,
+   "direction": "higher value -> higher score",
+   "corr_value_shap": 0.9867577527923371,
+   "corr_value_podium": 0.4427779289036928,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 28
+  },
+  {
+   "feature": "pit_lane_start",
+   "mean_abs_shap": 1.4719816360215562e-05,
+   "share_pct": 0.0035692569497553107,
+   "direction": "higher value -> lower score",
+   "corr_value_shap": -0.958587248169658,
+   "corr_value_podium": -0.07603789482097373,
+   "sign_flip": false,
+   "share_missing_pct": 0.0,
+   "rank": 29
+  }
+ ]
+}
