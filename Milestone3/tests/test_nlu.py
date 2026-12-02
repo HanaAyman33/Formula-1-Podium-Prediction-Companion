@@ -90,6 +90,30 @@ def test_follow_ups_keep_the_cached_intent():
         assert classify_rules(text).label == "follow_up", text
 
 
+def test_reported_standard_intents_and_country_context():
+    assert classify_rules("Who retired from the 2021 British Grand Prix and why?").label == "race_result"
+    assert classify_rules("Which driver has won the most races at Spa?").label == "circuit_info"
+    assert classify_rules("Who scored the most points in 2021?").label == "season_history"
+    assert classify_rules("Which Grands Prix were held in 2022?").label == "season_history"
+    ex = extract("Which circuits are in Italy and how many races were held at each?", "circuit_info")
+    assert ex.entities["country"] == "Italy"
+    assert to_params(ex.entities)["country"] == "Italy"
+    assert missing_question("circuit_info", ex.entities) is None
+
+
+def test_circuit_year_and_season_only_queries_have_sufficient_slots():
+    circuit_query = "Who won at Silverstone in 2020?"
+    circuit_entities = extract(circuit_query, "race_result").entities
+    assert missing_question("race_result", circuit_entities) is None
+    params = to_params(circuit_entities)
+    assert params["circuit_id"] == 9 and params["season"] == 2020
+
+    pit_query = "What were the fastest pit stops of 2023?"
+    pit_entities = extract(pit_query, "pit_stops").entities
+    assert missing_question("pit_stops", pit_entities) is None
+    assert to_params(pit_entities)["season"] == 2023
+
+
 def test_out_of_scope():
     for text in ["Who won the 2022 Champions League?", "What is Max Verstappen's salary?",
                  "Who won the sprint at Interlagos in 2021?", "What is the capital of France?"]:

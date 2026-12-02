@@ -1,0 +1,16 @@
+# LLM benchmark
+
+Run commands from the `Milestone3` directory with Python 3.12. The benchmark targets QA-001, QA-008, QA-013, QA-024, QA-026, QA-031, QA-046, QA-050, QA-052, and QA-054. QA-002, QA-005, and QA-007 are excluded because their verified records are few-shot demonstrations.
+
+```powershell
+.venv312\Scripts\python.exe eval\benchmark_llm.py --dry-run
+.venv312\Scripts\python.exe eval\benchmark_llm.py --dry-run --cases QA-001,QA-008 --models gpt_oss_20b,qwen3_8_27b
+.venv312\Scripts\python.exe eval\benchmark_llm.py --run --case QA-001 --model gpt_oss_20b --style zero_shot
+.venv312\Scripts\python.exe eval\benchmark_llm.py --run-full
+```
+
+The dry run uses the evaluation gold resolver and retrieval templates, prints exact prompts, saves structured JSON and CSV, and makes no inference calls. It needs the configured Neo4j connection to resolve the QA rows. `--run` does one combination. `--run-full` is the explicit opt-in for all 60 combinations (10 cases ? 3 models ? 2 styles).
+
+Each record preserves source turns and the resolved standalone question, then stores intent, template, parameters, rows, model/style, exact prompt, answer, sanitized error category, fallback status, latency, token counts, and finish reason. No raw exception messages or credentials are recorded.
+
+Automated metrics report live success/API failure, fallback, latency, input/output tokens, unsupported numeric occurrences, missing required numeric values, valid derived numeric claims, claims requiring review, and numeric grounding failures. Markdown table values are checked against their normalized headers and a matching retrieved entity row. Pit-stop tables may also group driver names in one cell beside a stop-count cell; each listed driver and stop count is checked against retrieved rows. Duplicate identical evidence rows do not change that match, and a mismatched driver-stop pair remains unsupported. Entity names normalize Unicode whitespace and compare strictly while preserving accents. Numbered podium entries are checked as driver-position pairs. Template-scoped field aliases cover supported schema names (such as pit stops/stops, altitude/altitude_m, and podium position) without accepting values solely because they occur somewhere in the retrieved rows. ISO dates and valid English month-name dates (for example, 28 July 2019 or July 28, 2019) are each treated as one occurrence and checked against retrieved date fields; numbers outside recognized date expressions remain independently scored. Ordinals are grounded only against a matching position or finish field. Derived counts are accepted only for reproducible row relationships, including distinct driver counts and exact pit-stop groups. Minimum and maximum pit-stop claims are checked against the actual stop values. A claim that cannot be matched remains unsupported; broad proximity words do not automatically create manual-review flags. Required numeric fields are selected from question wording and the retrieval template, so unrelated fields are not omissions. New per-record diagnostic data remains nested in the existing `metrics` object/CSV column. These checks cannot judge clarity or semantic entailment; those need manual qualitative review. Dry-run prompts do not have live metrics.

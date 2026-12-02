@@ -85,6 +85,31 @@ def numbers_in(text):
     return {num(m) for m in re.findall(r"\d+(?:\.\d+)?", text)}
 
 
+def _contains_grounded_name(value, answer, question):
+    """Match a full returned name or an exact name alias present in both question and answer."""
+    def tokens(text):
+        return re.findall(r"[\w]+", str(text).casefold(), flags=re.UNICODE)
+
+    def has_phrase(phrase, text):
+        words, haystack = tokens(phrase), tokens(text)
+        return bool(words) and any(haystack[i:i + len(words)] == words
+                                   for i in range(len(haystack) - len(words) + 1))
+
+    if has_phrase(value, answer):
+        return True
+    words = tokens(value)
+    generic = {"circuit", "circuits", "track", "tracks", "grand", "prix", "autodromo", "autodrome"}
+    for size in range(len(words) - 1, 0, -1):
+        for start in range(len(words) - size + 1):
+            alias = words[start:start + size]
+            if all(word in generic for word in alias):
+                continue
+            phrase = " ".join(alias)
+            if has_phrase(phrase, question) and has_phrase(phrase, answer):
+                return True
+    return False
+
+
 def values_in(o):
     """Every number that appears in a nested rows structure (numbers inside strings too)."""
     if isinstance(o, bool) or o is None:
@@ -212,7 +237,12 @@ class Pipeline:
         if intent == "predict_podium":
             t["behavior"] = "predict"
             return t
-        text = self.last_full_message if (follow and self.followup_message == "cached") else msg
+        if follow and self.followup_message == "cached":
+            text = self.last_full_message
+        elif follow and self.last_full_message:
+            text = f"{self.last_full_message} {msg}"
+        else:
+            text = msg
         out = self.retrieve(intent, self.nlu.to_params(ents), message=text, session=self.session)
         t["retrieval"] = out
         t["behavior"] = {"ok": "answer", "empty": "no_data", "missing_entities": "clarify"}.get(out["status"], "error")
@@ -278,9 +308,27 @@ def evaluate(item, turns, gold):
     return None, ""
 
 
-def headline_values(template, rows, HEADLINE):
-    if len(rows) == 1 and template in HEADLINE and HEADLINE[template] in rows[0]:
-        return [rows[0][HEADLINE[template]]]
+def headline_values(template, rows, HEADLINE, question=""):
+    if template == "circuit_info.location" and rows and re.search(r"\b(?:where|located|location)\b", question, re.I):
+        if rows[0].get("location") is not None:
+            return [rows[0]["location"]]
+    if len(rows) == 1 and template in HEADLINE:
+        field = HEADLINE[template]
+        question = " ".join(str(question).split()).casefold()
+        if template == "driver_stats.season_wins_podiums":
+            if re.search(r"\bpodium", question):
+                field = "podiums"
+            elif re.search(r"\bwin(?:s|ning)?\b", question):
+                field = "wins"
+            elif re.search(r"\b(?:races? entered|races? did .* enter|races? did .* compete)\b", question):
+                field = "races_entered"
+        elif template == "constructor_stats.season_wins_podiums":
+            if re.search(r"\bpodium", question):
+                field = "podiums"
+            elif re.search(r"\bwin(?:s|ning)?\b", question):
+                field = "races_won" if "races_won" in rows[0] else "wins"
+        if field in rows[0]:
+            return [rows[0][field]]
     if rows:
         for col in ("winner", "driver", "constructor", "circuit"):
             if isinstance(rows[0].get(col), str):
@@ -299,11 +347,11 @@ def llm_stage(fn, item, last, gold, no_data_message, HEADLINE):
     if stray:
         return "hallucination", f"numbers {stray} are in neither the rows nor the question"
     lost = []
-    for v in headline_values(r["template"], gold["rows"], HEADLINE):
+    for v in headline_values(r["template"], gold["rows"], HEADLINE, " ".join(item["turns"])):
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             if num(v) not in numbers_in(ans):
                 lost.append(v)
-        elif isinstance(v, str) and v.lower() not in ans.lower():
+        elif isinstance(v, str) and not _contains_grounded_name(v, ans, " ".join(item["turns"])):
             lost.append(v)
     return ("rows_misread", f"answer lacks {lost}") if lost else (None, ans)
 

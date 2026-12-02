@@ -83,7 +83,8 @@ class Extraction:
 
 def empty_entities():
     return {"drivers": [], "constructors": [], "circuit": None, "race": None,
-            "season": None, "year_from": None, "year_to": None, "years": [], "top_n": None}
+            "season": None, "year_from": None, "year_to": None, "years": [], "top_n": None,
+            "country": None}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -205,6 +206,14 @@ def extract(text: str, intent: str | None = None) -> Extraction:
     _top_n(text, ents)
 
     low = f" {normalize(text)} "
+    country_query = re.search(r"\b(?:circuits?|tracks?)\s+(?:are\s+)?in\s+(.+)$", normalize(text))
+    if country_query:
+        countries = {normalize(circuit["country"]): circuit["country"] for circuit in lx.circuits.values()}
+        query_tail = country_query.group(1)
+        for country in sorted(countries, key=len, reverse=True):
+            if re.search(rf"(?<!\w){re.escape(country)}(?!\w)", query_tail):
+                ents["country"] = countries[country]
+                break
     if re.search(r"\b(he|his|him|she|her)\b", low):
         ex.references.append("driver")
     if re.search(r"\b(they|their|the team|that team|this team)\b", low):
@@ -302,6 +311,8 @@ def extract(text: str, intent: str | None = None) -> Extraction:
             ex.ambiguous.append({"slot": "constructor", "text": phrase, "options": opts})
 
     for phrase, ids in ents.pop("_circuits", []):
+        if ents["country"] and normalize(phrase) == normalize(ents["country"]):
+            continue
         if ents["circuit"]:
             continue
         if len(ids) == 1:
@@ -342,10 +353,10 @@ REQUIRED = {                       # each intent: alternatives, satisfied if one
     "driver_stats": [["driver"]],
     "constructor_stats": [["constructor"]],
     "head_to_head": [["driver", "driver2"]],
-    "race_result": [["race"]],
-    "circuit_info": [["circuit"]],
+    "race_result": [["race"], ["circuit", "season"]],
+    "circuit_info": [["circuit"], ["country"]],
     "qualifying": [["driver"], ["race"]],
-    "pit_stops": [["race"], ["driver", "season"]],
+    "pit_stops": [["race"], ["driver", "season"], ["season"]],
     "season_history": [["season"], ["year_range"]],
     "predict_podium": [["driver", "race"]],
     "out_of_scope": [[]],
@@ -372,6 +383,8 @@ def _has(ents, slot):
         return bool(ents.get("constructors"))
     if slot == "circuit":
         return bool(ents.get("circuit"))
+    if slot == "country":
+        return bool(ents.get("country"))
     if slot == "race":
         return bool((ents.get("race") or {}).get("race_id"))
     if slot == "season":
@@ -420,4 +433,5 @@ def to_params(ents: dict) -> dict:
         "year_from": ents.get("year_from"),
         "year_to": ents.get("year_to"),
         "top_n": ents.get("top_n"),
+        "country": ents.get("country"),
     }

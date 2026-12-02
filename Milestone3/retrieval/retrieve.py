@@ -141,10 +141,10 @@ def choose_template(intent, n, message=""):
     if intent == "circuit_info":
         if _has(m, "win", "won"):
             return "circuit_info.most_wins"
-        if _has(m, "how many", "held", "hosted"):
-            return "circuit_info.races_held"
         if _has(m, "which circuits", "circuits in", "tracks in") and n["country"]:
             return "circuit_info.circuits_in_country"
+        if _has(m, "how many", "held", "hosted"):
+            return "circuit_info.races_held"
         return "circuit_info.location"
 
     if intent == "qualifying":

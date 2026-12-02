@@ -44,6 +44,8 @@ def domain_evidence(text: str, ex=None) -> bool:
     names = bool(e["drivers"] or e["constructors"] or e["circuit"] or e["race"] or ex.ambiguous)
     if NON_F1.search(t) and not names:
         return False
+    if e["season"] is not None and re.search(r"\b(?:most points|points leader|scored the most points)\b", t):
+        return True
     if F1_TERMS.search(t) or e["race"] or ex.ambiguous:
         return True
     # "How many points did he score in 2019?": a pronoun plus an F1 question pattern
@@ -98,6 +100,7 @@ PATTERNS = {
         (r"\bteammates?\b|\bbattle\b|\bwho was (better|faster|stronger)\b", 1),
     ],
     "race_result": [
+        (r"\b(retir\w*|dnf|crash\w*)\b.*\b(?:grand prix|race|gp)\b", 4),
         (r"\bwho won\b|\bwinner\b|\bwon the\b|\btook (the )?(victory|win)\b|\bwho (came|finished) (first|second|third|1st|2nd|3rd)\b", 2),
         (r"\b(podium|top \d+|top (three|five|ten)|results?|classification|finishing order)\b.*\b(gp|grand prix|race)\b", 2),
         (r"\bfastest lap\b", 2),
@@ -106,7 +109,8 @@ PATTERNS = {
     "circuit_info": [
         (r"\bwhere is\b|\blocated\b|\blocation\b|\bwhich (country|city)\b|\bwhat (country|city)\b", 3),
         (r"\b(held|hosted|host)\b|\bhow many (races|grands prix|times)\b.*\b(held|hosted|run|raced)\b", 2),
-        (r"\b(first|last) (race|grand prix|time)\b|\bmost (wins|successful|victories)\b|\bwho has won the most\b", 2),
+        (r"\b(?:who|which driver) has won the most\b", 3),
+        (r"\b(first|last) (race|grand prix|time)\b|\bmost (wins|successful|victories)\b", 2),
         (r"\bcircuit\b|\btrack\b|\bvenue\b", 1),
     ],
     "constructor_stats": [
@@ -117,6 +121,7 @@ PATTERNS = {
         (r"\baverage (finish\w*|position)\b|\bcareer\b|\brecord at\b|\bhow (well|good) did\b", 2),
     ],
     "season_history": [
+        (r"\bwhich grands prix\b.*\bheld\b", 3),
         (r"\bchampion(ship)?s?\b|\btitle\b|\bstandings\b|\bpoints (leader|table)\b|\bled the\b|\bleader\b", 3),
         (r"\bhow many (different )?drivers\b|\bdrivers (in|per|raced|took part)\b|\btook part\b", 3),
         (r"\b(changed|switched|moved|swapped) (to a different |to another )?teams?\b|\bteam changes?\b|\bnew teams?\b|\bmoved to\b", 3),

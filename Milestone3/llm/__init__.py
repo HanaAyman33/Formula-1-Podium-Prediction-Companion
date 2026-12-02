@@ -1,0 +1,257 @@
+
+"""Grounded answer and prediction explanation interface for the application layer."""
+
+import re
+import json
+from typing import Any
+
+from . import client as _client
+from .config import MODELS
+from .fallback import NO_DATA_MESSAGE, direct_reading, explanation_reading
+
+PERSONA = ("You are a careful Formula 1 assistant. Use only supplied evidence for factual claims. "
+           "Never invent names, numbers, statistics, counts, or facts; preserve numeric values exactly.")
+
+_DEMONSTRATIONS = (
+    ("QA-002", "How many races did Lewis Hamilton win in 2015?", [{"driver": "Lewis Hamilton", "season": 2015, "wins": 10, "podiums": 17, "races_entered": 19}], "Lewis Hamilton won 10 races in 2015."),
+    ("QA-005", "How many points did Ferrari score in 2018?", [{"constructor": "Ferrari", "season": 2018, "points": 571.0, "races": 21}], "Ferrari scored 571.0 points in 2018."),
+    ("QA-007", "How reliable were Mercedes from 2014 to 2020?", [{"constructor": "Mercedes", "entries": 276, "classified_finishes": 259, "retirements": 17, "mechanical_retirements": 14, "finish_rate_pct": 93.8}], "Mercedes had a 93.8% finish rate: 276 entries, 259 classified finishes, 17 retirements, and 14 mechanical retirements."),
+)
+
+
+def build_answer_prompt(question, intent, entities, rows, scope_note="", prompt_style="zero_shot"):
+    """Build a grounded prompt without altering evidence rows."""
+    style = prompt_style.casefold()
+    if style not in {"zero_shot", "few_shot"}:
+        raise ValueError("prompt_style must be 'zero_shot' or 'few_shot'")
+    sections = [
+        f"PERSONA\n{PERSONA}",
+        "CONTEXT\nScope: " + (scope_note or "Only the scope represented by the retrieved rows.") +
+        f"\nIntent: {intent}\nCurrent retrieved rows (only factual evidence; preserve exactly):\n{json.dumps(rows, ensure_ascii=False, indent=2, default=str)}",
+    ]
+    if style == "few_shot":
+        rendered = [f"{case}\nQuestion: {q}\nRetrieved rows:\n{json.dumps(rs, ensure_ascii=False, indent=2)}\nGrounded answer: {a}" for case, q, rs, a in _DEMONSTRATIONS]
+        sections.append("VERIFIED DEMONSTRATIONS (examples only; not evidence for the current question)\n\n" + "\n\n".join(rendered))
+    sections.append(
+        "TASK\nThe current question and explicit retrieval scope and parameters define the requested context. Retrieved rows provide the factual result values. A contextual field such as season or constructor need not be repeated in every row when it is established by the retrieval context; do not refuse solely because it is absent from individual rows. Never invent missing factual values. If the requested information cannot be established from the question, scope, parameters, and rows, clearly state that context is insufficient. Answer concisely and readably, avoid unsupported conclusions, and preserve numbers exactly.\n"
+        f"Current question: {question}"
+    )
+    return "\n\n".join(sections)
+
+
+def build_explanation_prompt(prompt_block, prompt_style="zero_shot"):
+    """Build a prediction prompt whose only context is the supplied prompt block."""
+    if prompt_style.casefold() not in {"zero_shot", "few_shot"}:
+        raise ValueError("prompt_style must be 'zero_shot' or 'few_shot'")
+    return (f"PERSONA\n{PERSONA}\n\nCONTEXT\n{prompt_block}\n\nTASK\n"
+            "Write a concise explanation (at most 180 words) using only the context above. Use four labeled sections on separate lines: Prediction, Local SHAP, Graph evidence, and Global context. Put every bullet on its own line. State the supplied score, threshold, and class; say the score is not a calibrated probability. Report each listed feature name, input value, and contribution magnitude; use neutral wording for interpret_with_care features. You must distinguish starting grid from qualifying position. For qualifying position, state the exact qualified P... graph fact when present, otherwise NO MATCHING FACT. Preserve the driver_form podium-rate evidence when supplied. Use only explicit graph matches; never infer evidence from model inputs, claim causes, invent values, or imply contributions sum to the model score. Cite shared graph facts once. Include relevant pre-race and global context without repetition.")
+
+
+def _format_explanation(text: str) -> str:
+    """Put inline Markdown section headings and bullets on readable separate lines."""
+    text = text.replace("\r\n", "\n").strip()
+    text = re.sub(
+        r"\*\*(Prediction|Local SHAP|Graph evidence|Global context)\*\*\s*-\s*",
+        r"\n\n\1\n- ",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(r"[ \t]+-[ \t]+", "\n- ", text)
+    text = re.sub(
+        r"(?i)same (?:fact|as (?:the )?starting grid)[,:]?\s*[\"“]?"
+        r"(qualified\s+P\d+\.?)[\"”]?",
+        r"\1",
+        text,
+    )
+    text = re.sub(r"(?m)^[ \t]*-[ \t]*$", "", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = "\n".join(line.rstrip() for line in text.splitlines())
+    sections = text.split("\n\n")
+    for index, section in enumerate(sections):
+        if not section.startswith("Graph evidence\n"):
+            continue
+        lines = section.splitlines()
+        grouped: dict[str, list[str]] = {}
+        order: list[str] = []
+        for line in lines[1:]:
+            if line.startswith("- ") and ": " in line:
+                label, fact = line[2:].split(": ", 1)
+                if fact not in grouped:
+                    grouped[fact] = []
+                    order.append(fact)
+                if label not in grouped[fact]:
+                    grouped[fact].append(label)
+            else:
+                order.append(line)
+        formatted = [lines[0]]
+        for item in order:
+            if item in grouped:
+                labels = " and ".join(grouped[item])
+                formatted.append(f"- {labels}: {item}")
+            else:
+                formatted.append(item)
+        sections[index] = "\n".join(formatted)
+    return "\n\n".join(sections).strip()
+
+
+def _graph_evidence_from_prompt(prompt_block: str) -> list[str]:
+    """Render feature evidence from the package's explicit match lines only."""
+    inside = False
+    matched: dict[str, list[str]] = {}
+    unmatched: list[str] = []
+
+    for line in prompt_block.splitlines():
+        if line.startswith("EXACT GRAPH FACT MATCHING"):
+            inside = True
+            continue
+        if inside and line.startswith("IMPORTANT:"):
+            break
+        if not inside or not line.startswith("- Feature: "):
+            continue
+
+        feature = line[len("- Feature: "):].split(" | Model input:", 1)[0]
+        if " | Matching graph evidence: " in line:
+            fact = line.split(" | Matching graph evidence: ", 1)[1]
+            matched.setdefault(fact, []).append(feature)
+        elif " | Graph evidence: NO MATCHING FACT." in line:
+            unmatched.append(feature)
+
+    evidence = [
+        f"- {' and '.join(features)}: {fact}"
+        for fact, features in matched.items()
+    ]
+    evidence.extend(f"- {feature}: NO MATCHING FACT." for feature in unmatched)
+    return evidence
+
+
+def _set_graph_evidence(text: str, prompt_block: str) -> str:
+    """Use the package's exact graph-match decisions in the rendered answer."""
+    evidence = _graph_evidence_from_prompt(prompt_block)
+    if not evidence:
+        return text
+
+    lines = text.splitlines()
+    start = next(
+        (i for i, line in enumerate(lines) if line.strip().casefold() == "graph evidence"),
+        None,
+    )
+    end = next(
+        (
+            i for i, line in enumerate(lines)
+            if start is not None and i > start and line.strip().casefold() in {
+                "global context", "pre-race facts"
+            }
+        ),
+        None,
+    )
+    replacement = ["Graph evidence", *evidence]
+    if start is None:
+        insert_at = next(
+            (i for i, line in enumerate(lines) if line.strip().casefold() == "global context"),
+            len(lines),
+        )
+        lines[insert_at:insert_at] = replacement + [""]
+    else:
+        if end is not None:
+            replacement.append("")
+        lines[start:(end if end is not None else len(lines))] = replacement
+    return "\n".join(lines).strip()
+
+
+def _model_id(model_key: str) -> str:
+    return next(
+        (m["id"] for m in MODELS if m["key"] == model_key),
+        model_key,
+    )
+
+
+def _result(
+    model_id: str,
+    prompt: str,
+    fallback: str,
+    call: dict[str, Any],
+) -> dict[str, Any]:
+    failed = bool(call["error"])
+
+    return {
+        "text": fallback if failed else call["text"],
+        "ui_text": "API connection error" if failed else call["text"],
+        "error": failed,
+        "used_fallback": failed,
+        "model": model_id,
+        "latency": float(call["latency"]),
+        "tokens": call["tokens"],
+        "prompt": prompt,
+
+        # Diagnostic information from the Groq client.
+        "finish_reason": call.get("finish_reason"),
+        "raw_content_length": call.get("raw_content_length"),
+        "visible_content_length": call.get("visible_content_length"),
+        "error_category": call.get("error_category"),
+    }
+
+
+def answer(
+    model_key: str,
+    question: str,
+    intent: str,
+    entities: dict[str, Any],
+    rows: list[dict[str, Any]],
+    scope_note: str = "",
+    prompt_style: str = "zero_shot",
+) -> dict[str, Any]:
+    """Answer from retrieved rows. Empty rows short-circuit without an API call."""
+
+    model_id = _model_id(model_key)
+
+    if not rows:
+        return {
+            "text": NO_DATA_MESSAGE,
+            "ui_text": NO_DATA_MESSAGE,
+            "error": False,
+            "used_fallback": True,
+            "model": model_id,
+            "latency": 0.0,
+            "tokens": {"input": 0, "output": 0},
+            "prompt": "",
+            "finish_reason": None,
+            "raw_content_length": 0,
+            "visible_content_length": 0,
+            "error_category": None,
+        }
+
+    prompt = build_answer_prompt(question, intent, entities, rows, scope_note, prompt_style)
+
+    return _result(
+        model_id,
+        prompt,
+        direct_reading(intent, entities, rows),
+        _client.complete(model_id, prompt),
+    )
+
+
+def explain(
+    model_key: str,
+    pkg: dict[str, Any],
+    prompt_style: str = "zero_shot",
+) -> dict[str, Any]:
+    """Explain a prediction using only pkg['prompt_block']; display fields are never read."""
+
+    model_id = _model_id(model_key)
+    prompt_block = pkg["prompt_block"]
+
+    prompt = build_explanation_prompt(prompt_block, prompt_style)
+    call = _client.complete(model_id, prompt)
+    if not call["error"]:
+        text = _format_explanation(call["text"])
+        call = {**call, "text": _set_graph_evidence(text, prompt_block)}
+
+    return _result(
+        model_id,
+        prompt,
+        explanation_reading(prompt_block),
+        call,
+    )
+
+
+__all__ = ["answer", "explain", "build_answer_prompt", "build_explanation_prompt"]
