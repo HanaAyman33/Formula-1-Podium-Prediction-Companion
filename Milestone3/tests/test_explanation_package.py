@@ -5,6 +5,7 @@ import copy
 import sys
 import warnings
 from pathlib import Path
+from unittest.mock import patch
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +57,98 @@ def test_window_mismatch_is_reported():
     f = _stub_facts(); f["facts"]["driver_form"]["races_considered"] = 5
     pkg = E.merge_package(P.predict_known(RACE, DRIVER), f, RACE, DRIVER, 9)
     assert pkg["checks"]["driver_form_window_matches_model"] is False
+
+
+def _prediction_for(*features, grid=19, qualifying=20):
+    feature_values = {
+        "grid_clean": float(grid),
+        "quali_pos": None if qualifying is None else float(qualifying),
+        "drv_podium_rate_w10": 0.7,
+    }
+    top = [
+        {
+            "feature": feature,
+            "value": feature_values.get(feature, 20.0),
+            "shap": 0.05,
+        }
+        for feature in features
+    ]
+    return {
+        "probability": 0.12,
+        "threshold": 0.31,
+        "class": "not podium",
+        "predicted_podium": False,
+        "missing_features": [],
+        "shap": {"base_value": 0.2, "top_positive": top, "top_negative": []},
+        "actual_finish": 77,
+    }
+
+
+def test_pr04_grid_and_qualifying_entry_facts_match_their_features():
+    facts = _stub_facts()
+    facts["facts"]["entry"]["grid"] = 19
+    facts["facts"]["entry"]["quali_position"] = 20
+    pkg = E.merge_package(
+        _prediction_for("grid_clean", "quali_pos"),
+        facts,
+        RACE,
+        DRIVER,
+        9,
+    )
+    by_feature = {c["feature"]: c for c in pkg["contributions"]["up"]}
+    assert "grid position P19" in by_feature["grid_clean"]["fact"]
+    assert "qualified P20" in by_feature["quali_pos"]["fact"]
+    assert "0.80 as an 80% chance" not in pkg["prompt_block"]
+    assert "0.12" in pkg["prompt_block"]
+    assert "0.31" in pkg["prompt_block"]
+
+
+def test_pr07_grid_matches_but_missing_qualifying_does_not():
+    facts = _stub_facts()
+    facts["facts"]["entry"]["grid"] = 20
+    facts["facts"]["entry"]["quali_position"] = None
+    pkg = E.merge_package(
+        _prediction_for(
+            "grid_clean",
+            "quali_pos",
+            "drv_podium_rate_w10",
+            grid=20,
+            qualifying=None,
+        ),
+        facts,
+        RACE,
+        DRIVER,
+        9,
+    )
+    by_feature = {c["feature"]: c for c in pkg["contributions"]["up"]}
+    assert "grid position P20" in by_feature["grid_clean"]["fact"]
+    assert by_feature["quali_pos"]["fact"] == E.NO_FACT
+    assert by_feature["quali_pos"]["fact_key"] == "entry"
+    assert by_feature["drv_podium_rate_w10"]["fact_key"] == "driver_form"
+    assert "last 10 races before" in by_feature["drv_podium_rate_w10"]["fact"]
+    assert "NO MATCHING FACT" in pkg["prompt_block"]
+    assert "qualified P" not in by_feature["quali_pos"]["fact"]
+
+
+def test_overlapping_feature_instruction_is_separate_from_description():
+    global_data = {
+        "features": [{"feature": "grid_clean", "sign_flip": True}],
+        "group_share_pct": {"grid": 100.0},
+        "n_rows": 10,
+        "years": [2020, 2021],
+    }
+    with patch.object(E.G, "load_global_importance", return_value=global_data):
+        pkg = E.merge_package(
+            _prediction_for("grid_clean"),
+            _stub_facts(),
+            RACE,
+            DRIVER,
+            9,
+            top_global=0,
+        )
+    assert "starting grid position = 19: changed the score by about 5.0 points." in pkg["prompt_block"]
+    assert "SHAP INSTRUCTION: for features marked interpret_with_care" in pkg["prompt_block"]
+    assert "[sign is partly" not in pkg["prompt_block"]
 
 
 if __name__ == "__main__":

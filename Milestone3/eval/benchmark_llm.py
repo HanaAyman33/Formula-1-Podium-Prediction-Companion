@@ -719,7 +719,24 @@ def main(argv=None):
     missing = sum(len(r.get("metrics", {}).get("missing_expected_headline_values", [])) for r in records)
     print(f"Live responses: {calls-failures}/{calls}; API failures: {failures}; fallback rate: {fallbacks}/{calls}")
     print(f"Latency: {sum(latencies):.3f}s total, {sum(latencies)/len(latencies):.3f}s average; tokens: {input_tokens} input, {output_tokens} output")
-    print(f"Unsupported numerical claims: {unsupported}; missing expected headline values: {missing}; numeric grounding failures: {unsupported}")
+    print(f"Unsupported numerical claims: {unsupported}; missing expected headline values: {missing}")
+    print("Per-model/style means (latency seconds, input tokens, output tokens; numeric-grounding failures):")
+    groups = sorted({(r["model_key"], r["prompt_style"]) for r in records})
+    for model_key, style in groups:
+        subset = [r for r in records if r["model_key"] == model_key and r["prompt_style"] == style]
+        count = len(subset)
+        mean = lambda key: sum((r.get(key) or 0) for r in subset) / count
+        grounding_failures = sum(
+            len((r.get("metrics") or {}).get("numeric_grounding_failures", []))
+            for r in subset
+        )
+        missing_values = sum(
+            len((r.get("metrics") or {}).get("missing_expected_headline_values", []))
+            for r in subset
+        )
+        print(f"  {model_key} {style}: n={count}, latency={mean('latency'):.3f}, "
+              f"input={mean('input_tokens'):.1f}, output={mean('output_tokens'):.1f}, "
+              f"grounding_failures={grounding_failures}, missing_headlines={missing_values}")
     print(f"Elapsed wall time: {time.perf_counter()-started:.2f}s")
     print(f"JSON: {OUT_JSON}; CSV: {OUT_CSV}")
 

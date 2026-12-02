@@ -38,29 +38,6 @@ def _error_category(exc: Exception, response_received: bool) -> str:
     return "response_parsing" if response_received else "request"
 
 
-def _safe_error_message(exc: Exception, key: str | None) -> str:
-    """Return a short diagnostic with credentials and bearer tokens redacted."""
-    messages = [str(exc)]
-    cause = exc.__cause__ or exc.__context__
-    if cause is not None:
-        messages.append(f"cause {type(cause).__name__}: {cause}")
-    message = "; ".join(part for part in messages if part)
-    if key:
-        message = message.replace(key, "[REDACTED]")
-    message = re.sub(
-        r"(?i)(authorization\s*[:=]\s*bearer\s+|bearer\s+)[^\s,;]+",
-        r"\1[REDACTED]",
-        message,
-    )
-    message = re.sub(
-        r"(?i)(https?://)[^/@\s]+:[^/@\s]+@",
-        r"\1[REDACTED]@",
-        message,
-    )
-    message = re.sub(r"\b(?:gsk_|sk-)[A-Za-z0-9_-]{8,}\b", "[REDACTED]", message)
-    return " ".join(message.split())[:240]
-
-
 def _visible_content(content: str | None) -> str:
     """Remove reasoning blocks and return only user-facing completion content."""
     text = content or ""
@@ -90,10 +67,7 @@ def complete(model_id: str, prompt: str) -> dict[str, Any]:
     key = os.getenv("GROQ_API_KEY")
 
     if not key or not key.strip():
-        logger.error(
-            "Groq request failed category=missing_key error_type=MissingAPIKey "
-            "message=GROQ_API_KEY is not configured"
-        )
+        logger.error("API connection error")
         return {
             "error": True,
             "text": "",
@@ -162,15 +136,7 @@ def complete(model_id: str, prompt: str) -> dict[str, Any]:
                 "empty_response" if failed else None
             )
             if failed:
-                logger.warning(
-                    "Groq response unusable category=%s finish_reason=%s "
-                    "output_tokens=%d raw_content_length=%d visible_content_length=%d",
-                    error_category,
-                    finish_reason,
-                    tokens["output"],
-                    len(raw_content),
-                    len(content),
-                )
+                logger.warning("API connection error")
 
             return {
                 "error": failed,
@@ -183,12 +149,7 @@ def complete(model_id: str, prompt: str) -> dict[str, Any]:
 
         except Exception as exc:
             last_category = _error_category(exc, response_received)
-            logger.error(
-                "Groq request failed category=%s error_type=%s message=%s",
-                last_category,
-                type(exc).__name__,
-                _safe_error_message(exc, key),
-            )
+            logger.error("API connection error")
             if attempt == RETRIES:
                 break
 

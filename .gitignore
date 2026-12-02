@@ -1,3 +1,7 @@
 .ipynb_checkpoints/ 
 config.txt
+.env
+.streamlit/secrets.toml
 test_conn.py
+
+.venv312/

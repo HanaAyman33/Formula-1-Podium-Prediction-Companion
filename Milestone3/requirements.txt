@@ -1,0 +1,3 @@
+-r requirements-nlu.txt
+python-dotenv>=1.0
+openai>=1.30

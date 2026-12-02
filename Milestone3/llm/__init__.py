@@ -24,17 +24,20 @@ def build_answer_prompt(question, intent, entities, rows, scope_note="", prompt_
     style = prompt_style.casefold()
     if style not in {"zero_shot", "few_shot"}:
         raise ValueError("prompt_style must be 'zero_shot' or 'few_shot'")
+    scope = "Points are Grand Prix only; sprints are excluded. Missing values are absent, not zero."
+    if scope_note:
+        scope += " " + scope_note
     sections = [
         f"PERSONA\n{PERSONA}",
-        "CONTEXT\nScope: " + (scope_note or "Only the scope represented by the retrieved rows.") +
-        f"\nIntent: {intent}\nCurrent retrieved rows (only factual evidence; preserve exactly):\n{json.dumps(rows, ensure_ascii=False, indent=2, default=str)}",
+        "CONTEXT\nScope: " + scope +
+        f"\nQuestion: {question}\nIntent: {intent}\nEntities: {json.dumps(entities, ensure_ascii=False, sort_keys=True, default=str)}" +
+        f"\nRetrieved rows (only factual evidence; preserve exactly):\n{json.dumps(rows, ensure_ascii=False, indent=2, default=str)}",
     ]
     if style == "few_shot":
         rendered = [f"{case}\nQuestion: {q}\nRetrieved rows:\n{json.dumps(rs, ensure_ascii=False, indent=2)}\nGrounded answer: {a}" for case, q, rs, a in _DEMONSTRATIONS]
         sections.append("VERIFIED DEMONSTRATIONS (examples only; not evidence for the current question)\n\n" + "\n\n".join(rendered))
     sections.append(
-        "TASK\nThe current question and explicit retrieval scope and parameters define the requested context. Retrieved rows provide the factual result values. A contextual field such as season or constructor need not be repeated in every row when it is established by the retrieval context; do not refuse solely because it is absent from individual rows. Never invent missing factual values. If the requested information cannot be established from the question, scope, parameters, and rows, clearly state that context is insufficient. Answer concisely and readably, avoid unsupported conclusions, and preserve numbers exactly.\n"
-        f"Current question: {question}"
+        "TASK\nUse only the current context. Quote numeric values exactly as shown; do not add names or counts that are not supported by it. When the question asks for all or every matching item, include each matching retrieved row and requested field; check that your list includes the first and last matching rows. For a list of Grands Prix, include both the Grand Prix name and its circuit when both are present in a retrieved row. A contextual field established by the question, entities, scope, or parameters need not be repeated in every row. If the requested information cannot be established from the context, say it is insufficient. State the scope of the answer and answer concisely and readably."
     )
     return "\n\n".join(sections)
 
@@ -44,12 +47,27 @@ def build_explanation_prompt(prompt_block, prompt_style="zero_shot"):
     if prompt_style.casefold() not in {"zero_shot", "few_shot"}:
         raise ValueError("prompt_style must be 'zero_shot' or 'few_shot'")
     return (f"PERSONA\n{PERSONA}\n\nCONTEXT\n{prompt_block}\n\nTASK\n"
-            "Write a concise explanation (at most 180 words) using only the context above. Use four labeled sections on separate lines: Prediction, Local SHAP, Graph evidence, and Global context. Put every bullet on its own line. State the supplied score, threshold, and class; say the score is not a calibrated probability. Report each listed feature name, input value, and contribution magnitude; use neutral wording for interpret_with_care features. You must distinguish starting grid from qualifying position. For qualifying position, state the exact qualified P... graph fact when present, otherwise NO MATCHING FACT. Preserve the driver_form podium-rate evidence when supplied. Use only explicit graph matches; never infer evidence from model inputs, claim causes, invent values, or imply contributions sum to the model score. Cite shared graph facts once. Include relevant pre-race and global context without repetition.")
+            "Write a concise explanation for a Formula 1 fan using only the context above. Aim for about 180 words where possible, but use more space rather than omit required content. Use exactly four labeled sections on separate lines: Prediction, Local SHAP, Graph evidence, and Global context. Put each label on its own line, separated from the prior text, and include at least one context-supported bullet in every section. Never combine section labels with a preceding sentence or bullet. Put every bullet on its own line. State the supplied score, threshold, and class; say the score is not a calibrated probability. Explain which listed features pushed the score up or down and by roughly how much, naming the feature and input value; use neutral wording for interpret_with_care features. You must distinguish starting grid from qualifying position. For qualifying position, state the exact qualified P... graph fact when present, otherwise NO MATCHING FACT. Preserve the driver_form podium count and average-finish evidence when supplied; do not list every historical result. Use only explicit graph matches; never infer evidence from model inputs, claim causes, invent values, or imply contributions sum to the model score. Do not use causal wording such as drives, causes, leads to, or determines; describe contributions only as changes to the model score. Cite shared graph facts once. Include relevant pre-race and global context without repetition.")
 
 
 def _format_explanation(text: str) -> str:
     """Put inline Markdown section headings and bullets on readable separate lines."""
     text = text.replace("\r\n", "\n").strip()
+    text = re.sub(
+        r"(?i)(?<=\S)\s+\*{0,2}(Prediction|Local SHAP|Graph evidence|Global context)\*{0,2}:\s*",
+        r"\n\n\1\n",
+        text,
+    )
+    text = re.sub(
+        r"(?im)^\s*(Prediction|Local SHAP|Graph evidence|Global context):\s*",
+        r"\1\n",
+        text,
+    )
+    text = re.sub(
+        r"(?i)(?<=\S)\s+\*{0,2}(Prediction|Local SHAP|Graph evidence|Global context)\*{0,2}(?=\s*(?:\n|[-•]))",
+        r"\n\n\1\n",
+        text,
+    )
     text = re.sub(
         r"\*\*(Prediction|Local SHAP|Graph evidence|Global context)\*\*\s*-\s*",
         r"\n\n\1\n- ",

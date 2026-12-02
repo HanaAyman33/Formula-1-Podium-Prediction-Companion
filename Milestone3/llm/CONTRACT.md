@@ -1,4 +1,4 @@
-# LLM layer contract (Member 4 handoff)
+# LLM layer contract (Member 3 / Member 4 handoff)
 
 All imports work headless; there is no Streamlit dependency. `answer()` uses only the caller's retrieved `rows` as factual context. The LLM does not write Cypher or fill gaps. Graph-answer prompts have explicit PERSONA, CONTEXT, and TASK sections. The context includes the requested scope and a JSON rendering of retrieved rows; rows remain unchanged and are the only factual evidence. Empty rows short-circuit before prompt construction. Temperature is zero. `GROQ_API_KEY` is read from the process environment or `.env`; no credentials belong in source, logs, or this document.
 
@@ -61,13 +61,15 @@ Rows are dicts keyed by the returned columns. Template columns, from `retrieval/
 explain(model_key, pkg, prompt_style="zero_shot") -> dict
 ```
 
-It returns the same eight keys and failure semantics as `answer()`. The only package field accessed is `pkg["prompt_block"]`; its contents are inserted verbatim between the persona and task line. It never reads `pkg["display"]` or any other `display.*` value. Both styles keep this path context-only: `pkg["prompt_block"]` is the sole context and QA demonstrations are not inserted, so no unrelated graph facts enter a prediction explanation. Prediction fallback reads only the up/down feature contribution lines in `prompt_block`.
+It returns the same eight keys and failure semantics as `answer()`. The Member 3 answer function must use only `pkg["prompt_block"]`; its contents are inserted verbatim between the persona and task line. It never reads `pkg["display"]` or any other `display.*` value. Both styles keep this path context-only: `pkg["prompt_block"]` is the sole context and QA demonstrations are not inserted, so no unrelated graph facts enter a prediction explanation. Prediction fallback reads only the up/down feature contribution lines in `prompt_block`.
 
 `prediction.explanation_package.merge_package()` builds these top-level package keys: `race_id`, `driver_id`, `constructor_id`, `cutoff_date`, `entry`, `prediction`, `contributions`, `global_context`, `facts`, `queries`, `prompt_block`, `display`, `checks`.
 
 | `pkg["display"]` field | Classification | Use |
 |---|---|---|
 | `actual_finish` | UI only (prediction view) | Observed race finish; never send to LLM or include in prompt/logged prompt. |
+
+**Member 4 prediction view handoff:** use `pkg["prediction"]` for `probability`, `threshold`, `predicted_podium`, `class`, and `missing_features`; use `pkg["contributions"]` for the up/down SHAP feature values; use `pkg["global_context"]` for model-wide context; use `pkg["display"]["actual_finish"]` only to show the observed finish in the UI. Member 3 receives only `pkg["prompt_block"]`.
 
 The prediction uses 29 features (from `clean/feature_config.json`): `grid_clean`, `pole`, `pit_lane_start`, `front_row`, `team_best_grid`, `grid_vs_team`, `quali_pos`, `quali_gap_pct`, `q1_gap_pct`, `grid_minus_quali`, `drv_podium_rate_w10`, `drv_finish_rel_w10`, `drv_career_starts`, `drv_career_podium_rate`, `team_podium_rate_w10`, `team_finish_rel_w10`, `drv_champ_pos_prev`, `drv_pts_share_prev`, `drv_wins_prev`, `con_champ_pos_prev`, `con_pts_share_prev`, `con_wins_prev`, `drv_circuit_prev_starts`, `drv_circuit_prev_podiums`, `circuit_front_row_podium_rate`, `field_size`, `season_progress`, `age`, `home_race`. `predict(features, race_id=None, driver_id=None, k=3, n_perm=6, lime=False)` returns `probability`, `threshold`, `predicted_podium`, `class`, `missing_features`, `shap` (`base_value`, `top_positive`, `top_negative`), and `actual_finish`. The package builder copies top positive/negative SHAP items into `contributions.up/down`, and builds pre-race graph facts into the `PRE-RACE FACTS` portion of `prompt_block`.
 
@@ -87,3 +89,7 @@ Neo4j reads `retrieval/config.txt` through `retrieval/Create_kg.py:read_config()
 Run from `Milestone3/` with Python 3.12: `.venv312\Scripts\python.exe eval\benchmark_llm.py --dry-run`. The dry run resolves the ten selected QA gold templates through Neo4j, builds prompts, writes JSON/CSV, and makes zero Groq inference calls. Select cases/models with `--cases QA-001,QA-008` and `--models gpt_oss_20b,qwen3_8_27b`. A single live combination requires `--run --case QA-001 --model gpt_oss_20b --style zero_shot`. The complete 60-call experiment requires the explicit `--run-full` option. Benchmark output is written to `eval/results/benchmark_llm.json` and `.csv`; these outputs are not committed or prepopulated with fabricated results.
 
 Automated metrics include successful responses and API failures (from returned error status), fallback rate, per-call latency and token usage, finish reason, unsupported numerical claims (numbers absent from rows and original turns), missing headline values present in retrieved rows, and numeric grounding against those rows. These are mechanical checks, not qualitative assessment; answer clarity, completeness, and whether a claim is semantically supported still require manual review. A failed live response is labeled from the API result; no injected-fault examples are counted as benchmark failures.
+
+`eval/quality_sheet.py` runs 40 answerable QA rows per selected model, prints live answers, checkpoints successful API responses, and resumes from the first missing case. It does not include fallback text as a model answer. `eval/results/quality_sheet.csv` has blank fields for two raters to score fluency (1–5) and flag causal language. Run it after `eval/run_testsets.py` has produced at least 40 answerable rows: `python eval/quality_sheet.py`.
+
+`eval/benchmark_llm_coverage.py` compares the enabled models on the ten behavioral out-of-scope QA cases and seven valid live prediction packages. It records only live model outputs, reports refusal by a phrase heuristic, and checks explanation section presence, unsupported numbers, graph-evidence matching, and causal wording. The CSV leaves correctness, faithfulness, and explanation-fidelity fields for review. API errors are recorded as `API connection error` and are not scored as model responses.
