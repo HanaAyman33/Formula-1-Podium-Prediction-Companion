@@ -31,5 +31,3 @@ python tools/build_queries.py               # after editing anything in queries/
 ```
 
 Expected graph: 51,113 nodes and 163,510 relationships.
-
-`config.txt` may also contain an optional `DATABASE=` line (the grader's does); the script reads every value by key and never hardcodes a database name.
