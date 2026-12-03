@@ -34,6 +34,11 @@ class ClientFilteringTests(unittest.TestCase):
         self.assertNotIn("include_reasoning", kwargs)
         self.assertEqual(result["finish_reason"], "stop")
 
+    def test_citation_markers_removed_and_line_breaks_kept(self):
+        raw = 'Scope: GP only' + chr(10) * 2 + '- 2020: **2** podiums【{"podiums": 2}】.' + chr(10) + '- done'
+        want = 'Scope: GP only' + chr(10) * 2 + '- 2020: **2** podiums.' + chr(10) + '- done'
+        self.assertEqual(client._visible_content(raw), want)
+
     @staticmethod
     def _exception(cls, message):
         exc = cls.__new__(cls)

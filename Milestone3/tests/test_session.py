@@ -10,7 +10,7 @@ for p in (ROOT, ROOT / "retrieval"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from app.session import ChatSession, prefill_from_message  # noqa: E402
+from app.session import ChatSession, llm_question, prefill_from_message  # noqa: E402
 from app.turn_log import chat_record, log_turn  # noqa: E402
 
 
@@ -89,6 +89,14 @@ class SessionTests(unittest.TestCase):
         t = self.ask("And in 2020?")
         self.assertEqual(t["kind"], "clarify")
         self.assertEqual(fake_retrieve.calls, [])
+
+    def test_llm_gets_standalone_follow_up_question(self):
+        t = self.ask("How many podiums did Leclerc get in 2022?")
+        self.assertEqual(llm_question(t), "How many podiums did Leclerc get in 2022?")
+        self.assertEqual(llm_question(self.ask("And in 2020?")), "How many podiums did Leclerc get in 2020?")
+        self.assertEqual(llm_question(self.ask("What about Norris?")), "How many podiums did Lando Norris get in 2020?")
+        self.ask("Norris or Ricciardo at McLaren?")
+        self.assertEqual(llm_question(self.ask("What about Piastri?")), "Norris or Oscar Piastri at McLaren?")
 
     def test_follow_up_query_message_carries_original_question(self):
         self.ask("How many podiums did Leclerc get in 2022?")

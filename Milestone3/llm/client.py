@@ -53,6 +53,8 @@ def _visible_content(content: str | None) -> str:
         text,
         flags=re.IGNORECASE | re.DOTALL,
     )
+    # gpt-oss sometimes appends raw citation markers such as 【{"driver": ...}】: drop them, the trace shows the rows.
+    text = re.sub(r"\s*【[^】]*】", "", text)
     # Keep line breaks: answers use Markdown lists/tables and the explanation needs one section per line.
     text = re.sub(r"[ \t]{2,}", " ", text)
     text = re.sub(r"[ \t]+\n", "\n", text)

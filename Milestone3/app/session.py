@@ -83,6 +83,7 @@ class ChatSession:
         self.intent: str | None = None
         self.entities: dict | None = None
         self.last_full_message: str | None = None
+        self.last_full_entities: dict = {}
         self.pending: dict | None = None               # {"intent", "slot", "question", "options"?}
 
     def cache_view(self) -> dict:
@@ -262,6 +263,7 @@ class ChatSession:
         self.intent, self.entities = intent, ents
         if not follow:
             self.last_full_message = msg
+            self.last_full_entities = _entity_summary(ents)
         t = self._turn(msg, label=label, intent=intent, classifier_reason=reason,
                        entities=_entity_summary(ents), resolved_from=resolved_from)
 
@@ -287,9 +289,11 @@ class ChatSession:
 
         if follow and self.last_full_message and self.last_full_message != msg:
             text = self.last_full_message if self.followup_message == "cached" else f"{self.last_full_message} {msg}"
+            t["followup_of"] = self.last_full_message
+            t["followup_entities"] = getattr(self, "last_full_entities", {})
         else:
             text = msg
-        t["query_message"] = text
+        t["query_message"] = text            # for choosing the template only; the LLM gets llm_question()
         if self.retrieve_fn is None:
             t.update(kind="error", text="No knowledge-graph connection is configured.")
             return self._finish(t)
@@ -302,6 +306,67 @@ class ChatSession:
         elif kind == "error":
             t["text"] = "The knowledge graph could not be queried, so there is no answer for this turn."
         return self._finish(t)
+
+
+def _year_of(e: dict):
+    return e.get("season") if e.get("season") is not None else (e.get("race") or {}).get("year")
+
+
+def _restate(prev: str, old: dict, new: dict) -> str | None:
+    """The earlier question with its changed names and years swapped for the current ones, or None if a changed
+    entity cannot be found in its wording (then llm_question falls back to a descriptive form)."""
+    q, todo = prev, 0
+    for key in ("drivers", "constructors"):
+        olds, news = old.get(key, []), new.get(key, [])
+        repl = [n for n in news if n not in olds]
+        for o in olds:
+            if o in news or not repl:
+                continue
+            todo += 1
+            n = repl.pop(0)
+            for form in [o] + sorted(o.split(), key=len, reverse=True):
+                pat = re.compile(rf"\b{re.escape(form)}\b", re.I)
+                if len(form) > 2 and pat.search(q):
+                    q, todo = pat.sub(n, q, count=1), todo - 1
+                    break
+    oy, ny = _year_of(old), _year_of(new)
+    if ny is not None and ny != oy:
+        todo += 1
+        if oy is not None and re.search(rf"\b{oy}\b", q):
+            q, todo = re.sub(rf"\b{oy}\b", str(ny), q), todo - 1
+    for k in ("year_from", "year_to"):
+        if new.get(k) is not None and new.get(k) != old.get(k):
+            todo += 1
+            if old.get(k) is not None and re.search(rf"\b{old[k]}\b", q):
+                q, todo = re.sub(rf"\b{old[k]}\b", str(new[k]), q), todo - 1
+    return q if todo == 0 and q != prev else None
+
+
+def llm_question(turn: dict) -> str:
+    """The question the LLM answers. A follow-up ("And in 2020?") becomes one standalone question: the earlier
+    question rewritten for the entities now in the cache, so the model never sees (and answers) the old ones."""
+    prev = turn.get("followup_of")
+    if not prev:
+        return turn["message"]
+    e = turn.get("entities") or {}
+    restated = _restate(prev, turn.get("followup_entities") or {}, e)
+    if restated:
+        return restated
+    parts = []
+    if e.get("drivers"):
+        parts.append(" vs ".join(e["drivers"]))
+    if e.get("constructors"):
+        parts.append(", ".join(e["constructors"]))
+    if e.get("race"):
+        parts.append(f'the {e["race"].get("year")} {e["race"].get("name")}')
+    elif e.get("circuit"):
+        parts.append(e["circuit"])
+    if e.get("season") is not None and not e.get("race"):
+        parts.append(f'season {e["season"]}')
+    elif e.get("year_from") or e.get("year_to"):
+        parts.append(f'{e.get("year_from") or "the start"} to {e.get("year_to") or "the end"}')
+    return (f'Follow-up "{turn["message"]}" to an earlier {turn.get("intent")} question, now about: '
+            f'{"; ".join(parts)}. Answer for these entities only.')
 
 
 # ---------------------------------------------------------------------- prediction pre-fill from the chat message

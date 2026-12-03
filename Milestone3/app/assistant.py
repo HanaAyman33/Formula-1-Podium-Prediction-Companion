@@ -20,7 +20,7 @@ for p in (ROOT, ROOT / "retrieval"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from app.session import ChatSession  # noqa: E402
+from app.session import ChatSession, llm_question  # noqa: E402
 from app.turn_log import chat_record, log_turn, new_session_id, prediction_record  # noqa: E402
 
 NO_DATA = "The knowledge graph has no data for that question"
@@ -101,7 +101,8 @@ class Assistant:
         answers = []
         if turn["kind"] in ("answer", "no_data"):
             r = turn["retrieval"]
-            question = turn.get("query_message") or message
+            question = llm_question(turn)
+            turn["llm_question"] = question
             for key in dict.fromkeys(models):          # same model twice -> one call
                 a = answer(key, question, turn["intent"], turn.get("entities") or {}, r["rows"],
                            scope_note=scope_note(turn), prompt_style=prompt_style)

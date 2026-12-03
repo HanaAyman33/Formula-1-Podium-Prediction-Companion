@@ -51,6 +51,9 @@ copy .env.example .env                                     # set GROQ_API_KEY=..
 * **Neo4j**: start the Milestone 2 database (Neo4j Desktop). If it is empty, build it once with
   `python retrieval/Create_kg.py` (the CSVs are in `retrieval/`). The schema is the Milestone 2 schema, unchanged;
   Milestone 3 only reads it with parameterised Cypher, nothing is written.
+  `DATABASE=` in `config.txt` is optional: leave it out to use the server's default database. On Neo4j Aura the
+  database is named after the instance (the `<instance-id>` in its URI), not `neo4j`, so `DATABASE=neo4j` fails there with
+  "database does not exist". Free Aura instances pause after a few days unused: resume them in the Aura console.
 * **Groq key**: in `.env` or `.streamlit/secrets.toml` (`GROQ_API_KEY = "..."`). Both files are git-ignored. Without a
   key the app still runs: every answer shows `API connection error` followed by a direct reading of the rows.
 * `python -m llm.verify_models` lists which configured model ids the key can reach.
