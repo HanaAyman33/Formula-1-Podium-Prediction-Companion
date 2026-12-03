@@ -1,3 +1,5 @@
+> **Milestone 3** (Graph-RAG assistant, Streamlit app): see [Milestone3/README.md](Milestone3/README.md).
+
 # Milestone 2: Formula 1 Knowledge Graph (Neo4j)
 
 ## Submitted files

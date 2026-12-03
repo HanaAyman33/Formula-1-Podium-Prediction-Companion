@@ -27,17 +27,20 @@ def build_answer_prompt(question, intent, entities, rows, scope_note="", prompt_
     scope = "Points are Grand Prix only; sprints are excluded. Missing values are absent, not zero."
     if scope_note:
         scope += " " + scope_note
-    sections = [
-        f"PERSONA\n{PERSONA}",
-        "CONTEXT\nScope: " + scope +
-        f"\nQuestion: {question}\nIntent: {intent}\nEntities: {json.dumps(entities, ensure_ascii=False, sort_keys=True, default=str)}" +
-        f"\nRetrieved rows (only factual evidence; preserve exactly):\n{json.dumps(rows, ensure_ascii=False, indent=2, default=str)}",
-    ]
-    if style == "few_shot":
+    few = style == "few_shot"
+    # Few-shot: the demonstrations come first and are labelled as examples, so the current question and its rows
+    # are the last thing before the task and cannot be confused with demonstration evidence.
+    sections = [f"PERSONA\n{PERSONA}"]
+    if few:
         rendered = [f"{case}\nQuestion: {q}\nRetrieved rows:\n{json.dumps(rs, ensure_ascii=False, indent=2)}\nGrounded answer: {a}" for case, q, rs, a in _DEMONSTRATIONS]
         sections.append("VERIFIED DEMONSTRATIONS (examples only; not evidence for the current question)\n\n" + "\n\n".join(rendered))
+    q_label, rows_label = ("Current question", "Current retrieved rows") if few else ("Question", "Retrieved rows")
     sections.append(
-        "TASK\nUse only the current context. Quote numeric values exactly as shown; do not add names or counts that are not supported by it. When the question asks for all or every matching item, include each matching retrieved row and requested field; check that your list includes the first and last matching rows. For a list of Grands Prix, include both the Grand Prix name and its circuit when both are present in a retrieved row. A contextual field established by the question, entities, scope, or parameters need not be repeated in every row. If the requested information cannot be established from the context, say it is insufficient. State the scope of the answer and answer concisely and readably."
+        "CONTEXT\nScope: " + scope +
+        f"\n{q_label}: {question}\nIntent: {intent}\nEntities: {json.dumps(entities, ensure_ascii=False, sort_keys=True, default=str)}" +
+        f"\n{rows_label} (only factual evidence; preserve exactly):\n{json.dumps(rows, ensure_ascii=False, indent=2, default=str)}")
+    sections.append(
+        "TASK\nUse only the current context. Quote numeric values exactly as shown; do not add names or counts that are not supported by it. When the question asks for all or every matching item, include each matching retrieved row and requested field; check that your list includes the first and last matching rows. For a list of Grands Prix, include both the Grand Prix name and its circuit when both are present in a retrieved row. A contextual field such as season or constructor need not be repeated in every row when the question, entities, scope, or parameters already establish it. If the requested information cannot be established from the context, say it is insufficient. State the scope of the answer and answer concisely and readably."
     )
     return "\n\n".join(sections)
 
@@ -82,6 +85,8 @@ def _format_explanation(text: str) -> str:
         text,
     )
     text = re.sub(r"(?m)^[ \t]*-[ \t]*$", "", text)
+    # a section label is followed directly by its first bullet, never by a blank line
+    text = re.sub(r"(?im)^(Prediction|Local SHAP|Graph evidence|Global context)[ \t]*\n(?:[ \t]*\n)+", r"\1\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     text = "\n".join(line.rstrip() for line in text.splitlines())
     sections = text.split("\n\n")

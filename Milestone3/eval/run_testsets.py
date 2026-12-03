@@ -16,8 +16,7 @@ Where the gold answers come from
     pipeline returned are compared with those rows. If the data changes, the gold changes with it.
 
 The pipeline under test is what the app does:  classify -> extract -> merge with the session cache -> missing_question ->
-to_params -> retrieve.  The cache merge below is a minimal stand-in for Member 4's session class: replace Pipeline._merge
-if theirs behaves differently.
+to_params -> retrieve.  Pipeline wraps Member 4's app.session.ChatSession, the same object the app uses.
 
 Failure stages (for Task F), the first one that fails wins:
     intent          wrong label, or the question was refused / sent to "rephrase" when it should be answered
@@ -40,7 +39,6 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
-from copy import deepcopy
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -175,80 +173,22 @@ def compute_gold(item, resolver, session, TPL):
 
 # ============================================================================================ the pipeline under test
 class Pipeline:
-    """classify -> extract -> merge with cache -> missing_question -> to_params -> retrieve (one instance per conversation)."""
+    """The app's own session (app.session.ChatSession: classify -> extract -> cache / clarification -> to_params ->
+    retrieve), one instance per conversation, so the test set scores exactly what the Streamlit app does."""
 
     def __init__(self, session, followup_message="current"):
-        import nlu
         from retrieve import retrieve, NO_DATA_MESSAGE
-        self.nlu, self.retrieve, self.no_data_message = nlu, retrieve, NO_DATA_MESSAGE
-        self.session, self.followup_message = session, followup_message
-        self.intent = self.entities = self.last_full_message = None
-
-    def _merge(self, ex, follow):
-        new = deepcopy(ex.entities)
-        old = self.entities
-        if not old:
-            return new
-        merged = deepcopy(old) if follow else new
-        if follow:
-            for k in ("drivers", "constructors"):
-                if new[k]:
-                    merged[k] = new[k]
-            for k in ("circuit", "race"):
-                if new[k]:
-                    merged[k] = new[k]
-            if any(new[k] is not None for k in ("season", "year_from", "year_to")):
-                merged["season"], merged["year_from"], merged["year_to"] = new["season"], new["year_from"], new["year_to"]
-            merged["years"] = new["years"] or merged["years"]
-            merged["top_n"] = new["top_n"] or merged["top_n"]
-        else:                                           # he / his / they resolve through the cache
-            if "driver" in ex.references and not new["drivers"]:
-                merged["drivers"] = old["drivers"]
-            if "constructor" in ex.references and not new["constructors"]:
-                merged["constructors"] = old["constructors"]
-        return merged
+        from app.session import ChatSession
+        self.no_data_message = NO_DATA_MESSAGE
+        self.chat = ChatSession(lambda intent, params, text: retrieve(intent, params, message=text, session=session),
+                                followup_message=followup_message)
 
     def ask(self, msg):
-        ir = self.nlu.classify(msg)
-        t = {"message": msg, "label": ir.label, "intent": None, "behavior": None, "question": None,
-             "retrieval": None, "classifier_reason": getattr(ir, "reason", "")}
-        if ir.label == "out_of_scope":
-            t["behavior"] = "refuse"
-            return t
-        if ir.label == "unclear":
-            t["behavior"], t["question"] = "rephrase", "Could you rephrase that?"
-            return t
-        follow = ir.label == "follow_up"
-        intent = self.intent if follow else ir.label
-        t["intent"] = intent
-        if intent is None:
-            t["behavior"], t["question"] = "clarify", "There is no earlier question to follow up on."
-            return t
-        ex = self.nlu.extract(msg, intent)
-        ents = self._merge(ex, follow)
-        self.nlu.complete(ents)
-        self.intent, self.entities = intent, ents
-        if not follow:
-            self.last_full_message = msg
-        q = ex.question() or self.nlu.missing_question(intent, ents)
-        if q:
-            t["behavior"], t["question"] = "clarify", q
-            return t
-        if intent == "predict_podium":
-            t["behavior"] = "predict"
-            return t
-        if follow and self.followup_message == "cached":
-            text = self.last_full_message
-        elif follow and self.last_full_message:
-            text = f"{self.last_full_message} {msg}"
-        else:
-            text = msg
-        out = self.retrieve(intent, self.nlu.to_params(ents), message=text, session=self.session)
-        t["retrieval"] = out
-        t["behavior"] = {"ok": "answer", "empty": "no_data", "missing_entities": "clarify"}.get(out["status"], "error")
-        if t["behavior"] in ("clarify", "error"):
-            t["question"] = out.get("message")
-        return t
+        t = self.chat.handle(msg)
+        return {"message": msg, "label": t["label"], "intent": t["intent"], "behavior": t["kind"],
+                "question": t["question"] if t["kind"] in ("clarify", "rephrase") else
+                (t["text"] if t["kind"] == "error" else None),
+                "retrieval": t["retrieval"], "classifier_reason": t.get("classifier_reason", "")}
 
     def run(self, turns):
         return [self.ask(m) for m in turns]

@@ -1,3 +1,6 @@
 -r requirements-nlu.txt
 python-dotenv>=1.0
 openai>=1.30
+neo4j>=5.14
+pandas>=2.0
+streamlit>=1.35

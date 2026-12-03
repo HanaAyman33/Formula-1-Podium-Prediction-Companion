@@ -53,7 +53,30 @@ def _visible_content(content: str | None) -> str:
         text,
         flags=re.IGNORECASE | re.DOTALL,
     )
-    return re.sub(r"\s{2,}", " ", text).strip()
+    # Keep line breaks: answers use Markdown lists/tables and the explanation needs one section per line.
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def _safe_cause(exc: Exception) -> str:
+    """Exception class (and the class + text of a network cause) for the log; never the provider message,
+    which can echo the request or the key."""
+    cause = exc.__cause__ or exc.__context__
+    text = type(exc).__name__
+    if cause is not None and isinstance(cause, OSError):
+        text += f"; cause {type(cause).__name__}: {cause}"
+    return text
+
+
+def _request_options(model_id: str) -> dict[str, Any]:
+    """Reasoning controls per model family. gpt-oss takes reasoning_effort low/medium/high; Qwen3 on Groq does not
+    accept 'low', so it only gets reasoning_format=hidden (sending 'low' would turn every Qwen call into an error)."""
+    if model_id.startswith("openai/gpt-oss-"):
+        return {"reasoning_effort": REASONING_EFFORT, "extra_body": {"include_reasoning": False}}
+    if model_id.startswith("qwen/"):
+        return {"extra_body": {"reasoning_format": "hidden"}}
+    return {}
 
 
 def complete(model_id: str, prompt: str) -> dict[str, Any]:
@@ -86,16 +109,8 @@ def complete(model_id: str, prompt: str) -> dict[str, Any]:
     for attempt in range(RETRIES + 1):
         response_received = False
         try:
-            request_options: dict[str, Any] = {"reasoning_effort": REASONING_EFFORT}
-            groq_options: dict[str, Any] = {}
-            if model_id.startswith("openai/gpt-oss-"):
-                groq_options["include_reasoning"] = False
-            elif model_id.startswith("qwen/"):
-                groq_options["reasoning_format"] = "hidden"
-            if groq_options:
-                # The installed OpenAI SDK does not expose these Groq fields
-                # as typed kwargs; extra_body serializes them for the endpoint.
-                request_options["extra_body"] = groq_options
+            # Groq-only fields go through extra_body (the OpenAI SDK has no typed kwargs for them).
+            request_options = _request_options(model_id)
 
             response = OpenAI(
                 api_key=key,
@@ -149,7 +164,8 @@ def complete(model_id: str, prompt: str) -> dict[str, Any]:
 
         except Exception as exc:
             last_category = _error_category(exc, response_received)
-            logger.error("API connection error")
+            logger.error("API connection error (category=%s, attempt %d, %s)",
+                         last_category, attempt + 1, _safe_cause(exc))
             if attempt == RETRIES:
                 break
 
