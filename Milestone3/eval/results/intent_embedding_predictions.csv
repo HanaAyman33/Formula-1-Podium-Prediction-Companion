@@ -1,0 +1,71 @@
+question,gold,predicted,correct,reason
+Tell me Lando Norris's points tally for 2024,driver_stats,driver_stats,True,"nearest intent 0.80, margin 0.14"
+How many Grands Prix did Nico Rosberg win across his whole career?,driver_stats,unclear,False,race_result and qualifying are within 0.02
+Where does Esteban Ocon usually end up at the Hungaroring on average?,driver_stats,driver_stats,True,"nearest intent 0.78, margin 0.07"
+Count of podium appearances by Valtteri Bottas in 2021,driver_stats,driver_stats,True,"nearest intent 0.88, margin 0.16"
+What did Daniel Ricciardo score in 2014?,driver_stats,driver_stats,True,"nearest intent 0.93, margin 0.13"
+Number of wins for Mika Hakkinen in 1998,driver_stats,driver_stats,True,"nearest intent 0.81, margin 0.08"
+How has Lewis Hamilton performed at Silverstone over the years?,driver_stats,circuit_info,False,"nearest intent 0.84, margin 0.11"
+What was the redbull points haul in 2023?,constructor_stats,constructor_stats,True,"nearest intent 0.81, margin 0.13"
+Proportion of Ferrari entries that finished between 2010 and 2013,constructor_stats,constructor_stats,True,"nearest intent 0.75, margin 0.11"
+How many times did a Williams car fail to finish in 2017?,constructor_stats,constructor_stats,True,"nearest intent 0.86, margin 0.29"
+Give me the win count for mercedes amg in 2016,constructor_stats,constructor_stats,True,"nearest intent 0.82, margin 0.13"
+Did Haas score many points in 2018?,constructor_stats,constructor_stats,True,"nearest intent 0.89, margin 0.12"
+Classified finish rate of Force India 2014 to 2018,constructor_stats,constructor_stats,True,"nearest intent 0.77, margin 0.14"
+How many podiums did McLaren collect in 2012?,constructor_stats,constructor_stats,True,"nearest intent 0.84, margin 0.14"
+Between Max Verstappen and Daniel Ricciardo who finished in front more times?,head_to_head,head_to_head,True,"nearest intent 0.84, margin 0.17"
+Gasly versus Tsunoda in the races they shared,head_to_head,head_to_head,True,"nearest intent 0.84, margin 0.09"
+Did Button or Barrichello come out ahead more often at Brawn?,head_to_head,head_to_head,True,"nearest intent 0.89, margin 0.17"
+Who won the qualifying duel Ocon or Perez at Force India?,head_to_head,head_to_head,True,"nearest intent 0.74, margin 0.07"
+Hamilton against Alonso when they were McLaren teammates,head_to_head,head_to_head,True,"nearest intent 0.80, margin 0.15"
+Pit Sainz against Norris: who had more finishes ahead?,head_to_head,unclear,False,head_to_head and pit_stops are within 0.02
+Which of Massa and Raikkonen finished higher more often at Ferrari?,head_to_head,head_to_head,True,"nearest intent 0.87, margin 0.17"
+Which driver took the chequered flag first at the 2011 Canadian Grand Prix?,race_result,qualifying,False,"nearest intent 0.72, margin 0.03"
+Who stood on the podium after the 2017 Azerbaijan GP?,race_result,race_result,True,"nearest intent 0.96, margin 0.16"
+List the first five finishers of the 2021 Dutch Grand Prix,race_result,race_result,True,"nearest intent 0.86, margin 0.11"
+Who claimed the fastest lap in the 2019 Mexican Grand Prix?,race_result,race_result,True,"nearest intent 0.93, margin 0.04"
+Who was runner-up at the 2014 Russian Grand Prix?,race_result,race_result,True,"nearest intent 0.93, margin 0.06"
+Tell me the winner of the 2020 Styrian GP,race_result,race_result,True,"nearest intent 0.94, margin 0.20"
+Who finished third in the 2018 Italian Grand Prix?,race_result,race_result,True,"nearest intent 0.97, margin 0.12"
+Which country is Sepang in?,circuit_info,circuit_info,True,"nearest intent 0.98, margin 0.48"
+How many races has the Red Bull Ring staged?,circuit_info,circuit_info,True,"nearest intent 0.81, margin 0.19"
+Who holds the record for most victories at Interlagos?,circuit_info,circuit_info,True,"nearest intent 0.77, margin 0.03"
+In what year was the final Grand Prix at Magny-Cours?,circuit_info,unclear,False,circuit_info and race_result are within 0.02
+Tell me where Losail is,circuit_info,circuit_info,True,"nearest intent 0.94, margin 0.46"
+How many editions of a Grand Prix took place at Kyalami?,circuit_info,circuit_info,True,"nearest intent 0.89, margin 0.12"
+Which constructor has the most wins at Silverstone?,circuit_info,circuit_info,True,"nearest intent 0.70, margin 0.07"
+How many poles did Charles Leclerc secure in 2019?,qualifying,qualifying,True,"nearest intent 0.85, margin 0.20"
+Which driver started from the front of the grid at the 2016 Malaysian Grand Prix?,qualifying,qualifying,True,"nearest intent 0.86, margin 0.11"
+How many times did Yuki Tsunoda make it into Q3 in 2023?,qualifying,qualifying,True,"nearest intent 0.95, margin 0.26"
+Who climbed the most places at the 2023 Brazilian GP compared to where they started?,qualifying,unclear,False,race_result and qualifying are within 0.02
+Where did Hamilton line up on the grid for the 2021 Saudi Arabian Grand Prix?,qualifying,qualifying,True,"nearest intent 0.88, margin 0.12"
+Total pole positions for Sebastian Vettel in 2013,qualifying,qualifying,True,"nearest intent 0.84, margin 0.24"
+Who was quickest in qualifying for the 2022 Emilia Romagna GP?,qualifying,qualifying,True,"nearest intent 0.93, margin 0.07"
+What was the shortest pit stop of the 2022 Dutch Grand Prix?,pit_stops,pit_stops,True,"nearest intent 0.91, margin 0.17"
+How many times did Leclerc visit the pits in 2022?,pit_stops,pit_stops,True,"nearest intent 0.87, margin 0.27"
+Mean number of pit visits per driver at the 2021 Hungarian GP,pit_stops,pit_stops,True,"nearest intent 0.79, margin 0.18"
+Which driver spent the least time stationary at the 2019 Brazilian Grand Prix?,pit_stops,unclear,False,pit_stops and race_result are within 0.02
+How many stops did Norris make during the 2024 Monaco GP?,pit_stops,pit_stops,True,"nearest intent 0.89, margin 0.05"
+In 2023 which Grand Prix saw the highest number of pit stops?,pit_stops,pit_stops,True,"nearest intent 0.89, margin 0.21"
+How long was Perez's slowest pit stop at the 2021 Turkish Grand Prix?,pit_stops,pit_stops,True,"nearest intent 0.92, margin 0.20"
+Who topped the points in the 2011 season?,season_history,out_of_scope,False,no Formula 1 term or name in the message
+How many drivers lined up during the 2022 season?,season_history,season_history,True,"nearest intent 0.94, margin 0.16"
+Who switched to another team between 2017 and 2018?,season_history,season_history,True,"nearest intent 0.76, margin 0.06"
+What was the constructors order by points in 2019?,season_history,season_history,True,"nearest intent 0.70, margin 0.30"
+Who took the drivers' title in 1994?,season_history,unclear,False,season_history and driver_stats are within 0.02
+Which team ended 2021 with the most points?,season_history,unclear,False,season_history and constructor_stats are within 0.02
+Name the drivers who joined a new team from 2022 to 2023,season_history,season_history,True,"nearest intent 0.90, margin 0.15"
+What is Max Verstappen's annual salary?,out_of_scope,out_of_scope,True,asks for data the graph does not hold
+Which tyres did Mercedes choose at the 2021 Monza race?,out_of_scope,out_of_scope,True,asks for data the graph does not hold
+Who won the sprint at Interlagos in 2021?,out_of_scope,out_of_scope,True,asks for data the graph does not hold
+What's the forecast for rain in Melbourne this weekend?,out_of_scope,out_of_scope,True,asks for data the graph does not hold
+Who won the 2018 FIFA World Cup?,out_of_scope,out_of_scope,True,no Formula 1 term or name in the message
+Recommend a good book about space,out_of_scope,out_of_scope,True,no Formula 1 term or name in the message
+What was Hamilton's lap time on lap 10 at Silverstone 2020?,out_of_scope,out_of_scope,True,asks for data the graph does not hold
+Give the podium chances for Leclerc at the 2024 Monaco GP,predict_podium,predict_podium,True,"nearest intent 0.92, margin 0.12"
+Is Piastri going to finish top three at the 2024 Hungarian Grand Prix?,predict_podium,predict_podium,True,"nearest intent 0.91, margin 0.17"
+What does the model say about Hamilton at the 2024 British GP?,predict_podium,predict_podium,True,"nearest intent 0.78, margin 0.05"
+Estimate the probability of a podium for Russell at Austria 2024,predict_podium,predict_podium,True,"nearest intent 0.78, margin 0.08"
+Predict the result for Sainz starting third at the 2024 Mexico City Grand Prix,predict_podium,predict_podium,True,"nearest intent 0.83, margin 0.14"
+Could Verstappen land on the podium at the 2024 Brazilian GP?,predict_podium,predict_podium,True,"nearest intent 0.83, margin 0.06"
+How probable is a top 3 for Alonso at the 2024 Saudi Arabian Grand Prix?,predict_podium,predict_podium,True,"nearest intent 0.88, margin 0.20"

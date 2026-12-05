@@ -66,7 +66,7 @@ def prediction_record(session_id: str, inputs: dict, pkg: dict | None, explanati
         "threshold": pred.get("threshold"),
         "class": pred.get("class"),
         "contributions": (pkg or {}).get("contributions"),
-        "graph_queries": [q.get("key") if isinstance(q, dict) else q for q in (pkg or {}).get("queries", [])],
+        "graph_queries": [q.get("template") if isinstance(q, dict) else q for q in (pkg or {}).get("queries", [])],
         "answers": [_answer_record(explanation)] if explanation else [],
     }
 

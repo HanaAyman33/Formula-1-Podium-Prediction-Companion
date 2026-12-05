@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-01 01:33:44",
- "followup_message": "cached",
+ "run_at": "2026-12-05 14:42:40",
+ "followup_message": "current",
  "results": [
   {
    "id": "QA-001",
@@ -16,7 +16,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.28,
+   "seconds": 0.14,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -70,7 +70,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.08,
+   "seconds": 0.03,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -126,7 +126,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.03,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -184,7 +184,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.12,
+   "seconds": 0.02,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -242,7 +242,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.09,
+   "seconds": 0.02,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -295,7 +295,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.04,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -350,7 +350,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.01,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -359,8 +359,8 @@
     "template": "constructor_stats.reliability",
     "params": {
      "constructorId": 131,
-     "yearFrom": 2014,
-     "yearTo": 2020
+     "yearTo": 2020,
+     "yearFrom": 2014
     },
     "rows": [
      {
@@ -407,7 +407,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.05,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -468,7 +468,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.1,
+   "seconds": 0.03,
    "got": {
     "label": "head_to_head",
     "intent": "head_to_head",
@@ -477,10 +477,10 @@
     "template": "head_to_head.finish_ahead",
     "params": {
      "constructorId": 131,
-     "driverAId": 1,
-     "yearFrom": null,
+     "yearTo": null,
      "driverBId": 3,
-     "yearTo": null
+     "driverAId": 1,
+     "yearFrom": null
     },
     "rows": [
      {
@@ -527,7 +527,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.09,
+   "seconds": 0.02,
    "got": {
     "label": "head_to_head",
     "intent": "head_to_head",
@@ -536,10 +536,10 @@
     "template": "head_to_head.points_comparison",
     "params": {
      "constructorId": null,
-     "driverAId": 844,
-     "yearFrom": null,
+     "yearTo": null,
      "driverBId": 832,
-     "yearTo": null
+     "driverAId": 844,
+     "yearFrom": null
     },
     "rows": [
      {
@@ -586,7 +586,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.09,
+   "seconds": 0.02,
    "got": {
     "label": "head_to_head",
     "intent": "head_to_head",
@@ -595,10 +595,10 @@
     "template": "head_to_head.qualifying_battle",
     "params": {
      "constructorId": null,
-     "driverAId": 846,
-     "yearFrom": null,
+     "yearTo": null,
      "driverBId": 817,
-     "yearTo": null
+     "driverAId": 846,
+     "yearFrom": null
     },
     "rows": [
      {
@@ -645,7 +645,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.08,
+   "seconds": 0.02,
    "got": {
     "label": "head_to_head",
     "intent": "head_to_head",
@@ -653,9 +653,9 @@
     "question": null,
     "template": "head_to_head.at_circuit",
     "params": {
+     "driverBId": 830,
      "driverAId": 1,
-     "circuitId": 9,
-     "driverBId": 830
+     "circuitId": 9
     },
     "rows": [
      {
@@ -705,7 +705,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.24,
+   "seconds": 0.1,
    "got": {
     "label": "race_result",
     "intent": "race_result",
@@ -792,19 +792,37 @@
     "behavior": "answer"
    },
    "probe": "two races at Silverstone in 2020, so the race cannot be resolved to one raceId; the circuit+year template must run",
-   "passed": false,
-   "stage": "entity",
-   "detail": "asked instead of answering: Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.09,
    "got": {
     "label": "race_result",
     "intent": "race_result",
-    "behavior": "clarify",
-    "question": "Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "behavior": "answer",
+    "question": null,
+    "template": "race_result.winner_by_circuit_year",
+    "params": {
+     "circuitId": 9,
+     "year": 2020
+    },
+    "rows": [
+     {
+      "race": "British Grand Prix",
+      "date": "2020-08-02",
+      "circuit": "Silverstone Circuit",
+      "winner": "Lewis Hamilton",
+      "constructor": "Mercedes"
+     },
+     {
+      "race": "70th Anniversary Grand Prix",
+      "date": "2020-08-09",
+      "circuit": "Silverstone Circuit",
+      "winner": "Max Verstappen",
+      "constructor": "Red Bull"
+     }
+    ],
+    "cypher": "MATCH (res:Result)-[:FOR_RACE]->(r:Race)-[:AT_CIRCUIT]->(ci:Circuit {circuitId: $circuitId}),\n      (r)-[:IN_SEASON]->(s:Season {year: $year}),\n      (res)-[:BY_DRIVER]->(d:Driver), (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE res.position = 1\nRETURN r.name AS race, toString(r.date) AS date, ci.circuit_name AS circuit,\n       d.forename + ' ' + d.surname AS winner, c.constructor_name AS constructor\nORDER BY r.date\nLIMIT 5"
    },
    "gold": {
     "template": "race_result.winner_by_circuit_year",
@@ -847,7 +865,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.17,
+   "seconds": 0.06,
    "got": {
     "label": "race_result",
     "intent": "race_result",
@@ -902,19 +920,35 @@
     "behavior": "answer"
    },
    "probe": null,
-   "passed": false,
-   "stage": "intent",
-   "detail": "label=constructor_stats intent=constructor_stats (expected label=None intent=race_result); rules: highest pattern score",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.07,
    "got": {
-    "label": "constructor_stats",
-    "intent": "constructor_stats",
-    "behavior": "clarify",
-    "question": "Which team do you mean?",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "label": "race_result",
+    "intent": "race_result",
+    "behavior": "answer",
+    "question": null,
+    "template": "race_result.retirements",
+    "params": {
+     "raceName": "British Grand Prix",
+     "year": 2021
+    },
+    "rows": [
+     {
+      "driver": "Sebastian Vettel",
+      "constructor": "Aston Martin",
+      "reason": "Retired",
+      "laps_completed": 40
+     },
+     {
+      "driver": "Max Verstappen",
+      "constructor": "Red Bull",
+      "reason": "Collision",
+      "laps_completed": 0
+     }
+    ],
+    "cypher": "MATCH (res:Result)-[:FOR_RACE]->(r:Race {name: $raceName, year: $year}),\n      (res)-[:BY_DRIVER]->(d:Driver), (res)-[:FOR_CONSTRUCTOR]->(c:Constructor), (res)-[:HAS_STATUS]->(st:Status)\nWHERE NOT (st.status = 'Finished' OR st.status STARTS WITH '+')\nRETURN d.forename + ' ' + d.surname AS driver, c.constructor_name AS constructor, st.status AS reason, res.laps AS laps_completed\nORDER BY laps_completed DESC\nLIMIT 25"
    },
    "gold": {
     "template": "race_result.retirements",
@@ -955,7 +989,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.06,
+   "seconds": 0.01,
    "got": {
     "label": "circuit_info",
     "intent": "circuit_info",
@@ -1011,7 +1045,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.01,
    "got": {
     "label": "circuit_info",
     "intent": "circuit_info",
@@ -1019,9 +1053,9 @@
     "question": null,
     "template": "circuit_info.races_held",
     "params": {
+     "yearTo": null,
      "yearFrom": null,
-     "circuitId": 14,
-     "yearTo": null
+     "circuitId": 14
     },
     "rows": [
      {
@@ -1062,19 +1096,47 @@
     "behavior": "answer"
    },
    "probe": null,
-   "passed": false,
-   "stage": "intent",
-   "detail": "label=race_result intent=race_result (expected label=None intent=circuit_info); rules: highest pattern score",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.02,
    "got": {
-    "label": "race_result",
-    "intent": "race_result",
-    "behavior": "clarify",
-    "question": "Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "label": "circuit_info",
+    "intent": "circuit_info",
+    "behavior": "answer",
+    "question": null,
+    "template": "circuit_info.most_wins",
+    "params": {
+     "circuitId": 13
+    },
+    "rows": [
+     {
+      "circuit": "Circuit de Spa-Francorchamps",
+      "driver": "Michael Schumacher",
+      "wins": 6
+     },
+     {
+      "circuit": "Circuit de Spa-Francorchamps",
+      "driver": "Ayrton Senna",
+      "wins": 5
+     },
+     {
+      "circuit": "Circuit de Spa-Francorchamps",
+      "driver": "Lewis Hamilton",
+      "wins": 5
+     },
+     {
+      "circuit": "Circuit de Spa-Francorchamps",
+      "driver": "Kimi Räikkönen",
+      "wins": 4
+     },
+     {
+      "circuit": "Circuit de Spa-Francorchamps",
+      "driver": "Jim Clark",
+      "wins": 4
+     }
+    ],
+    "cypher": "MATCH (res:Result)-[:FOR_RACE]->(r:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuitId}),\n      (res)-[:BY_DRIVER]->(d:Driver)\nWHERE res.position = 1\nRETURN c.circuit_name AS circuit, d.forename + ' ' + d.surname AS driver, count(res) AS wins\nORDER BY wins DESC\nLIMIT 5"
    },
    "gold": {
     "template": "circuit_info.most_wins",
@@ -1124,19 +1186,42 @@
     "behavior": "answer"
    },
    "probe": "the extractor has no country slot and 'how many' may route to races_held",
-   "passed": false,
-   "stage": "entity",
-   "detail": "asked instead of answering: Which circuit do you mean?",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.02,
    "got": {
     "label": "circuit_info",
     "intent": "circuit_info",
-    "behavior": "clarify",
-    "question": "Which circuit do you mean?",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "behavior": "answer",
+    "question": null,
+    "template": "circuit_info.circuits_in_country",
+    "params": {
+     "country": "Italy"
+    },
+    "rows": [
+     {
+      "circuit": "Autodromo Nazionale di Monza",
+      "location": "Monza",
+      "races_held": 74
+     },
+     {
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "location": "Imola",
+      "races_held": 31
+     },
+     {
+      "circuit": "Pescara Circuit",
+      "location": "Pescara",
+      "races_held": 1
+     },
+     {
+      "circuit": "Autodromo Internazionale del Mugello",
+      "location": "Mugello",
+      "races_held": 1
+     }
+    ],
+    "cypher": "MATCH (c:Circuit {circuit_country: $country})<-[:AT_CIRCUIT]-(r:Race)\nRETURN c.circuit_name AS circuit, c.circuit_loc AS location, count(r) AS races_held\nORDER BY races_held DESC\nLIMIT 15"
    },
    "gold": {
     "template": "circuit_info.circuits_in_country",
@@ -1184,7 +1269,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.09,
+   "seconds": 0.05,
    "got": {
     "label": "qualifying",
     "intent": "qualifying",
@@ -1238,7 +1323,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.18,
+   "seconds": 0.05,
    "got": {
     "label": "qualifying",
     "intent": "qualifying",
@@ -1298,7 +1383,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.01,
    "got": {
     "label": "qualifying",
     "intent": "qualifying",
@@ -1352,7 +1437,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.21,
+   "seconds": 0.09,
    "got": {
     "label": "qualifying",
     "intent": "qualifying",
@@ -1464,7 +1549,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.16,
+   "seconds": 0.05,
    "got": {
     "label": "pit_stops",
     "intent": "pit_stops",
@@ -1554,7 +1639,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.02,
    "got": {
     "label": "pit_stops",
     "intent": "pit_stops",
@@ -1756,7 +1841,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.02,
    "got": {
     "label": "pit_stops",
     "intent": "pit_stops",
@@ -1811,19 +1896,57 @@
     "behavior": "answer"
    },
    "probe": "REQUIRED['pit_stops'] only accepts a race or driver+season, so a season-only question may be answered with a clarifying question",
-   "passed": false,
-   "stage": "entity",
-   "detail": "asked instead of answering: Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.02,
    "got": {
     "label": "pit_stops",
     "intent": "pit_stops",
-    "behavior": "clarify",
-    "question": "Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "behavior": "answer",
+    "question": null,
+    "template": "pit_stops.fastest_in_season",
+    "params": {
+     "year": 2023
+    },
+    "rows": [
+     {
+      "race": "Austrian Grand Prix",
+      "driver": "Yuki Tsunoda",
+      "lap": 2,
+      "duration": "16.246",
+      "milliseconds": 16246
+     },
+     {
+      "race": "Austrian Grand Prix",
+      "driver": "Max Verstappen",
+      "lap": 2,
+      "duration": "16.369",
+      "milliseconds": 16369
+     },
+     {
+      "race": "Austrian Grand Prix",
+      "driver": "Carlos Sainz",
+      "lap": 2,
+      "duration": "16.380",
+      "milliseconds": 16380
+     },
+     {
+      "race": "Austrian Grand Prix",
+      "driver": "Pierre Gasly",
+      "lap": 2,
+      "duration": "16.380",
+      "milliseconds": 16380
+     },
+     {
+      "race": "Austrian Grand Prix",
+      "driver": "Charles Leclerc",
+      "lap": 2,
+      "duration": "16.393",
+      "milliseconds": 16393
+     }
+    ],
+    "cypher": "MATCH (p:PitStop)-[:BY_DRIVER]->(d:Driver), (p)-[:FOR_RACE]->(r:Race)-[:IN_SEASON]->(s:Season {year: $year})\nWHERE p.milliseconds IS NOT NULL\nRETURN r.name AS race, d.forename + ' ' + d.surname AS driver, p.lap AS lap, p.duration AS duration, p.milliseconds AS milliseconds\nORDER BY p.milliseconds ASC\nLIMIT 5"
    },
    "gold": {
     "template": "pit_stops.fastest_in_season",
@@ -1883,19 +2006,40 @@
     "behavior": "answer"
    },
    "probe": null,
-   "passed": false,
-   "stage": "intent",
-   "detail": "label=out_of_scope intent=None (expected label=None intent=season_history); rules: nothing about Formula 1 in the message",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.02,
    "got": {
-    "label": "out_of_scope",
-    "intent": null,
-    "behavior": "refuse",
+    "label": "season_history",
+    "intent": "season_history",
+    "behavior": "answer",
     "question": null,
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "template": "season_history.points_leader",
+    "params": {
+     "year": 2021
+    },
+    "rows": [
+     {
+      "season": 2021,
+      "driver": "Max Verstappen",
+      "points": 388.5,
+      "wins": 10
+     },
+     {
+      "season": 2021,
+      "driver": "Lewis Hamilton",
+      "points": 385.5,
+      "wins": 8
+     },
+     {
+      "season": 2021,
+      "driver": "Valtteri Bottas",
+      "points": 219.0,
+      "wins": 1
+     }
+    ],
+    "cypher": "MATCH (res:Result)-[:FOR_RACE]->(r:Race)-[:IN_SEASON]->(s:Season {year: $year}), (res)-[:BY_DRIVER]->(d:Driver)\nRETURN s.year AS season, d.forename + ' ' + d.surname AS driver, sum(res.points) AS points,\n       sum(CASE WHEN res.position = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY points DESC\nLIMIT 3"
    },
    "gold": {
     "template": "season_history.points_leader",
@@ -1941,7 +2085,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.01,
    "got": {
     "label": "season_history",
     "intent": "season_history",
@@ -2039,7 +2183,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.09,
+   "seconds": 0.03,
    "got": {
     "label": "season_history",
     "intent": "season_history",
@@ -2047,8 +2191,8 @@
     "question": null,
     "template": "season_history.team_changes",
     "params": {
-     "yearA": 2020,
-     "yearB": 2021
+     "yearB": 2021,
+     "yearA": 2020
     },
     "rows": [
      {
@@ -2186,19 +2330,198 @@
     "behavior": "answer"
    },
    "probe": null,
-   "passed": false,
-   "stage": "intent",
-   "detail": "label=circuit_info intent=circuit_info (expected label=None intent=season_history); rules: highest pattern score",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.06,
    "got": {
-    "label": "circuit_info",
-    "intent": "circuit_info",
-    "behavior": "clarify",
-    "question": "Which circuit do you mean?",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "label": "season_history",
+    "intent": "season_history",
+    "behavior": "answer",
+    "question": null,
+    "template": "season_history.calendar",
+    "params": {
+     "year": 2022
+    },
+    "rows": [
+     {
+      "season": 2022,
+      "round": 1,
+      "race": "Bahrain Grand Prix",
+      "date": "2022-03-20",
+      "circuit": "Bahrain International Circuit",
+      "country": "Bahrain"
+     },
+     {
+      "season": 2022,
+      "round": 2,
+      "race": "Saudi Arabian Grand Prix",
+      "date": "2022-03-27",
+      "circuit": "Jeddah Corniche Circuit",
+      "country": "Saudi Arabia"
+     },
+     {
+      "season": 2022,
+      "round": 3,
+      "race": "Australian Grand Prix",
+      "date": "2022-04-10",
+      "circuit": "Albert Park Grand Prix Circuit",
+      "country": "Australia"
+     },
+     {
+      "season": 2022,
+      "round": 4,
+      "race": "Emilia Romagna Grand Prix",
+      "date": "2022-04-24",
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "country": "Italy"
+     },
+     {
+      "season": 2022,
+      "round": 5,
+      "race": "Miami Grand Prix",
+      "date": "2022-05-08",
+      "circuit": "Miami International Autodrome",
+      "country": "USA"
+     },
+     {
+      "season": 2022,
+      "round": 6,
+      "race": "Spanish Grand Prix",
+      "date": "2022-05-22",
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "country": "Spain"
+     },
+     {
+      "season": 2022,
+      "round": 7,
+      "race": "Monaco Grand Prix",
+      "date": "2022-05-29",
+      "circuit": "Circuit de Monaco",
+      "country": "Monaco"
+     },
+     {
+      "season": 2022,
+      "round": 8,
+      "race": "Azerbaijan Grand Prix",
+      "date": "2022-06-12",
+      "circuit": "Baku City Circuit",
+      "country": "Azerbaijan"
+     },
+     {
+      "season": 2022,
+      "round": 9,
+      "race": "Canadian Grand Prix",
+      "date": "2022-06-19",
+      "circuit": "Circuit Gilles Villeneuve",
+      "country": "Canada"
+     },
+     {
+      "season": 2022,
+      "round": 10,
+      "race": "British Grand Prix",
+      "date": "2022-07-03",
+      "circuit": "Silverstone Circuit",
+      "country": "UK"
+     },
+     {
+      "season": 2022,
+      "round": 11,
+      "race": "Austrian Grand Prix",
+      "date": "2022-07-10",
+      "circuit": "Red Bull Ring",
+      "country": "Austria"
+     },
+     {
+      "season": 2022,
+      "round": 12,
+      "race": "French Grand Prix",
+      "date": "2022-07-24",
+      "circuit": "Circuit Paul Ricard",
+      "country": "France"
+     },
+     {
+      "season": 2022,
+      "round": 13,
+      "race": "Hungarian Grand Prix",
+      "date": "2022-07-31",
+      "circuit": "Hungaroring",
+      "country": "Hungary"
+     },
+     {
+      "season": 2022,
+      "round": 14,
+      "race": "Belgian Grand Prix",
+      "date": "2022-08-28",
+      "circuit": "Circuit de Spa-Francorchamps",
+      "country": "Belgium"
+     },
+     {
+      "season": 2022,
+      "round": 15,
+      "race": "Dutch Grand Prix",
+      "date": "2022-09-04",
+      "circuit": "Circuit Park Zandvoort",
+      "country": "Netherlands"
+     },
+     {
+      "season": 2022,
+      "round": 16,
+      "race": "Italian Grand Prix",
+      "date": "2022-09-11",
+      "circuit": "Autodromo Nazionale di Monza",
+      "country": "Italy"
+     },
+     {
+      "season": 2022,
+      "round": 17,
+      "race": "Singapore Grand Prix",
+      "date": "2022-10-02",
+      "circuit": "Marina Bay Street Circuit",
+      "country": "Singapore"
+     },
+     {
+      "season": 2022,
+      "round": 18,
+      "race": "Japanese Grand Prix",
+      "date": "2022-10-09",
+      "circuit": "Suzuka Circuit",
+      "country": "Japan"
+     },
+     {
+      "season": 2022,
+      "round": 19,
+      "race": "United States Grand Prix",
+      "date": "2022-10-23",
+      "circuit": "Circuit of the Americas",
+      "country": "USA"
+     },
+     {
+      "season": 2022,
+      "round": 20,
+      "race": "Mexico City Grand Prix",
+      "date": "2022-10-30",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "country": "Mexico"
+     },
+     {
+      "season": 2022,
+      "round": 21,
+      "race": "São Paulo Grand Prix",
+      "date": "2022-11-13",
+      "circuit": "Autódromo José Carlos Pace",
+      "country": "Brazil"
+     },
+     {
+      "season": 2022,
+      "round": 22,
+      "race": "Abu Dhabi Grand Prix",
+      "date": "2022-11-20",
+      "circuit": "Yas Marina Circuit",
+      "country": "UAE"
+     }
+    ],
+    "cypher": "MATCH (r:Race)-[:IN_SEASON]->(s:Season {year: $year}), (r)-[:AT_CIRCUIT]->(c:Circuit)\nRETURN s.year AS season, r.round AS round, r.name AS race, toString(r.date) AS date,\n       c.circuit_name AS circuit, c.circuit_country AS country\nORDER BY r.round\nLIMIT 30"
    },
    "gold": {
     "template": "season_history.calendar",
@@ -2402,7 +2725,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.08,
+   "seconds": 0.01,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -2442,7 +2765,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.0,
    "got": {
     "label": "pit_stops",
     "intent": "pit_stops",
@@ -2482,7 +2805,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.0,
    "got": {
     "label": "race_result",
     "intent": "race_result",
@@ -2522,7 +2845,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.07,
+   "seconds": 0.0,
    "got": {
     "label": "qualifying",
     "intent": "qualifying",
@@ -2562,7 +2885,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.39,
+   "seconds": 0.01,
    "got": {
     "label": "circuit_info",
     "intent": "circuit_info",
@@ -2570,9 +2893,9 @@
     "question": null,
     "template": "circuit_info.races_held",
     "params": {
+     "yearTo": 2000,
      "yearFrom": 1990,
-     "circuitId": 39,
-     "yearTo": 2000
+     "circuitId": 39
     },
     "rows": [],
     "cypher": "MATCH (r:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuitId})\nWHERE ($yearFrom IS NULL OR r.year >= $yearFrom) AND ($yearTo IS NULL OR r.year <= $yearTo)\nRETURN c.circuit_name AS circuit, count(r) AS races_held, min(r.year) AS first_year, max(r.year) AS last_year"
@@ -2602,7 +2925,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.25,
+   "seconds": 0.0,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -2641,7 +2964,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.06,
+   "seconds": 0.0,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -2650,8 +2973,8 @@
     "template": "constructor_stats.reliability",
     "params": {
      "constructorId": 210,
-     "yearFrom": 2005,
-     "yearTo": 2010
+     "yearTo": 2010,
+     "yearFrom": 2005
     },
     "rows": [],
     "cypher": "MATCH (c:Constructor {constructorId: $constructorId})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:HAS_STATUS]->(st:Status),\n      (res)-[:FOR_RACE]->(r:Race)\nWHERE r.year >= $yearFrom AND r.year <= $yearTo\nWITH c, res, st, (st.status = 'Finished' OR st.status STARTS WITH '+') AS finished\nRETURN c.constructor_name AS constructor, count(res) AS entries,\n       sum(CASE WHEN finished THEN 1 ELSE 0 END) AS classified_finishes,\n       sum(CASE WHEN NOT finished THEN 1 ELSE 0 END) AS retirements,\n       sum(CASE WHEN NOT finished AND NOT st.status IN ['Accident','Collision','Spun off','Disqualified','Collision damage','Withdrew','Did not qualify','Did not prequalify','Excluded','Illness','Driver unwell','Injury','Fatal accident','Safety concerns','Safety','Not classified','107% Rule','Underweight'] THEN 1 ELSE 0 END) AS mechanical_retirements,\n       round(100.0 * sum(CASE WHEN finished THEN 1 ELSE 0 END) / count(res), 1) AS finish_rate_pct"
@@ -2680,7 +3003,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.11,
+   "seconds": 0.01,
    "got": {
     "label": "head_to_head",
     "intent": "head_to_head",
@@ -2689,10 +3012,10 @@
     "template": "head_to_head.finish_ahead",
     "params": {
      "constructorId": null,
-     "driverAId": 1,
-     "yearFrom": null,
+     "yearTo": null,
      "driverBId": 844,
-     "yearTo": null
+     "driverAId": 1,
+     "yearFrom": null
     },
     "rows": [],
     "cypher": "MATCH (da:Driver {driverId: $driverAId})<-[:BY_DRIVER]-(a:Result)-[:FOR_RACE]->(r:Race)<-[:FOR_RACE]-(b:Result)-[:BY_DRIVER]->(db:Driver {driverId: $driverBId}),\n      (a)-[:FOR_CONSTRUCTOR]->(c:Constructor)<-[:FOR_CONSTRUCTOR]-(b)\nWHERE ($constructorId IS NULL OR c.constructorId = $constructorId) AND ($yearFrom IS NULL OR r.year >= $yearFrom) AND ($yearTo IS NULL OR r.year <= $yearTo)\nRETURN da.forename + ' ' + da.surname AS driver_a, db.forename + ' ' + db.surname AS driver_b,\n       count(r) AS shared_races,\n       sum(CASE WHEN a.positionOrder < b.positionOrder THEN 1 ELSE 0 END) AS a_finished_ahead,\n       sum(CASE WHEN b.positionOrder < a.positionOrder THEN 1 ELSE 0 END) AS b_finished_ahead"
@@ -2877,7 +3200,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.18,
+   "seconds": 0.01,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -2931,7 +3254,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.23,
+   "seconds": 0.0,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -2985,7 +3308,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.58,
+   "seconds": 0.0,
    "got": {
     "label": "driver_stats",
     "intent": "driver_stats",
@@ -3039,7 +3362,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.08,
+   "seconds": 0.01,
    "got": {
     "label": "constructor_stats",
     "intent": "constructor_stats",
@@ -3094,7 +3417,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.12,
+   "seconds": 0.01,
    "got": {
     "label": "follow_up",
     "intent": "driver_stats",
@@ -3147,19 +3470,40 @@
     "behavior": "answer"
    },
    "probe": null,
-   "passed": false,
-   "stage": "intent",
-   "detail": "label=follow_up intent=None (expected label=follow_up intent=season_history); rules: no new intent named: keep the cached intent",
-   "seconds": 0.0,
+   "passed": true,
+   "stage": null,
+   "detail": "",
+   "seconds": 0.01,
    "got": {
     "label": "follow_up",
-    "intent": null,
-    "behavior": "clarify",
-    "question": "There is no earlier question to follow up on.",
-    "template": null,
-    "params": null,
-    "rows": null,
-    "cypher": null
+    "intent": "season_history",
+    "behavior": "answer",
+    "question": null,
+    "template": "season_history.points_leader",
+    "params": {
+     "year": 2018
+    },
+    "rows": [
+     {
+      "season": 2018,
+      "driver": "Lewis Hamilton",
+      "points": 408.0,
+      "wins": 11
+     },
+     {
+      "season": 2018,
+      "driver": "Sebastian Vettel",
+      "points": 320.0,
+      "wins": 5
+     },
+     {
+      "season": 2018,
+      "driver": "Kimi Räikkönen",
+      "points": 251.0,
+      "wins": 1
+     }
+    ],
+    "cypher": "MATCH (res:Result)-[:FOR_RACE]->(r:Race)-[:IN_SEASON]->(s:Season {year: $year}), (res)-[:BY_DRIVER]->(d:Driver)\nRETURN s.year AS season, d.forename + ' ' + d.surname AS driver, sum(res.points) AS points,\n       sum(CASE WHEN res.position = 1 THEN 1 ELSE 0 END) AS wins\nORDER BY points DESC\nLIMIT 3"
    },
    "gold": {
     "template": "season_history.points_leader",
@@ -3207,7 +3551,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.13,
+   "seconds": 0.01,
    "got": {
     "label": "follow_up",
     "intent": "driver_stats",
@@ -3265,7 +3609,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.14,
+   "seconds": 0.01,
    "got": {
     "label": "follow_up",
     "intent": "constructor_stats",
@@ -3322,7 +3666,7 @@
    "passed": true,
    "stage": null,
    "detail": "",
-   "seconds": 0.15,
+   "seconds": 0.01,
    "got": {
     "label": "follow_up",
     "intent": "circuit_info",
@@ -3383,7 +3727,7 @@
     "label": "follow_up",
     "intent": null,
     "behavior": "clarify",
-    "question": "There is no earlier question to follow up on.",
+    "question": "There is no earlier question to follow up on. Please ask a full question.",
     "template": null,
     "params": null,
     "rows": null,

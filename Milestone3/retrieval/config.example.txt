@@ -1,4 +1,0 @@
-URI=bolt://localhost:7687
-USERNAME=your_neo4j_username
-PASSWORD=your_neo4j_password
-DATABASE=neo4j

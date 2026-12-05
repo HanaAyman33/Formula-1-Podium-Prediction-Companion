@@ -12,13 +12,13 @@ QA-010,standard,"In the races they both started, who scored more points, Charles
 QA-011,standard,"Who outqualified the other more often, Lando Norris or Daniel Ricciardo?",answer,answer,head_to_head.qualifying_battle,head_to_head.qualifying_battle,True,,
 QA-012,standard,"Who finished ahead more often at Silverstone, Lewis Hamilton or Max Verstappen?",answer,answer,head_to_head.at_circuit,head_to_head.at_circuit,True,,
 QA-013,standard,Who was on the podium at the 2019 German Grand Prix?,answer,answer,race_result.podium,race_result.podium,True,,
-QA-014,standard,Who won at Silverstone in 2020?,answer,clarify,,race_result.winner_by_circuit_year,False,entity,asked instead of answering: Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).
+QA-014,standard,Who won at Silverstone in 2020?,answer,answer,race_result.winner_by_circuit_year,race_result.winner_by_circuit_year,True,,
 QA-015,standard,Who set the fastest lap at the 2021 Italian Grand Prix?,answer,answer,race_result.fastest_lap,race_result.fastest_lap,True,,
-QA-016,standard,Who retired from the 2021 British Grand Prix and why?,answer,clarify,,race_result.retirements,False,intent,label=constructor_stats intent=constructor_stats (expected label=None intent=race_result); rules: highest pattern score
+QA-016,standard,Who retired from the 2021 British Grand Prix and why?,answer,answer,race_result.retirements,race_result.retirements,True,,
 QA-017,standard,Where is the Hungaroring?,answer,answer,circuit_info.location,circuit_info.location,True,,
 QA-018,standard,How many Grands Prix have been held at Monza?,answer,answer,circuit_info.races_held,circuit_info.races_held,True,,
-QA-019,standard,Which driver has won the most races at Spa?,answer,clarify,,circuit_info.most_wins,False,intent,label=race_result intent=race_result (expected label=None intent=circuit_info); rules: highest pattern score
-QA-020,standard,Which circuits are in Italy and how many races were held at each?,answer,clarify,,circuit_info.circuits_in_country,False,entity,asked instead of answering: Which circuit do you mean?
+QA-019,standard,Which driver has won the most races at Spa?,answer,answer,circuit_info.most_wins,circuit_info.most_wins,True,,
+QA-020,standard,Which circuits are in Italy and how many races were held at each?,answer,answer,circuit_info.circuits_in_country,circuit_info.circuits_in_country,True,,
 QA-021,standard,How many pole positions did Lewis Hamilton take before 2020?,answer,answer,qualifying.pole_count,qualifying.pole_count,True,,
 QA-022,standard,Who started on pole at the 2021 Italian Grand Prix?,answer,answer,qualifying.pole_sitter,qualifying.pole_sitter,True,,
 QA-023,standard,In how many qualifying sessions did Lando Norris reach Q3 in 2021?,answer,answer,qualifying.q3_appearances,qualifying.q3_appearances,True,,
@@ -26,11 +26,11 @@ QA-024,standard,Which driver gained the most places from the grid at Monza in 20
 QA-025,standard,What was the fastest pit stop at the 2023 Qatar Grand Prix?,answer,answer,pit_stops.fastest_in_race,pit_stops.fastest_in_race,True,,
 QA-026,standard,How many pit stops did each driver make at the 2021 Hungarian Grand Prix?,answer,answer,pit_stops.stops_per_driver,pit_stops.stops_per_driver,True,,
 QA-027,standard,What was Max Verstappen's average pit stop time in 2022?,answer,answer,pit_stops.driver_avg_season,pit_stops.driver_avg_season,True,,
-QA-028,standard,What were the fastest pit stops of 2023?,answer,clarify,,pit_stops.fastest_in_season,False,entity,asked instead of answering: Which race do you mean? Please give the Grand Prix and the year (e.g. the 2021 Italian Grand Prix).
-QA-029,standard,Who scored the most points in 2021?,answer,refuse,,season_history.points_leader,False,intent,label=out_of_scope intent=None (expected label=None intent=season_history); rules: nothing about Formula 1 in the message
+QA-028,standard,What were the fastest pit stops of 2023?,answer,answer,pit_stops.fastest_in_season,pit_stops.fastest_in_season,True,,
+QA-029,standard,Who scored the most points in 2021?,answer,answer,season_history.points_leader,season_history.points_leader,True,,
 QA-030,standard,How many drivers competed in 2020?,answer,answer,season_history.drivers_in_season,season_history.drivers_in_season,True,,
 QA-031,standard,Which drivers changed teams between 2020 and 2021?,answer,answer,season_history.team_changes,season_history.team_changes,True,,
-QA-032,standard,Which Grands Prix were held in 2022?,answer,clarify,,season_history.calendar,False,intent,label=circuit_info intent=circuit_info (expected label=None intent=season_history); rules: highest pattern score
+QA-032,standard,Which Grands Prix were held in 2022?,answer,answer,season_history.calendar,season_history.calendar,True,,
 QA-033,empty_result,How many points did Max Verstappen score in 2005?,no_data,no_data,driver_stats.season_points,driver_stats.season_points,True,,
 QA-034,empty_result,What was the fastest pit stop at the 2005 Monaco Grand Prix?,no_data,no_data,pit_stops.fastest_in_race,pit_stops.fastest_in_race,True,,
 QA-035,empty_result,Who set the fastest lap at the 1985 British Grand Prix?,no_data,no_data,race_result.fastest_lap,race_result.fastest_lap,True,,
@@ -49,7 +49,7 @@ QA-047,ambiguous,How many points did Schumacher score in 2022?,answer,answer,dri
 QA-048,ambiguous,How many points did Hamilton score in 2019?,answer,answer,driver_stats.season_points,driver_stats.season_points,True,,
 QA-049,ambiguous,How many points did Williams score in 2019?,answer,answer,constructor_stats.season_points,constructor_stats.season_points,True,,
 QA-050,follow_up,And in 2021?,answer,answer,driver_stats.season_points,driver_stats.season_points,True,,
-QA-051,follow_up,And in 2018?,answer,clarify,,season_history.points_leader,False,intent,label=follow_up intent=None (expected label=follow_up intent=season_history); rules: no new intent named: keep the cached intent
+QA-051,follow_up,And in 2018?,answer,answer,season_history.points_leader,season_history.points_leader,True,,
 QA-052,follow_up,What about Lando Norris?,answer,answer,driver_stats.season_wins_podiums,driver_stats.season_wins_podiums,True,,
 QA-053,follow_up,And Mercedes?,answer,answer,constructor_stats.season_wins_podiums,constructor_stats.season_wins_podiums,True,,
 QA-054,follow_up,And Monza?,answer,answer,circuit_info.location,circuit_info.location,True,,

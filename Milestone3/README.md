@@ -38,7 +38,21 @@ flowchart LR
 
 ## How to run
 
-From `Milestone3/` (Python 3.11+; tested with 3.13):
+From `Milestone3/` (Python 3.11+; tested with 3.12 and 3.13). `scikit-learn` is pinned to 1.6.1 so the saved
+Milestone 1 model loads exactly as it was trained.
+
+**macOS / Linux**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp retrieval/config.example.txt retrieval/config.txt   # set URI / USERNAME / PASSWORD
+cp .env.example .env                                   # set GROQ_API_KEY=...
+streamlit run app/streamlit_app.py                     # opens http://localhost:8501
+```
+
+**Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
@@ -60,6 +74,11 @@ copy .env.example .env                                     # set GROQ_API_KEY=..
 * The first chat message that the rules cannot classify downloads `all-MiniLM-L6-v2` (about 90 MB).
 
 ## Using the app
+
+**Look and feel.** The header shows the animated podium logo with the tagline *"Lights out and away we go! What do
+you want to know about Formula 1?"*. User messages sit on the right (blue, user icon), assistant messages on the left
+(red, animated helmet), with a gap between turns. While an answer is being built, the assistant's bubble shows a
+spinner: *"Checking the knowledge graph and asking both models…"*. Images live in `app/assets/`.
 
 **Chat view.** Pick model A and model B in the sidebar; each answer is labelled with its model id, latency and
 tokens. *Show retrieval trace* opens, per answer, the intent, the entities after the cache, the Cypher with its
@@ -113,6 +132,23 @@ Prediction turns log the inputs, score, class, contributions and the explanation
 
 ## Tests and evaluation
 
+Start the Milestone 2 Neo4j database first; tests that need it are skipped when it is not running.
+
+```bash
+python -m pytest -q tests                                    # unit tests: NLU, session cache, LLM prompts/client, prediction
+python -m pytest -q tests/test_streamlit_app.py              # the app itself, headless: chat, cache, refusal, no-data,
+                                                             # subgraph, log, API failure, prediction view (live LLM calls)
+python eval/run_testsets.py --validate                       # checks the QA / prediction test-set files
+python eval/run_testsets.py                                  # QA set through the app's ChatSession + prediction cases
+python check_package.py                                      # prediction packages + two live explanations
+python eval/eval_intents.py                                  # intent classifiers: accuracy + confusion matrices
+python -m llm.verify_models                                  # which configured model ids the key can reach
+python eval/benchmark_llm.py --run-full                      # LLM comparison, zero-shot vs few-shot (needs the key)
+python eval/quality_sheet.py                                 # 40 answers per model for the two-rater sheet
+```
+
+Windows: the same commands with `.venv\Scripts\python.exe` in place of `python`:
+
 ```powershell
 .venv\Scripts\python.exe -m pytest -q tests                  # NLU, session cache, LLM prompts/client, prediction package
 .venv\Scripts\python.exe eval\run_testsets.py --validate     # checks the QA / prediction test-set files
@@ -124,6 +160,19 @@ Prediction turns log the inputs, score, class, contributions and the explanation
 
 `eval/run_testsets.py` drives the same `ChatSession` the app uses, so the QA results measure the deployed flow.
 
+### Latest results
+
+| Check | Result |
+| --- | --- |
+| Unit tests (`pytest tests`) | 107 passed |
+| QA test set (through the app's session, live Neo4j) | **69/69**: standard 32/32 (all 32 templates), empty result 8/8, ambiguous 9/9, follow-up 6/6, out of scope 10/10, missing entity 4/4 |
+| Prediction cases | **8/8**: predicted podium and non-podium both covered; invalid input refused |
+| Model guard | the loaded model reproduces its saved Milestone 1 predictions |
+| Explanation packages | every check true (SHAP present, graph facts before the race date, grid and form window match the model) |
+| Live explanations | no API error; the actual finish is never in the prompt; four sections, no causal wording |
+| Intent classification (70 labelled questions) | rules 94.3%, embedding 85.7%, **hybrid 95.7%** (deployed); see `README_member1.md` |
+| LLM models reachable | `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` |
+
 ## Folders
 
 | Path | Contents |
@@ -132,6 +181,7 @@ Prediction turns log the inputs, score, class, contributions and the explanation
 | `retrieval/` | Cypher templates, `retrieve()`, pre-race graph facts, the graph loader and CSVs |
 | `prediction/` | feature builder, prediction + SHAP/LIME, explanation package |
 | `llm/` | prompts, Groq client, fallback reading, model config — see `llm/CONTRACT.md` |
-| `app/` | session cache, orchestration, Streamlit app, turn log |
+| `app/` | session cache, orchestration, Streamlit app, turn log; `app/assets/` holds the logo and avatars |
 | `eval/` | test sets, evaluation scripts, results |
+| `tests/` | unit tests and `test_streamlit_app.py` (the app, headless) |
 | `clean/`, `results/`, `data/` | Milestone 1 tables, saved models and the NLU lookup CSVs |

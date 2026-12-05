@@ -30,6 +30,40 @@ from llm.config import MODELS  # noqa: E402
 
 st.set_page_config(page_title="F1 Graph-RAG Assistant", page_icon="🏁", layout="wide")
 
+ASSETS = Path(__file__).resolve().parent / "assets"
+LOGO = str(ASSETS / "podium.gif")       # main logo (animated)
+BOT_AVATAR = str(ASSETS / "helmet.gif")  # assistant messages
+USER_AVATAR = str(ASSETS / "user.png")   # user messages
+TAGLINE = "Lights out and away we go! What do you want to know about Formula 1?"
+
+# Chat layout: user bubbles on the right (avatar right), assistant bubbles on the left, with a gap between turns.
+# Each message carries an invisible marker (msg-user / msg-bot) so the CSS can tell them apart.
+st.markdown("""
+<style>
+[data-testid="stChatMessage"] { border-radius: 14px; padding: 0.75rem 1rem; margin-bottom: 1.4rem; }
+[data-testid="stChatMessage"]:has(.msg-user) {
+    flex-direction: row-reverse; margin-left: auto; max-width: 78%;
+    background: rgba(41, 182, 246, 0.10); border: 1px solid rgba(41, 182, 246, 0.35);
+}
+[data-testid="stChatMessage"]:has(.msg-bot) {
+    margin-right: auto; max-width: 92%; background: rgba(255, 99, 71, 0.06); border: 1px solid rgba(255, 99, 71, 0.30);
+}
+[data-testid="stChatMessage"] img { border-radius: 50%; }
+/* the invisible markers must not take a line of their own */
+[data-testid="stElementContainer"]:has(.msg-user), [data-testid="stElementContainer"]:has(.msg-bot) { display: none; }
+.f1-tagline { font-size: 1.15rem; opacity: 0.85; margin-top: -0.4rem; }
+</style>
+""", unsafe_allow_html=True)
+
+
+def user_bubble():
+    st.markdown('<span class="msg-user"></span>', unsafe_allow_html=True)
+
+
+def bot_bubble():
+    st.markdown('<span class="msg-bot"></span>', unsafe_allow_html=True)
+
+
 ENABLED = [m for m in MODELS if m.get("enabled", True)]
 MODEL_LABEL = {m["key"]: f'{m["id"]}  ({m["family"]}, {m["size"]})' for m in ENABLED}
 API_ERROR = "API connection error"
@@ -49,7 +83,8 @@ assistant: Assistant = ss.assistant
 
 # ---------------------------------------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.title("🏁 F1 Graph-RAG")
+    st.image(LOGO, width=90)
+    st.title("F1 Graph-RAG")
     st.radio("View", ["Chat", "Prediction"], key="view", horizontal=True)
     st.subheader("Models")
     keys = [m["key"] for m in ENABLED]
@@ -173,21 +208,32 @@ def load_prefill(turn: dict):
 
 # ---------------------------------------------------------------------------------------------- chat view
 def chat_view():
-    st.header("Ask about Formula 1")
+    logo, title = st.columns([1, 5], vertical_alignment="center")
+    logo.image(LOGO, use_container_width=True)
+    title.title("Ask about Formula 1")
+    title.markdown(f'<div class="f1-tagline">{TAGLINE}</div>', unsafe_allow_html=True)
     st.caption("Answers come only from the knowledge graph rows. Points are Grand Prix only (sprints excluded); "
                "missing values are absent, not zero.")
     for i, h in enumerate(ss.history):
-        with st.chat_message(h["role"]):
-            if h["role"] == "user":
+        if h["role"] == "user":
+            with st.chat_message("user", avatar=USER_AVATAR):
+                user_bubble()
                 st.markdown(h["text"])
-            else:
+        else:
+            with st.chat_message("assistant", avatar=BOT_AVATAR):
+                bot_bubble()
                 render_assistant(h["out"], i)
 
     msg = st.chat_input("e.g. How many podiums did Leclerc get in 2022?")
     if msg:
         ss.history.append({"role": "user", "text": msg})
-        with st.spinner("Retrieving and answering…"):
-            out = assistant.chat(msg, [model_a, model_b], prompt_style=style)
+        with st.chat_message("user", avatar=USER_AVATAR):       # show the question right away
+            user_bubble()
+            st.markdown(msg)
+        with st.chat_message("assistant", avatar=BOT_AVATAR):   # loading indicator inside the bot's bubble
+            bot_bubble()
+            with st.spinner("Checking the knowledge graph and asking both models…"):
+                out = assistant.chat(msg, [model_a, model_b], prompt_style=style)
         ss.history.append({"role": "assistant", "out": out})
         if out["turn"]["kind"] == "predict":
             load_prefill(out["turn"])
@@ -230,7 +276,9 @@ def _src(key):
 def prediction_view():
     from app import prediction_service as PS
 
-    st.header("Podium prediction")
+    logo, title = st.columns([1, 5], vertical_alignment="center")
+    logo.image(LOGO, use_container_width=True)
+    title.title("Podium prediction")
     st.caption("Saved Milestone 1 logistic regression, scored on pre-race information only. "
                "Gray values are defaults taken from the data: leave them or type your own.")
     spec = PS.form_spec()

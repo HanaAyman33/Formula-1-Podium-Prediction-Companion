@@ -1,0 +1,11 @@
+gold \ predicted,driver_stats,constructor_stats,head_to_head,race_result,circuit_info,qualifying,pit_stops,season_history,out_of_scope,predict_podium,unclear,follow_up
+driver_stats,5,0,0,0,1,0,0,0,0,0,1,0
+constructor_stats,0,7,0,0,0,0,0,0,0,0,0,0
+head_to_head,0,0,6,0,0,0,0,0,0,0,1,0
+race_result,0,0,0,6,0,1,0,0,0,0,0,0
+circuit_info,0,0,0,0,6,0,0,0,0,0,1,0
+qualifying,0,0,0,0,0,6,0,0,0,0,1,0
+pit_stops,0,0,0,0,0,0,6,0,0,0,1,0
+season_history,0,0,0,0,0,0,0,4,1,0,2,0
+out_of_scope,0,0,0,0,0,0,0,0,7,0,0,0
+predict_podium,0,0,0,0,0,0,0,0,0,7,0,0
