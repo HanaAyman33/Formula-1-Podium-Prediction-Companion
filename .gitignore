@@ -5,3 +5,5 @@ config.txt
 test_conn.py
 
 .venv312/
+.venv/
+venv/

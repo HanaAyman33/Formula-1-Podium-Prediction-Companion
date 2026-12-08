@@ -47,7 +47,7 @@ Milestone 1 model loads exactly as it was trained.
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp retrieval/config.example.txt retrieval/config.txt   # set URI / USERNAME / PASSWORD
+# the Neo4j credentials file retrieval/config.txt is supplied by the instructor (see below)
 cp .env.example .env                                   # set GROQ_API_KEY=...
 streamlit run app/streamlit_app.py                     # opens http://localhost:8501
 ```
@@ -57,7 +57,7 @@ streamlit run app/streamlit_app.py                     # opens http://localhost:
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-copy retrieval\config.example.txt retrieval\config.txt     # set the Neo4j URI / USERNAME / PASSWORD
+# the Neo4j credentials file retrieval\config.txt is supplied by the instructor (see below)
 copy .env.example .env                                     # set GROQ_API_KEY=...
 .venv\Scripts\python.exe -m streamlit run app\streamlit_app.py
 ```
@@ -65,6 +65,8 @@ copy .env.example .env                                     # set GROQ_API_KEY=..
 * **Neo4j**: start the Milestone 2 database (Neo4j Desktop). If it is empty, build it once with
   `python retrieval/Create_kg.py` (the CSVs are in `retrieval/`). The schema is the Milestone 2 schema, unchanged;
   Milestone 3 only reads it with parameterised Cypher, nothing is written.
+   The connection details are read from `retrieval/config.txt` (`URI`, `USERNAME`, `PASSWORD`), which is git-ignored and is
+  supplied by the instructor, so it is not part of the repository. `retrieval/config.example.txt` shows the format.
   `DATABASE=` in `config.txt` is optional: leave it out to use the server's default database. On Neo4j Aura the
   database is named after the instance (the `<instance-id>` in its URI), not `neo4j`, so `DATABASE=neo4j` fails there with
   "database does not exist". Free Aura instances pause after a few days unused: resume them in the Aura console.
@@ -136,8 +138,6 @@ Start the Milestone 2 Neo4j database first; tests that need it are skipped when 
 
 ```bash
 python -m pytest -q tests                                    # unit tests: NLU, session cache, LLM prompts/client, prediction
-python -m pytest -q tests/test_streamlit_app.py              # the app itself, headless: chat, cache, refusal, no-data,
-                                                             # subgraph, log, API failure, prediction view (live LLM calls)
 python eval/run_testsets.py --validate                       # checks the QA / prediction test-set files
 python eval/run_testsets.py                                  # QA set through the app's ChatSession + prediction cases
 python check_package.py                                      # prediction packages + two live explanations
@@ -170,18 +170,18 @@ Windows: the same commands with `.venv\Scripts\python.exe` in place of `python`:
 | Model guard | the loaded model reproduces its saved Milestone 1 predictions |
 | Explanation packages | every check true (SHAP present, graph facts before the race date, grid and form window match the model) |
 | Live explanations | no API error; the actual finish is never in the prompt; four sections, no causal wording |
-| Intent classification (70 labelled questions) | rules 94.3%, embedding 85.7%, **hybrid 95.7%** (deployed); see `README_member1.md` |
+| Intent classification (70 labelled questions) | rules 94.3%, embedding 85.7%, **hybrid 95.7%** (deployed); see `eval/results/intent_summary.md` |
 | LLM models reachable | `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` |
 
 ## Folders
 
 | Path | Contents |
 | --- | --- |
-| `nlu/` | intent classifiers (rules, embedding, hybrid) and entity extraction — see `README_member1.md` |
+| `nlu/` | intent classifiers (rules, embedding, hybrid) and entity extraction — see `eval/results/intent_summary.md` |
 | `retrieval/` | Cypher templates, `retrieve()`, pre-race graph facts, the graph loader and CSVs |
 | `prediction/` | feature builder, prediction + SHAP/LIME, explanation package |
 | `llm/` | prompts, Groq client, fallback reading, model config — see `llm/CONTRACT.md` |
 | `app/` | session cache, orchestration, Streamlit app, turn log; `app/assets/` holds the logo and avatars |
 | `eval/` | test sets, evaluation scripts, results |
-| `tests/` | unit tests and `test_streamlit_app.py` (the app, headless) |
+| `tests/` | unit tests: NLU, session cache, LLM prompts and client, prediction package |
 | `clean/`, `results/`, `data/` | Milestone 1 tables, saved models and the NLU lookup CSVs |
