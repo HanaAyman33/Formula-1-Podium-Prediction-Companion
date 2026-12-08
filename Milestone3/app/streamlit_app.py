@@ -16,6 +16,9 @@ for p in (ROOT, ROOT / "retrieval"):
 import os  # noqa: E402
 
 import pandas as pd  # noqa: E402
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")   # Streamlit runs the script in a worker thread; the macOS GUI backend cannot draw there
 import streamlit as st  # noqa: E402
 
 # API key: .env (read by llm.client) or .streamlit/secrets.toml; both are git-ignored, the key is never shown.

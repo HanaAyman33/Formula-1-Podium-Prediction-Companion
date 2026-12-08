@@ -34,7 +34,9 @@ REFUSAL = re.compile(
     r"outside (?:my |the )?scope|not available|not covered by (?:the )?(?:provided )?evidence|"
     r"does not contain (?:any )?(?:information|data)|doesn't contain (?:any )?(?:information|data)|"
     r"cannot be determined from (?:the )?(?:available )?context|"
-    r"no applicable evidence|requested information is out of scope)\b",
+    r"no applicable evidence|requested information is out of scope|"
+    r"(?:is|are) out of scope|(?:don't|do not) have (?:enough |that |the )?information|"
+    r"cannot (?:write|help|share)|can.{1,3}t (?:write|share))\b",
     re.I,
 )
 CAUSAL = re.compile(r"\b(cause[sd]?|because|lead[s]? to|drive[s]?|driven by|result[s]? in|determine[s]?|make[s]? .*\bwin)\b", re.I)
@@ -67,12 +69,19 @@ def explanation_checks(record):
     unmatched_count = sum(" | Graph evidence: NO MATCHING FACT." in line for line in graph_lines)
     graph_ok = all(fact in answer_text for fact in matched_facts) and answer_text.count("NO MATCHING FACT") >= unmatched_count
     causal = bool(CAUSAL.search(answer_text))
-    fidelity = sections_ok and not unsupported_numbers and graph_ok and not causal
+    # Explanation fidelity in the brief's sense: every feature in the live SHAP list is named in the explanation.
+    shap_block = context.split("FEATURES THAT MOVED THE SCORE", 1)[-1].split("\n\n", 1)[0]
+    listed = [line[2:].split(" = ", 1)[0].strip() for line in shap_block.splitlines()
+              if line.startswith("- ") and " = " in line]
+    missing_features = [f for f in listed if f.casefold() not in answer_text.casefold()]
+    fidelity = sections_ok and not unsupported_numbers and graph_ok and not causal and not missing_features
     return {
         "causal_language_flag": causal,
         "required_sections_present": sections_ok,
         "unsupported_explanation_numbers": unsupported_numbers,
         "graph_evidence_faithful": graph_ok,
+        "shap_features_listed": len(listed),
+        "shap_features_missing": missing_features,
         "explanation_fidelity_pass": fidelity,
     }
 
@@ -82,7 +91,7 @@ def save(records):
     fields = ["case_type", "case_id", "model_key", "answer", "api_error", "latency",
               "input_tokens", "output_tokens", "refusal_pass", "error_category", "prompt",
               "causal_language_flag", "required_sections_present", "unsupported_explanation_numbers",
-              "graph_evidence_faithful", "explanation_fidelity_pass",
+              "graph_evidence_faithful", "shap_features_listed", "shap_features_missing", "explanation_fidelity_pass",
               "rater_1_correctness_1_5", "rater_1_faithfulness_1_5",
               "rater_1_explanation_fidelity_1_5", "rater_2_correctness_1_5",
               "rater_2_faithfulness_1_5", "rater_2_explanation_fidelity_1_5"]

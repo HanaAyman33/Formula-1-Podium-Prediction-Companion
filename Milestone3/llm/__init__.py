@@ -13,9 +13,9 @@ PERSONA = ("You are a careful Formula 1 assistant. Use only supplied evidence fo
            "Never invent names, numbers, statistics, counts, or facts; preserve numeric values exactly.")
 
 _DEMONSTRATIONS = (
-    ("QA-002", "How many races did Lewis Hamilton win in 2015?", [{"driver": "Lewis Hamilton", "season": 2015, "wins": 10, "podiums": 17, "races_entered": 19}], "Lewis Hamilton won 10 races in 2015."),
-    ("QA-005", "How many points did Ferrari score in 2018?", [{"constructor": "Ferrari", "season": 2018, "points": 571.0, "races": 21}], "Ferrari scored 571.0 points in 2018."),
-    ("QA-007", "How reliable were Mercedes from 2014 to 2020?", [{"constructor": "Mercedes", "entries": 276, "classified_finishes": 259, "retirements": 17, "mechanical_retirements": 14, "finish_rate_pct": 93.8}], "Mercedes had a 93.8% finish rate: 276 entries, 259 classified finishes, 17 retirements, and 14 mechanical retirements."),
+    ("QA-002", "How many races did Lewis Hamilton win in 2015?", [{"driver": "Lewis Hamilton", "season": 2015, "wins": 10, "podiums": 17, "races_entered": 19}], "Scope: Grand Prix wins in the 2015 season (sprints excluded).\nLewis Hamilton won 10 races in 2015."),
+    ("QA-005", "How many points did Ferrari score in 2018?", [{"constructor": "Ferrari", "season": 2018, "points": 571.0, "races": 21}], "Scope: Grand Prix points in the 2018 season (sprint points excluded).\nFerrari scored 571.0 points in 2018."),
+    ("QA-007", "How reliable were Mercedes from 2014 to 2020?", [{"constructor": "Mercedes", "entries": 276, "classified_finishes": 259, "retirements": 17, "mechanical_retirements": 14, "finish_rate_pct": 93.8}], "Scope: Mercedes Grand Prix entries from 2014 to 2020 (sprints excluded).\nMercedes had a 93.8% finish rate: 276 entries, 259 classified finishes, 17 retirements, and 14 mechanical retirements."),
 )
 
 
@@ -24,7 +24,7 @@ def build_answer_prompt(question, intent, entities, rows, scope_note="", prompt_
     style = prompt_style.casefold()
     if style not in {"zero_shot", "few_shot"}:
         raise ValueError("prompt_style must be 'zero_shot' or 'few_shot'")
-    scope = "Points are Grand Prix only; sprints are excluded. Missing values are absent, not zero."
+    scope = "Figures are Grand Prix only; sprint races and sprint points are excluded. Missing values are absent, not zero."
     if scope_note:
         scope += " " + scope_note
     few = style == "few_shot"
@@ -40,7 +40,7 @@ def build_answer_prompt(question, intent, entities, rows, scope_note="", prompt_
         f"\n{q_label}: {question}\nIntent: {intent}\nEntities: {json.dumps(entities, ensure_ascii=False, sort_keys=True, default=str)}" +
         f"\n{rows_label} (only factual evidence; preserve exactly):\n{json.dumps(rows, ensure_ascii=False, indent=2, default=str)}")
     sections.append(
-        "TASK\nUse only the current context. Quote numeric values exactly as shown; do not add names or counts that are not supported by it. When the question asks for all or every matching item, include each matching retrieved row and requested field; check that your list includes the first and last matching rows. For a list of Grands Prix, include both the Grand Prix name and its circuit when both are present in a retrieved row. A contextual field such as season or constructor need not be repeated in every row when the question, entities, scope, or parameters already establish it. If the requested information cannot be established from the context, say it is insufficient. State the scope of the answer and answer concisely and readably."
+        "TASK\nUse only the current context. Quote numeric values exactly as shown; do not add names or counts that are not supported by it. When the question asks for all or every matching item, include each matching retrieved row and requested field; check that your list includes the first and last matching rows. For a list of Grands Prix, include both the Grand Prix name and its circuit when both are present in a retrieved row. A contextual field such as season or constructor need not be repeated in every row when the question, entities, scope, or parameters already establish it. If the requested information cannot be established from the context, say it is insufficient. Begin with one line 'Scope: ...' that says in plain words what the figures cover: Grand Prix only, sprints excluded, and the season, race, circuit or period the question asks about. Template names, parameter names and default year bounds in the context are internal: never mention them. Do not show your reasoning and never repeat the retrieved rows as JSON. Then answer concisely and readably."
     )
     return "\n\n".join(sections)
 
@@ -56,6 +56,8 @@ def build_explanation_prompt(prompt_block, prompt_style="zero_shot"):
 def _format_explanation(text: str) -> str:
     """Put inline Markdown section headings and bullets on readable separate lines."""
     text = text.replace("\r\n", "\n").strip()
+    # internal flag names from the prompt are not for the reader (seen in the live PR-07 explanation)
+    text = re.sub(r"[ \t]*\(?\binterpret_with_care\b\)?", "", text)
     text = re.sub(
         r"(?i)(?<=\S)\s+\*{0,2}(Prediction|Local SHAP|Graph evidence|Global context)\*{0,2}:\s*",
         r"\n\n\1\n",
@@ -214,6 +216,23 @@ def _result(
     }
 
 
+_JSON_ECHO = re.compile(r"```json|^\s*\"\w+\":\s", re.I | re.M)
+_SELF_CHECK = re.compile(r"\b(?:wait, let me|let me re-?read|re-?reading the|i am (?:still )?hallucinating)\b", re.I)
+MAX_ANSWER_CHARS = 4000
+
+
+def degenerate(text: str) -> bool:
+    """True for an answer that loops, echoes the evidence JSON, shows self-correction, or runs far too long.
+
+    Such an answer is treated like a failed call, so the user sees the direct reading of the rows instead.
+    Added after Qwen looped on QA-014 (Silverstone 2020), corrupting the winners' names while re-printing the JSON.
+    """
+    if len(text) > MAX_ANSWER_CHARS or _JSON_ECHO.search(text) or _SELF_CHECK.search(text):
+        return True
+    lines = [line.strip() for line in text.splitlines() if len(line.strip()) >= 20]
+    return any(lines.count(line) >= 3 for line in set(lines))
+
+
 def answer(
     model_key: str,
     question: str,
@@ -244,12 +263,15 @@ def answer(
         }
 
     prompt = build_answer_prompt(question, intent, entities, rows, scope_note, prompt_style)
+    call = _client.complete(model_id, prompt)
+    if not call["error"] and degenerate(call["text"]):
+        call = {**call, "error": True, "text": "", "error_category": "degenerate_response"}
 
     return _result(
         model_id,
         prompt,
         direct_reading(intent, entities, rows),
-        _client.complete(model_id, prompt),
+        call,
     )
 
 

@@ -353,7 +353,8 @@ def _pit_stop_list_spans(answer, rows, template):
         if not driver:
             continue
         name_pattern = r"\s+".join(re.escape(part) for part in _normalize_entity(driver).split())
-        pattern = re.compile(rf"(?<![\w]){name_pattern}(?![\w])\s*[–—-]\s*(-?\d+(?:\.\d+)?)\s+(?:pit\s+)?stops?\b", re.I)
+        # "Name – 3 stops", "Name – 3" and "Name: 3" (Qwen's list style) are all read as a driver-stop pair.
+        pattern = re.compile(rf"(?<![\w]){name_pattern}(?![\w])\*{{0,2}}\s*[–—:-]\s*(-?\d+(?:\.\d+)?)(?![\d.])(?:\s+(?:pit\s+)?stops?\b)?", re.I)
         for match in pattern.finditer(answer):
             span = match.span(1)
             candidates.add(span)
@@ -557,8 +558,12 @@ def score_answer(record):
     grounded_spans.update(stop_list_grounded)
     unsupported_occurrences = []
     review_occurrences = []
+    # A season or year the user asked about is grounded by the question itself (same rule as run_testsets.py).
+    question_years = set(re.findall(r"\b(?:19[5-9]\d|20[0-4]\d)\b", question))
     for value, start, end in _numeric_occurrences(ans):
         if (start, end) in grounded_spans:
+            continue
+        if value in question_years:
             continue
         if (start, end) in podium_candidates:
             item = {"value": value, "text": ans[start:end], "start": start, "end": end}

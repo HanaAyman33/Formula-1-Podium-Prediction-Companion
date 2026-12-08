@@ -7,8 +7,8 @@ Embedding model: `sentence-transformers/all-MiniLM-L6-v2`, minimum score 0.5, ma
 | Method | Accuracy | Asks to rephrase | ms / question |
 | --- | --- | --- | --- |
 | rules | 94.3% | 2.9% | 1.4 |
-| embedding | 85.7% | 10.0% | 8.4 |
-| hybrid | 95.7% | 0.0% | 0.6 |
+| embedding | 85.7% | 10.0% | 16.3 |
+| hybrid | 95.7% | 0.0% | 0.5 |
 
 | Intent | rules | embedding | hybrid |
 | --- | --- | --- | --- |

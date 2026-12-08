@@ -47,7 +47,7 @@ Milestone 1 model loads exactly as it was trained.
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-# the Neo4j credentials file retrieval/config.txt is supplied by the instructor (see below)
+cp retrieval/config.example.txt retrieval/config.txt   # set URI / USERNAME / PASSWORD
 cp .env.example .env                                   # set GROQ_API_KEY=...
 streamlit run app/streamlit_app.py                     # opens http://localhost:8501
 ```
@@ -57,7 +57,7 @@ streamlit run app/streamlit_app.py                     # opens http://localhost:
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-# the Neo4j credentials file retrieval\config.txt is supplied by the instructor (see below)
+copy retrieval\config.example.txt retrieval\config.txt     # set the Neo4j URI / USERNAME / PASSWORD
 copy .env.example .env                                     # set GROQ_API_KEY=...
 .venv\Scripts\python.exe -m streamlit run app\streamlit_app.py
 ```
@@ -65,8 +65,6 @@ copy .env.example .env                                     # set GROQ_API_KEY=..
 * **Neo4j**: start the Milestone 2 database (Neo4j Desktop). If it is empty, build it once with
   `python retrieval/Create_kg.py` (the CSVs are in `retrieval/`). The schema is the Milestone 2 schema, unchanged;
   Milestone 3 only reads it with parameterised Cypher, nothing is written.
-   The connection details are read from `retrieval/config.txt` (`URI`, `USERNAME`, `PASSWORD`), which is git-ignored and is
-  supplied by the instructor, so it is not part of the repository. `retrieval/config.example.txt` shows the format.
   `DATABASE=` in `config.txt` is optional: leave it out to use the server's default database. On Neo4j Aura the
   database is named after the instance (the `<instance-id>` in its URI), not `neo4j`, so `DATABASE=neo4j` fails there with
   "database does not exist". Free Aura instances pause after a few days unused: resume them in the Aura console.
@@ -124,7 +122,8 @@ hybrid-era background. The pre-race graph facts in the explanation come from rac
 * an ambiguous or missing name, race or season: a clarifying question instead of a guess;
 * an empty result: "The knowledge graph has no data for that question" (the LLM is not asked to fill it);
 * a prediction with missing or invalid inputs: no probability;
-* an LLM failure: "API connection error" and a direct reading of the rows, never an invented answer.
+* an LLM failure, or an answer that loops or re-prints the rows: "API connection error" and a direct reading of the
+  rows, never an invented answer.
 
 ## Log
 
@@ -138,12 +137,17 @@ Start the Milestone 2 Neo4j database first; tests that need it are skipped when 
 
 ```bash
 python -m pytest -q tests                                    # unit tests: NLU, session cache, LLM prompts/client, prediction
+python -m pytest -q tests/test_streamlit_app.py              # the app itself, headless: chat, cache, refusal, no-data,
+                                                             # subgraph, log, API failure, prediction view (live LLM calls)
 python eval/run_testsets.py --validate                       # checks the QA / prediction test-set files
 python eval/run_testsets.py                                  # QA set through the app's ChatSession + prediction cases
 python check_package.py                                      # prediction packages + two live explanations
 python eval/eval_intents.py                                  # intent classifiers: accuracy + confusion matrices
 python -m llm.verify_models                                  # which configured model ids the key can reach
 python eval/benchmark_llm.py --run-full                      # LLM comparison, zero-shot vs few-shot (needs the key)
+python eval/compare_benchmark.py                             # before/after table for the LLM prompt change
+python eval/benchmark_llm_coverage.py                        # out-of-scope refusal + explanation fidelity, 3 models
+python eval/error_analysis.py eval/results/qa_results_llm.json  # failures by stage (after run_testsets.py --llm ...)
 python eval/quality_sheet.py                                 # 40 answers per model for the two-rater sheet
 ```
 
@@ -155,33 +159,48 @@ Windows: the same commands with `.venv\Scripts\python.exe` in place of `python`:
 .venv\Scripts\python.exe eval\run_testsets.py                # QA set through the app's ChatSession + prediction cases (needs Neo4j)
 .venv\Scripts\python.exe eval\eval_intents.py                # intent classifiers: accuracy + confusion matrices
 .venv\Scripts\python.exe eval\benchmark_llm.py --run-full    # LLM comparison, zero-shot vs few-shot (needs the key)
+.venv\Scripts\python.exe eval\compare_benchmark.py           # before/after table for the LLM prompt change
+.venv\Scripts\python.exe eval\benchmark_llm_coverage.py      # out-of-scope refusal + explanation fidelity
 .venv\Scripts\python.exe eval\quality_sheet.py               # 40 answers per model for the two-rater sheet
 ```
 
 `eval/run_testsets.py` drives the same `ChatSession` the app uses, so the QA results measure the deployed flow.
+With `--llm llm.eval_adapter:answer_for_eval` it also scores the real model's answers (rows misread, hallucination).
+The write-ups are `eval/task_f_error_analysis.md` (error analysis) and `eval/llm_evaluation.md` (LLM comparison,
+zero-shot vs few-shot, before and after, quality sheet).
 
 ### Latest results
 
 | Check | Result |
 | --- | --- |
-| Unit tests (`pytest tests`) | 107 passed |
-| QA test set (through the app's session, live Neo4j) | **69/69**: standard 32/32 (all 32 templates), empty result 8/8, ambiguous 9/9, follow-up 6/6, out of scope 10/10, missing entity 4/4 |
+| Tests (`pytest tests`) | **118 passed**: 107 unit tests + 11 headless Streamlit app tests (`tests/test_streamlit_app.py`) |
+| QA test set (through the app's session, live Neo4j) | **69/69** (58/69 at the 28 Nov baseline): standard 32/32 (all 32 templates), empty result 8/8, ambiguous 9/9, follow-up 6/6, out of scope 10/10, missing entity 4/4 |
+| QA test set with the real LLM (`--llm`, gpt-oss-20b) | **69/69**: 0 rows misread, 0 hallucinations |
 | Prediction cases | **8/8**: predicted podium and non-podium both covered; invalid input refused |
 | Model guard | the loaded model reproduces its saved Milestone 1 predictions |
 | Explanation packages | every check true (SHAP present, graph facts before the race date, grid and form window match the model) |
 | Live explanations | no API error; the actual finish is never in the prompt; four sections, no causal wording |
-| Intent classification (70 labelled questions) | rules 94.3%, embedding 85.7%, **hybrid 95.7%** (deployed); see `eval/results/intent_summary.md` |
-| LLM models reachable | `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` |
+| Intent classification (70 labelled questions) | rules 94.3%, embedding 85.7%, **hybrid 95.7%** (deployed); see `README_member1.md` |
+| LLM comparison (10 cases × 3 models × 2 styles) | **60/60 correct**, 0 unsupported numbers, 0 missing values; scope stated 42/60 → **60/60** and internal names 3 → 0 after the prompt fix |
+| Out-of-scope refusal / explanation fidelity | **30/30** refused; **21/21** explanations pass (4 sections, all 6 SHAP features named, no invented number, no causal wording) |
+| LLM models | `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` |
+
+## Report
+
+The final report is `report.pdf` in this folder: architecture, the 10 question types with example results, the
+intent comparison with confusion matrices, the LLM comparison, zero-shot vs few-shot, the qualitative sheet, error
+analysis, the before-and-after note, improvements and remaining limitations. The detailed write-ups behind it are
+`README_member1.md`, `eval/task_f_error_analysis.md` and `eval/llm_evaluation.md`.
 
 ## Folders
 
 | Path | Contents |
 | --- | --- |
-| `nlu/` | intent classifiers (rules, embedding, hybrid) and entity extraction — see `eval/results/intent_summary.md` |
+| `nlu/` | intent classifiers (rules, embedding, hybrid) and entity extraction — see `README_member1.md` |
 | `retrieval/` | Cypher templates, `retrieve()`, pre-race graph facts, the graph loader and CSVs |
 | `prediction/` | feature builder, prediction + SHAP/LIME, explanation package |
 | `llm/` | prompts, Groq client, fallback reading, model config — see `llm/CONTRACT.md` |
 | `app/` | session cache, orchestration, Streamlit app, turn log; `app/assets/` holds the logo and avatars |
 | `eval/` | test sets, evaluation scripts, results |
-| `tests/` | unit tests: NLU, session cache, LLM prompts and client, prediction package |
+| `tests/` | unit tests and `test_streamlit_app.py` (the app, headless) |
 | `clean/`, `results/`, `data/` | Milestone 1 tables, saved models and the NLU lookup CSVs |
