@@ -210,7 +210,7 @@ def load_prefill(turn: dict):
 def chat_view():
     logo, title = st.columns([1, 5], vertical_alignment="center")
     logo.image(LOGO, use_container_width=True)
-    title.title("Ask about Formula 1")
+    title.title("F1 Podium Prediction Assistant")
     title.markdown(f'<div class="f1-tagline">{TAGLINE}</div>', unsafe_allow_html=True)
     st.caption("Answers come only from the knowledge graph rows. Points are Grand Prix only (sprints excluded); "
                "missing values are absent, not zero.")
