@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality sheet rater</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f5f5f7;--acc:#d6001c;--ok:#1a7f37;--bd:#d0d0d5}
+@media(prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#eee;--mut:#9a9aa5;--card:#222228;--acc:#ff4a5e;--ok:#4ac26b;--bd:#3a3a44}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:760px;margin:0 auto;padding:20px}
+h1{font-size:1.3rem;margin:0 0 12px}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0}
+.ans{white-space:pre-wrap;font-size:1.02rem}.mut{color:var(--mut);font-size:.9rem}
+button,select,input[type=file]{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}
+button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}button.p{background:var(--ok);color:#fff;border-color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+details{margin:8px 0}table{border-collapse:collapse}td,th{padding:3px 10px;border-bottom:1px solid var(--bd);text-align:left}
+</style></head><body>
+<h1>Quality sheet rater</h1>
+<div id="setup" class="card">
+  <p class="mut">Load <code>quality_sheet.csv</code>, pick who you are, rate, then export. Rater 2 never sees rater 1's scores. Progress is saved in this browser.</p>
+  <div class="row"><select id="who"><option value="1">I am Rater 1</option><option value="2">I am Rater 2</option></select>
+  <input type="file" id="file" accept=".csv"></div>
+</div>
+<div id="app" hidden>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <div class="row mut"><span id="count"></span><span>·</span><span id="meta"></span></div>
+  <div class="card"><div class="mut">Question</div><div id="q"></div></div>
+  <div class="card"><div class="mut">Answer <span id="err"></span></div><div id="a" class="ans"></div></div>
+  <div class="card"><b>Fluency (1–5)</b> <span class="mut">keys 1–5</span>
+    <div class="row" id="flu"></div>
+    <b>Causal language?</b> <span class="mut">keys Y / N — highlighted words are only hints, you decide</span>
+    <div class="row"><button id="yes">yes</button><button id="no">no</button></div></div>
+  <div class="row"><button id="prev">← Prev</button><button id="next">Next →</button>
+  <button id="nextTodo">Next unrated</button><button class="p" id="export">Export CSV</button></div>
+  <details><summary>Rubric</summary><table>
+  <tr><td>5</td><td>Reads like a knowledgeable fan wrote it</td></tr>
+  <tr><td>4</td><td>Clear, small awkwardness</td></tr>
+  <tr><td>3</td><td>Understandable but clumsy / robotic / list instead of a sentence</td></tr>
+  <tr><td>2</td><td>Hard to follow, raw field names or internal names shown</td></tr>
+  <tr><td>1</td><td>Unreadable, loops, cut off</td></tr></table>
+  <p class="mut">Causal = the answer claims one thing caused/explains another ("won because…"). Plain facts = no.</p></details>
+</div>
+<script>
+const CAUSE=/\b(because|due to|led to|leads to|caused?|causing|drove|driven by|thanks to|as a result|resulted|result of|therefore|so that|owing to|explains?|reason)\b/gi;
+let H=[],R=[],i=0,who="1",KEY="";
+function parseCSV(t){t=t.replace(/^\uFEFF/,"");const o=[];let r=[],f="",q=false;
+ for(let k=0;k<t.length;k++){const c=t[k];
+  if(q){if(c=='"'){if(t[k+1]=='"'){f+='"';k++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==","){r.push(f);f=""}
+  else if(c=="\n"||c=="\r"){if(c=="\r"&&t[k+1]=="\n")k++;r.push(f);f="";if(r.length>1||r[0]!=="")o.push(r);r=[]}
+  else f+=c}
+ if(f!==""||r.length){r.push(f);o.push(r)}return o}
+function esc(s){return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+const cF=()=>`rater_${who}_fluency_1_5`,cC=()=>`rater_${who}_causal_language`;
+const done=r=>r[cF()]&&r[cC()];
+function html(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(CAUSE,m=>`<mark>${m}</mark>`)}
+function show(){const r=R[i];
+ document.getElementById("count").textContent=`Row ${i+1} / ${R.length} · rated ${R.filter(done).length}`;
+ document.getElementById("meta").textContent=`${r.qa_case_id} · ${r.model_key}`;
+ document.getElementById("prog").style.width=100*R.filter(done).length/R.length+"%";
+ document.getElementById("q").textContent=r.question;
+ document.getElementById("a").innerHTML=html(r.answer);
+ document.getElementById("err").textContent=r.api_error==="True"?"(API error fallback)":"";
+ document.querySelectorAll("#flu button").forEach(b=>b.classList.toggle("sel",b.dataset.v===r[cF()]));
+ document.getElementById("yes").classList.toggle("sel",r[cC()]==="yes");
+ document.getElementById("no").classList.toggle("sel",r[cC()]==="no");}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(R.map(r=>[r[cF()],r[cC()]])))}catch(e){}}
+function setF(v){R[i][cF()]=String(v);save();show()}
+function setC(v){R[i][cC()]=v;save();show()}
+function go(d){i=Math.max(0,Math.min(R.length-1,i+d));show()}
+function todo(){for(let k=1;k<=R.length;k++){const j=(i+k)%R.length;if(!done(R[j])){i=j;show();return}}alert("All rows rated.")}
+const flu=document.getElementById("flu");
+[1,2,3,4,5].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.dataset.v=v;b.onclick=()=>setF(v);flu.appendChild(b)});
+yes.onclick=()=>setC("yes");no.onclick=()=>setC("no");prev.onclick=()=>go(-1);next.onclick=()=>go(1);nextTodo.onclick=todo;
+document.addEventListener("keydown",e=>{if(document.getElementById("app").hidden)return;
+ if("12345".includes(e.key))setF(e.key);else if(e.key=="y")setC("yes");else if(e.key=="n")setC("no");
+ else if(e.key=="ArrowRight")go(1);else if(e.key=="ArrowLeft")go(-1)});
+file.onchange=async e=>{const f=e.target.files[0];if(!f)return;who=document.getElementById("who").value;
+ const rows=parseCSV(await f.text());H=rows[0];R=rows.slice(1).map(a=>Object.fromEntries(H.map((h,k)=>[h,a[k]??""])));
+ KEY="rate_"+who+"_"+R.length;
+ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)s.forEach((v,k)=>{if(v[0]&&!R[k][cF()])R[k][cF()]=v[0];if(v[1]&&!R[k][cC()])R[k][cC()]=v[1]})}catch(_){}
+ if(who=="2")H.forEach(h=>{}); // rater 2 view never renders rater 1 columns
+ i=0;setup.hidden=true;app.hidden=false;show()};
+export_=()=>{const n=R.filter(done).length;
+ if(n<R.length&&!confirm(`${R.length-n} rows still unrated. Export anyway?`))return;
+ const out=[H.map(esc).join(",")].concat(R.map(r=>H.map(h=>esc(r[h]??"")).join(","))).join("\r\n")+"\r\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+out],{type:"text/csv"}));
+ a.download="quality_sheet.csv";a.click()};
+document.getElementById("export").onclick=export_;
+</script></body></html>

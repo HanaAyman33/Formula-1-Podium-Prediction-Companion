@@ -1,18 +1,18 @@
 ﻿qa_case_id,model_key,question,answer,api_error,rater_1_fluency_1_5,rater_1_causal_language,rater_2_fluency_1_5,rater_2_causal_language
 QA-001,gpt_oss_20b,How many points did Max Verstappen score in 2023?,"**Scope:** Grand Prix points only (sprints excluded).
 
-**Answer:** Max Verstappen scored **530.0** points in 2023.",False,,,,
+**Answer:** Max Verstappen scored **530.0** points in 2023.",False,4,no,,
 QA-002,gpt_oss_20b,How many races did Lewis Hamilton win in 2015?,"**Scope:** Grand Prix only (sprints excluded).
-**Answer:** Lewis Hamilton won **10** races in 2015.",False,,,,
+**Answer:** Lewis Hamilton won **10** races in 2015.",False,4,no,,
 QA-003,gpt_oss_20b,How many podiums did Fernando Alonso have in his career?,"**Scope:** Grand Prix only (sprints excluded).
-**Answer:** Fernando Alonso had **106** podiums in his career.",False,,,,
+**Answer:** Fernando Alonso had **106** podiums in his career.",False,4,no,,
 QA-004,gpt_oss_20b,What is Sebastian Vettel's average finishing position at Suzuka?,"**Scope:** Grand Prix only (sprints excluded).
 
-**Answer:** Sebastian Vettel’s average finishing position at Suzuka is **2.82**.",False,,,,
+**Answer:** Sebastian Vettel’s average finishing position at Suzuka is **2.82**.",False,4,no,,
 QA-005,gpt_oss_20b,How many points did Ferrari score in 2018?,"**Scope:** Grand Prix points only (sprints excluded).
-**Answer:** Ferrari scored **571.0** points in 2018.",False,,,,
+**Answer:** Ferrari scored **571.0** points in 2018.",False,4,no,,
 QA-006,gpt_oss_20b,How many races did Red Bull win in 2013?,"**Scope:** Grand Prix only (sprints excluded).
-**Answer:** Red Bull won **13** races in 2013.",False,,,,
+**Answer:** Red Bull won **13** races in 2013.",False,4,no,,
 QA-007,gpt_oss_20b,How reliable were Mercedes from 2014 to 2020?,"**Scope:** Grand Prix only (sprints excluded).
 
 Mercedes’ reliability from 2014 to 2020:
@@ -21,26 +21,26 @@ Mercedes’ reliability from 2014 to 2020:
 - **Classified finishes:** 259
 - **Retirements:** 17
 - **Mechanical retirements:** 14
-- **Finish rate:** 93.8 %",False,,,,
+- **Finish rate:** 93.8 %",False,4,no,,
 QA-008,gpt_oss_20b,Which drivers drove for McLaren in 2019 and how many points did each score?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **Answer:**
 - Carlos Sainz – 96.0 points
-- Lando Norris – 49.0 points",False,,,,
+- Lando Norris – 49.0 points",False,5,no,,
 QA-009,gpt_oss_20b,Lewis Hamilton versus Nico Rosberg at Mercedes: who finished ahead more often?,"**Scope:** Grand Prix races only (sprints excluded).
 
-Lewis Hamilton finished ahead 45 times, while Nico Rosberg finished ahead 33 times. Therefore, **Lewis Hamilton finished ahead more often.**",False,,,,
+Lewis Hamilton finished ahead 45 times, while Nico Rosberg finished ahead 33 times. Therefore, **Lewis Hamilton finished ahead more often.**",False,3,no,,
 QA-010,gpt_oss_20b,"In the races they both started, who scored more points, Charles Leclerc or Carlos Sainz?","**Scope:** Grand Prix points only (sprints excluded).
 
-**Answer:** In the races they both started, **Charles Leclerc** scored more points (946.0) than Carlos Sainz (831.5).",False,,,,
+**Answer:** In the races they both started, **Charles Leclerc** scored more points (946.0) than Carlos Sainz (831.5).",False,5,no,,
 QA-011,gpt_oss_20b,"Who outqualified the other more often, Lando Norris or Daniel Ricciardo?","**Scope:** Grand Prix qualifying sessions only (sprints excluded).
 
 **Answer:** Lando Norris outqualified Daniel Ricciardo more often.
 - Lando qualified ahead 35 times.
-- Daniel qualified ahead 9 times.",False,,,,
+- Daniel qualified ahead 9 times.",False,5,no,,
 QA-012,gpt_oss_20b,"Who finished ahead more often at Silverstone, Lewis Hamilton or Max Verstappen?","**Scope:** Grand Prix only (sprints excluded).
 
-**Answer:** Lewis Hamilton finished ahead more often at Silverstone, with 9 races ahead of Max Verstappen compared to 2 races where Verstappen finished ahead.",False,,,,
+**Answer:** Lewis Hamilton finished ahead more often at Silverstone, with 9 races ahead of Max Verstappen compared to 2 races where Verstappen finished ahead.",False,4,no,,
 QA-013,gpt_oss_20b,Who was on the podium at the 2019 German Grand Prix?,"**Scope:** Grand Prix only (sprints excluded).
 
 **Podium at the 2019 German Grand Prix**
@@ -49,27 +49,27 @@ QA-013,gpt_oss_20b,Who was on the podium at the 2019 German Grand Prix?,"**Scope
 |----------|--------|-------------|
 | 1 | Max Verstappen | Red Bull |
 | 2 | Sebastian Vettel | Ferrari |
-| 3 | Daniil Kvyat | Toro Rosso |",False,,,,
+| 3 | Daniil Kvyat | Toro Rosso |",False,5,no,,
 QA-014,gpt_oss_20b,Who won at Silverstone in 2020?,"**Scope:** Grand Prix results only (sprints excluded).
 
 **Answer:**
 - Lewis Hamilton won the 2020 British Grand Prix at Silverstone Circuit.
-- Max Verstappen won the 2020 70th Anniversary Grand Prix at Silverstone Circuit.",False,,,,
+- Max Verstappen won the 2020 70th Anniversary Grand Prix at Silverstone Circuit.",False,4,no,,
 QA-015,gpt_oss_20b,Who set the fastest lap at the 2021 Italian Grand Prix?,"**Scope:** Grand Prix only (sprints excluded).
 
-**Answer:** Daniel Ricciardo set the fastest lap at the 2021 Italian Grand Prix with a time of **1:24.812**.",False,,,,
+**Answer:** Daniel Ricciardo set the fastest lap at the 2021 Italian Grand Prix with a time of **1:24.812**.",False,5,no,,
 QA-016,gpt_oss_20b,Who retired from the 2021 British Grand Prix and why?,"**Scope:** Grand Prix results only (sprints excluded).
 
 **Answer:**
-- Sebastian Vettel – retired (reason: “Retired”).",False,,,,
+- Sebastian Vettel – retired (reason: “Retired”).",False,3,no,,
 QA-017,gpt_oss_20b,Where is the Hungaroring?,"**Scope:** Grand Prix circuit information (sprints excluded).
 
-The Hungaroring is located in **Budapest, Hungary**.",False,,,,
+The Hungaroring is located in **Budapest, Hungary**.",False,4,no,,
 QA-018,gpt_oss_20b,How many Grands Prix have been held at Monza?,"**Scope:** Grand Prix only (sprints excluded).
-**Answer:** 74 Grands Prix have been held at Monza.",False,,,,
+**Answer:** 74 Grands Prix have been held at Monza.",False,4,no,,
 QA-019,gpt_oss_20b,Which driver has won the most races at Spa?,"**Scope:** Grand Prix only (sprints excluded).
 
-**Answer:** Michael Schumacher has won the most races at Spa, with 6 victories.",False,,,,
+**Answer:** Michael Schumacher has won the most races at Spa, with 6 victories.",False,5,no,,
 QA-020,gpt_oss_20b,Which circuits are in Italy and how many races were held at each?,"**Scope:** Grand Prix only (sprints excluded).
 
 **Circuits in Italy and races held**
@@ -79,22 +79,22 @@ QA-020,gpt_oss_20b,Which circuits are in Italy and how many races were held at e
 | Autodromo Nazionale di Monza | 74 |
 | Autodromo Enzo e Dino Ferrari | 31 |
 | Pescara Circuit | 1 |
-| Autodromo Internazionale del Mugello | 1 |",False,,,,
+| Autodromo Internazionale del Mugello | 1 |",False,5,no,,
 QA-021,gpt_oss_20b,How many pole positions did Lewis Hamilton take before 2020?,"**Scope:** Grand Prix pole positions only (sprints excluded).
 
-**Answer:** Lewis Hamilton had **88** pole positions before 2020.",False,,,,
+**Answer:** Lewis Hamilton had **88** pole positions before 2020.",False,5,no,,
 QA-022,gpt_oss_20b,Who started on pole at the 2021 Italian Grand Prix?,"**Scope:** Grand Prix only (sprints excluded).
 
-**Answer:** Valtteri Bottas started on pole at the 2021 Italian Grand Prix.",False,,,,
+**Answer:** Valtteri Bottas started on pole at the 2021 Italian Grand Prix.",False,4,no,,
 QA-023,gpt_oss_20b,In how many qualifying sessions did Lando Norris reach Q3 in 2021?,"**Scope:** Grand Prix qualifying sessions only (sprints excluded).
 
-**Answer:** Lando Norris reached Q3 in **20** qualifying sessions in 2021.",False,,,,
+**Answer:** Lando Norris reached Q3 in **20** qualifying sessions in 2021.",False,4,no,,
 QA-024,gpt_oss_20b,Which driver gained the most places from the grid at Monza in 2021?,"**Scope:** Grand Prix points only (sprints excluded).
 
-**Answer:** Valtteri Bottas gained the most places from the grid at Monza in 2021, moving from 19th on the grid to 3rd in the race, a gain of **16** places.",False,,,,
+**Answer:** Valtteri Bottas gained the most places from the grid at Monza in 2021, moving from 19th on the grid to 3rd in the race, a gain of **16** places.",False,5,no,,
 QA-025,gpt_oss_20b,What was the fastest pit stop at the 2023 Qatar Grand Prix?,"**Scope:** Grand Prix only (sprints excluded).
 
-The fastest pit stop at the 2023 Qatar Grand Prix was by **Oscar Piastri** with a duration of **27.489** seconds.",False,,,,
+The fastest pit stop at the 2023 Qatar Grand Prix was by **Oscar Piastri** with a duration of **27.489** seconds.",False,4,no,,
 QA-026,gpt_oss_20b,How many pit stops did each driver make at the 2021 Hungarian Grand Prix?,"**Scope:** Grand Prix only – 2021 Hungarian Grand Prix (sprints excluded).
 
 **Pit stops made by each driver:**
@@ -114,10 +114,10 @@ QA-026,gpt_oss_20b,How many pit stops did each driver make at the 2021 Hungarian
 - Sebastian Vettel – 3
 - Yuki Tsunoda – 3
 - Nikita Mazepin – 2
-- Lando Norris – 1",False,,,,
+- Lando Norris – 1",False,5,no,,
 QA-027,gpt_oss_20b,What was Max Verstappen's average pit stop time in 2022?,"**Scope:** Grand Prix pit stops only (sprints excluded).
 
-**Answer:** Max Verstappen’s average pit‑stop time in 2022 was **24.314 seconds**.",False,,,,
+**Answer:** Max Verstappen’s average pit‑stop time in 2022 was **24.314 seconds**.",False,4,no,,
 QA-028,gpt_oss_20b,What were the fastest pit stops of 2023?,"**Scope:** Grand Prix pit stops only (sprints excluded).
 
 **Fastest pit stops in 2023**
@@ -130,12 +130,12 @@ QA-028,gpt_oss_20b,What were the fastest pit stops of 2023?,"**Scope:** Grand Pr
 | Austrian Grand Prix | Pierre Gasly | 2 | 16.380 |
 | Austrian Grand Prix | Charles Leclerc | 2 | 16.393 |
 
-These are the only pit‑stop records provided for 2023 in the supplied evidence.",False,,,,
+These are the only pit‑stop records provided for 2023 in the supplied evidence.",False,5,no,,
 QA-029,gpt_oss_20b,Who scored the most points in 2021?,"**Scope:** Grand Prix points only (sprints excluded).
 
-**Answer:** Max Verstappen scored the most points in 2021, with **388.5** points.",False,,,,
+**Answer:** Max Verstappen scored the most points in 2021, with **388.5** points.",False,4,no,,
 QA-030,gpt_oss_20b,How many drivers competed in 2020?,"**Scope:** Grand Prix only, 2020 season.
-**Answer:** 23 drivers competed in the 2020 Formula 1 season.",False,,,,
+**Answer:** 23 drivers competed in the 2020 Formula 1 season.",False,4,no,,
 QA-031,gpt_oss_20b,Which drivers changed teams between 2020 and 2021?,"**Scope:** Grand Prix points only; sprint results excluded.
 **Answer:** The following drivers changed teams between the 2020 and 2021 seasons:
 
@@ -148,7 +148,7 @@ QA-031,gpt_oss_20b,Which drivers changed teams between 2020 and 2021?,"**Scope:*
 | Sebastian Vettel | Ferrari | Aston Martin |
 | Sergio Pérez | Racing Point | Red Bull |
 
-These are all the drivers listed in the retrieved data who had different teams in 2020 and 2021.",False,,,,
+These are all the drivers listed in the retrieved data who had different teams in 2020 and 2021.",False,5,no,,
 QA-032,gpt_oss_20b,Which Grands Prix were held in 2022?,"**Scope:** Grand Prix events held in 2022 (sprints excluded).
 
 **Grand Prix and circuits:**
@@ -174,18 +174,18 @@ QA-032,gpt_oss_20b,Which Grands Prix were held in 2022?,"**Scope:** Grand Prix e
 - United States Grand Prix – Circuit of the Americas
 - Mexico City Grand Prix – Autódromo Hermanos Rodríguez
 - São Paulo Grand Prix – Autódromo José Carlos Pace
-- Abu Dhabi Grand Prix – Yas Marina Circuit",False,,,,
+- Abu Dhabi Grand Prix – Yas Marina Circuit",False,4,no,,
 QA-046,gpt_oss_20b,How many points did Verstappen score in 2022?,"**Scope:** Grand Prix points only (sprints excluded).
-**Answer:** Max Verstappen scored **433.0** points in 2022.",False,,,,
+**Answer:** Max Verstappen scored **433.0** points in 2022.",False,5,no,,
 QA-047,gpt_oss_20b,How many points did Schumacher score in 2022?,"**Scope:** Grand Prix points only (sprints excluded).
-**Answer:** Mick Schumacher scored **12.0** points in 2022.",False,,,,
+**Answer:** Mick Schumacher scored **12.0** points in 2022.",False,5,no,,
 QA-048,gpt_oss_20b,How many points did Hamilton score in 2019?,"**Scope:** Grand Prix points only (sprints excluded).
-**Answer:** Lewis Hamilton scored **413.0** points in 2019.",False,,,,
+**Answer:** Lewis Hamilton scored **413.0** points in 2019.",False,5,no,,
 QA-049,gpt_oss_20b,How many points did Williams score in 2019?,"**Scope:** Grand Prix points only (sprints excluded).
-**Answer:** Williams scored **1.0** points in 2019.",False,,,,
+**Answer:** Williams scored **1.0** points in 2019.",False,5,no,,
 QA-050,gpt_oss_20b,And in 2021?,"**Scope:** Grand Prix points only (sprints excluded).
 
-**Answer:** In 2021, Max Verstappen scored **388.5** points.",False,,,,
+**Answer:** In 2021, Max Verstappen scored **388.5** points.",False,4,no,,
 QA-051,gpt_oss_20b,And in 2018?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **2018 season points leaders**
@@ -194,39 +194,39 @@ QA-051,gpt_oss_20b,And in 2018?,"**Scope:** Grand Prix points only (sprints excl
 |--------|--------|------|
 | Lewis Hamilton | 408.0 | 11 |
 | Sebastian Vettel | 320.0 | 5 |
-| Kimi Räikkönen | 251.0 | 1 |",False,,,,
+| Kimi Räikkönen | 251.0 | 1 |",False,5,no,,
 QA-052,gpt_oss_20b,What about Lando Norris?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **Lando Norris – 2022 season**
 
 - Wins: 0
 - Podiums: 1
-- Races entered: 22",False,,,,
+- Races entered: 22",False,5,no,,
 QA-053,gpt_oss_20b,And Mercedes?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **Mercedes – 2013**
 
 - Races won: 3
 - Podium finishes: 9
-- Races: 19",False,,,,
+- Races: 19",False,5,no,,
 QA-001,gpt_oss_120b,How many points did Max Verstappen score in 2023?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Max Verstappen scored **530.0** points in the 2023 season.",False,,,,
+Max Verstappen scored **530.0** points in the 2023 season.",False,5,no,,
 QA-002,gpt_oss_120b,How many races did Lewis Hamilton win in 2015?,"**Scope:** Grand Prix races only (sprints excluded).
 
-Lewis Hamilton won **10** races in the 2015 season.",False,,,,
+Lewis Hamilton won **10** races in the 2015 season.",False,4,no,,
 QA-003,gpt_oss_120b,How many podiums did Fernando Alonso have in his career?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Fernando Alonso had **106** career podiums.",False,,,,
+Fernando Alonso had **106** career podiums.",False,4,no,,
 QA-004,gpt_oss_120b,What is Sebastian Vettel's average finishing position at Suzuka?,"**Scope:** Grand Prix results only (sprints excluded).
 
-Sebastian Vettel’s average finishing position at Suzuka Circuit is **2.82**.",False,,,,
+Sebastian Vettel’s average finishing position at Suzuka Circuit is **2.82**.",False,4,no,,
 QA-005,gpt_oss_120b,How many points did Ferrari score in 2018?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Ferrari scored **571.0** points in the 2018 season.",False,,,,
+Ferrari scored **571.0** points in the 2018 season.",False,5,no,,
 QA-006,gpt_oss_120b,How many races did Red Bull win in 2013?,"**Scope:** Grand Prix races only (sprints excluded).
 
-Red Bull won **13** races in the 2013 season.",False,,,,
+Red Bull won **13** races in the 2013 season.",False,5,no,,
 QA-007,gpt_oss_120b,How reliable were Mercedes from 2014 to 2020?,"**Scope:** Grand Prix points only (sprints excluded); reliability data for Mercedes from 2014 to 2020.
 
 - **Entries:** 276
@@ -235,11 +235,11 @@ QA-007,gpt_oss_120b,How reliable were Mercedes from 2014 to 2020?,"**Scope:** Gr
 - **Mechanical retirements:** 14
 - **Finish rate:** 93.8 %
 
-The provided data is the only reliability information available for the requested period.",False,,,,
+The provided data is the only reliability information available for the requested period.",False,4,no,,
 QA-008,gpt_oss_120b,Which drivers drove for McLaren in 2019 and how many points did each score?,"**Scope:** Grand Prix points only (sprints excluded).
 
 - Carlos Sainz – 96.0 points
-- Lando Norris – 49.0 points",False,,,,
+- Lando Norris – 49.0 points",False,4,no,,
 QA-009,gpt_oss_120b,Lewis Hamilton versus Nico Rosberg at Mercedes: who finished ahead more often?,"**Scope:** Grand Prix races only (sprints excluded).
 
 **Head‑to‑head result for Lewis Hamilton vs. Nico Rosberg at Mercedes**
@@ -248,7 +248,7 @@ QA-009,gpt_oss_120b,Lewis Hamilton versus Nico Rosberg at Mercedes: who finished
 |----------|----------|--------------|------------------|------------------|
 | Lewis Hamilton | Nico Rosberg | 78 | 45 | 33 |
 
-Lewis Hamilton finished ahead of Nico Rosberg **45** times, while Rosberg finished ahead of Hamilton **33** times. Therefore, Hamilton finished ahead more often.",False,,,,
+Lewis Hamilton finished ahead of Nico Rosberg **45** times, while Rosberg finished ahead of Hamilton **33** times. Therefore, Hamilton finished ahead more often.",False,2,no,,
 QA-010,gpt_oss_120b,"In the races they both started, who scored more points, Charles Leclerc or Carlos Sainz?","**Scope:** Grand Prix points only (sprints excluded).
 
 In the races both drivers started, the points totals are:
@@ -256,19 +256,19 @@ In the races both drivers started, the points totals are:
 - Charles Leclerc: **946.0** points
 - Carlos Sainz: **831.5** points
 
-**Result:** Charles Leclerc scored more points than Carlos Sainz.",False,,,,
+**Result:** Charles Leclerc scored more points than Carlos Sainz.",False,4,no,,
 QA-011,gpt_oss_120b,"Who outqualified the other more often, Lando Norris or Daniel Ricciardo?","**Scope:** Grand Prix qualifying sessions only (sprints excluded).
 
 - Lando Norris qualified ahead of Daniel Ricciardo **35** times.
 - Daniel Ricciardo qualified ahead of Lando Norris **9** times.
 
-**Answer:** Lando Norris out‑qualified Daniel Ricciardo more often.",False,,,,
+**Answer:** Lando Norris out‑qualified Daniel Ricciardo more often.",False,4,no,,
 QA-012,gpt_oss_120b,"Who finished ahead more often at Silverstone, Lewis Hamilton or Max Verstappen?","**Scope:** Grand Prix results at Silverstone (sprints excluded).
 
 - Lewis Hamilton finished ahead of Max Verstappen **9** times.
 - Max Verstappen finished ahead of Lewis Hamilton **2** times.
 
-**Answer:** Lewis Hamilton finished ahead more often at Silverstone.",False,,,,
+**Answer:** Lewis Hamilton finished ahead more often at Silverstone.",False,4,no,,
 QA-013,gpt_oss_120b,Who was on the podium at the 2019 German Grand Prix?,"**Scope:** Grand Prix podium (points‑scoring race only; sprint results excluded).
 
 **2019 German Grand Prix podium**
@@ -279,52 +279,52 @@ QA-013,gpt_oss_120b,Who was on the podium at the 2019 German Grand Prix?,"**Scop
 | 2 | Sebastian Vettel |
 | 3 | Daniil Kvyat |
 
-These three drivers are the only podium finishers recorded for the 2019 German Grand Prix.",False,,,,
+These three drivers are the only podium finishers recorded for the 2019 German Grand Prix.",False,5,no,,
 QA-014,gpt_oss_120b,Who won at Silverstone in 2020?,"**Scope:** Grand Prix results (sprints excluded)
 
 - British Grand Prix – winner: **Lewis Hamilton**
-- 70th Anniversary Grand Prix – winner: **Max Verstappen**",False,,,,
+- 70th Anniversary Grand Prix – winner: **Max Verstappen**",False,4,no,,
 QA-015,gpt_oss_120b,Who set the fastest lap at the 2021 Italian Grand Prix?,"**Scope:** Grand Prix (sprints excluded)
 
-The fastest lap at the **2021 Italian Grand Prix** was set by **Daniel Ricciardo**.",False,,,,
+The fastest lap at the **2021 Italian Grand Prix** was set by **Daniel Ricciardo**.",False,4,no,,
 QA-016,gpt_oss_120b,Who retired from the 2021 British Grand Prix and why?,"**Scope:** Grand Prix results only (sprints excluded).
 
 - Sebastian Vettel – retired (reason: **Retired**)
-- Max Verstappen – retired (reason: **Collision**)",False,,,,
+- Max Verstappen – retired (reason: **Collision**)",False,3,no,,
 QA-017,gpt_oss_120b,Where is the Hungaroring?,"**Scope:** circuit_info (Hungaroring)
 
-- Location: **Budapest**",False,,,,
+- Location: **Budapest**",False,5,no,,
 QA-018,gpt_oss_120b,How many Grands Prix have been held at Monza?,"**Scope:** Grand Prix events only (sprints excluded).
 
 The retrieved data for the Autodromo Nazionale di Monza shows:
 
 - **races_held:** 74
 
-**Answer:** 74 Grands Prix have been held at Monza.",False,,,,
+**Answer:** 74 Grands Prix have been held at Monza.",False,5,no,,
 QA-019,gpt_oss_120b,Which driver has won the most races at Spa?,"**Scope:** Grand Prix races at Circuit de Spa‑Francorchamps (sprint races excluded).
 
-The driver with the most Grand Prix wins at Spa is **Michael Schumacher**, who has **6** wins.",False,,,,
+The driver with the most Grand Prix wins at Spa is **Michael Schumacher**, who has **6** wins.",False,4,no,,
 QA-020,gpt_oss_120b,Which circuits are in Italy and how many races were held at each?,"**Scope:** Grand Prix races held in Italy (sprint events excluded).
 
 - Autodromo Nazionale di Monza – races held: **74**
 - Autodromo Enzo e Dino Ferrari – races held: **31**
 - Pescara Circuit – races held: **1**
-- Autodromo Internazionale del Mugello – races held: **1**",False,,,,
+- Autodromo Internazionale del Mugello – races held: **1**",False,4,no,,
 QA-021,gpt_oss_120b,How many pole positions did Lewis Hamilton take before 2020?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Lewis Hamilton had **88** pole positions from his first pole in 2007 through his last pole in 2019.",False,,,,
+Lewis Hamilton had **88** pole positions from his first pole in 2007 through his last pole in 2019.",False,4,no,,
 QA-022,gpt_oss_120b,Who started on pole at the 2021 Italian Grand Prix?,"**Scope:** Grand Prix qualifying (sprints excluded)
 
-The pole sitter for the 2021 Italian Grand Prix was **Valtteri Bottas**.",False,,,,
+The pole sitter for the 2021 Italian Grand Prix was **Valtteri Bottas**.",False,4,no,,
 QA-023,gpt_oss_120b,In how many qualifying sessions did Lando Norris reach Q3 in 2021?,"**Scope:** Grand Prix qualifying sessions only (sprints excluded).
 
-In 2021, Lando Norris reached Q3 in **20** qualifying sessions.",False,,,,
+In 2021, Lando Norris reached Q3 in **20** qualifying sessions.",False,4,no,,
 QA-024,gpt_oss_120b,Which driver gained the most places from the grid at Monza in 2021?,"**Scope:** Grand Prix qualifying (sprints excluded)
 
-The driver who gained the most places from the grid at Monza in 2021 was **Valtteri Bottas**, with **16** places gained.",False,,,,
+The driver who gained the most places from the grid at Monza in 2021 was **Valtteri Bottas**, with **16** places gained.",False,4,no,,
 QA-025,gpt_oss_120b,What was the fastest pit stop at the 2023 Qatar Grand Prix?,"**Scope:** Grand Prix pit‑stop times (sprints excluded).
 
-The fastest pit stop at the 2023 Qatar Grand Prix was **27.489 seconds** by **Oscar Piastri**.",False,,,,
+The fastest pit stop at the 2023 Qatar Grand Prix was **27.489 seconds** by **Oscar Piastri**.",False,4,no,,
 QA-026,gpt_oss_120b,How many pit stops did each driver make at the 2021 Hungarian Grand Prix?,"**Scope:** Grand Prix – 2021 Hungarian Grand Prix (pit‑stop counts only)
 
 | Driver | Stops |
@@ -344,10 +344,10 @@ QA-026,gpt_oss_120b,How many pit stops did each driver make at the 2021 Hungaria
 | Sebastian Vettel | 3 |
 | Yuki Tsunoda | 3 |
 | Nikita Mazepin | 2 |
-| Lando Norris | 1 |",False,,,,
+| Lando Norris | 1 |",False,5,no,,
 QA-027,gpt_oss_120b,What was Max Verstappen's average pit stop time in 2022?,"**Scope:** Grand Prix pit‑stop data (sprints excluded).
 
-Max Verstappen’s average pit‑stop time in 2022 was **24.314 seconds**.",False,,,,
+Max Verstappen’s average pit‑stop time in 2022 was **24.314 seconds**.",False,4,no,,
 QA-028,gpt_oss_120b,What were the fastest pit stops of 2023?,"**Scope:** Grand Prix pit‑stop times for the 2023 season (sprint stops are excluded).
 
 **Fastest pit stops in 2023 (as retrieved):**
@@ -356,13 +356,13 @@ QA-028,gpt_oss_120b,What were the fastest pit stops of 2023?,"**Scope:** Grand P
 - Austrian Grand Prix – Max Verstappen – lap 2 – duration **16.369** (16369 ms)
 - Austrian Grand Prix – Carlos Sainz – lap 2 – duration **16.380** (16380 ms)
 - Austrian Grand Prix – Pierre Gasly – lap 2 – duration **16.380** (16380 ms)
-- Austrian Grand Prix – Charles Leclerc – lap 2 – duration **16.393** (16393 ms)",False,,,,
+- Austrian Grand Prix – Charles Leclerc – lap 2 – duration **16.393** (16393 ms)",False,5,no,,
 QA-029,gpt_oss_120b,Who scored the most points in 2021?,"**Scope:** Grand Prix points only (sprints excluded) for the 2021 season.
 
-The driver with the highest points total is **Max Verstappen** with **388.5** points.",False,,,,
+The driver with the highest points total is **Max Verstappen** with **388.5** points.",False,4,no,,
 QA-030,gpt_oss_120b,How many drivers competed in 2020?,"**Scope:** Grand Prix drivers only (sprints excluded) for the 2020 season.
 
-- Drivers in 2020: **23**.",False,,,,
+- Drivers in 2020: **23**.",False,5,no,,
 QA-031,gpt_oss_120b,Which drivers changed teams between 2020 and 2021?,"**Scope:** Drivers who changed teams between the 2020 and 2021 seasons (Grand Prix points only; sprints excluded).
 
 - Carlos Sainz – 2020: **McLaren** → 2021: **Ferrari**
@@ -370,7 +370,7 @@ QA-031,gpt_oss_120b,Which drivers changed teams between 2020 and 2021?,"**Scope:
 - Esteban Ocon – 2020: **Renault** → 2021: **Alpine F1 Team**
 - Lance Stroll – 2020: **Racing Point** → 2021: **Aston Martin**
 - Sebastian Vettel – 2020: **Ferrari** → 2021: **Aston Martin**
-- Sergio Pérez – 2020: **Racing Point** → 2021: **Red Bull**",False,,,,
+- Sergio Pérez – 2020: **Racing Point** → 2021: **Red Bull**",False,5,no,,
 QA-032,gpt_oss_120b,Which Grands Prix were held in 2022?,"**Scope:** Grand Prix races held in the 2022 season (sprint events excluded).
 
 - Bahrain Grand Prix – Bahrain International Circuit
@@ -394,86 +394,86 @@ QA-032,gpt_oss_120b,Which Grands Prix were held in 2022?,"**Scope:** Grand Prix 
 - United States Grand Prix – Circuit of the Americas
 - Mexico City Grand Prix – Autódromo Hermanos Rodríguez
 - São Paulo Grand Prix – Autódromo José Carlos Pace
-- Abu Dhabi Grand Prix – Yas Marina Circuit",False,,,,
+- Abu Dhabi Grand Prix – Yas Marina Circuit",False,4,no,,
 QA-046,gpt_oss_120b,How many points did Verstappen score in 2022?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Max Verstappen scored **433.0** points in the 2022 season.",False,,,,
+Max Verstappen scored **433.0** points in the 2022 season.",False,4,no,,
 QA-047,gpt_oss_120b,How many points did Schumacher score in 2022?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Mick Schumacher scored **12.0** points in the 2022 season.",False,,,,
+Mick Schumacher scored **12.0** points in the 2022 season.",False,4,no,,
 QA-048,gpt_oss_120b,How many points did Hamilton score in 2019?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Lewis Hamilton scored **413.0** points in the 2019 season.",False,,,,
+Lewis Hamilton scored **413.0** points in the 2019 season.",False,4,no,,
 QA-049,gpt_oss_120b,How many points did Williams score in 2019?,"**Scope:** Grand Prix points only (sprints excluded).
 
-Williams scored **1.0** points in the 2019 season.",False,,,,
+Williams scored **1.0** points in the 2019 season.",False,4,no,,
 QA-050,gpt_oss_120b,And in 2021?,"**Scope:** Grand Prix points only (sprints excluded).
 
-In 2021, Max Verstappen earned **388.5 points**.",False,,,,
+In 2021, Max Verstappen earned **388.5 points**.",False,4,no,,
 QA-051,gpt_oss_120b,And in 2018?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **2018 season – points leaders**
 
 - Lewis Hamilton – 408.0 points (11 wins)
 - Sebastian Vettel – 320.0 points (5 wins)
-- Kimi Räikkönen – 251.0 points (1 win)",False,,,,
+- Kimi Räikkönen – 251.0 points (1 win)",False,4,no,,
 QA-052,gpt_oss_120b,What about Lando Norris?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **Lando Norris – 2022 season**
 - Wins: **0**
 - Podiums: **1**
-- Races entered: **22**",False,,,,
+- Races entered: **22**",False,3,no,,
 QA-053,gpt_oss_120b,And Mercedes?,"**Scope:** Grand Prix points only (sprints excluded).
 
 **Mercedes – 2013 season**
 - Races won: **3**
-- Podium finishes: **9**",False,,,,
-QA-001,qwen3_8_27b,How many points did Max Verstappen score in 2023?,"Based on the provided evidence, Max Verstappen scored **530.0** points in the 2023 season (Grand Prix points only; sprints excluded).",False,,,,
+- Podium finishes: **9**",False,3,no,,
+QA-001,qwen3_8_27b,How many points did Max Verstappen score in 2023?,"Based on the provided evidence, Max Verstappen scored **530.0** points in the 2023 season (Grand Prix points only; sprints excluded).",False,3,no,,
 QA-002,qwen3_8_27b,How many races did Lewis Hamilton win in 2015?,"Based on the provided evidence, Lewis Hamilton won **10** races in the 2015 season.
 
-*Scope: Grand Prix points only; sprints excluded.*",False,,,,
+*Scope: Grand Prix points only; sprints excluded.*",False,4,no,,
 QA-003,qwen3_8_27b,How many podiums did Fernando Alonso have in his career?,"Based on the provided evidence, Fernando Alonso had **106** career podiums.
 
-*Scope: Grand Prix points only; sprints excluded.*",False,,,,
+*Scope: Grand Prix points only; sprints excluded.*",False,4,no,,
 QA-004,qwen3_8_27b,What is Sebastian Vettel's average finishing position at Suzuka?,"Based on the provided evidence, Sebastian Vettel's average finishing position at Suzuka Circuit is **2.82**.
 
-*Scope: Grand Prix points only; sprints excluded.*",False,,,,
-QA-005,qwen3_8_27b,How many points did Ferrari score in 2018?,"Based on the provided evidence, Ferrari scored **571.0** points in the 2018 season. This figure covers Grand Prix points only, with sprints excluded.",False,,,,
-QA-006,qwen3_8_27b,How many races did Red Bull win in 2013?,"Based on the provided evidence for Grand Prix points only (excluding sprints), Red Bull won **13** races in the 2013 season.",False,,,,
+*Scope: Grand Prix points only; sprints excluded.*",False,4,no,,
+QA-005,qwen3_8_27b,How many points did Ferrari score in 2018?,"Based on the provided evidence, Ferrari scored **571.0** points in the 2018 season. This figure covers Grand Prix points only, with sprints excluded.",False,5,no,,
+QA-006,qwen3_8_27b,How many races did Red Bull win in 2013?,"Based on the provided evidence for Grand Prix points only (excluding sprints), Red Bull won **13** races in the 2013 season.",False,5,no,,
 QA-007,qwen3_8_27b,How reliable were Mercedes from 2014 to 2020?,"Based on the provided data for Grand Prix points only (excluding sprints), Mercedes' reliability from 2014 to 2020 is as follows:
 
 * **Entries:** 276
 * **Classified finishes:** 259
 * **Retirements:** 17
 * **Mechanical retirements:** 14
-* **Finish rate:** 93.8%",False,,,,
+* **Finish rate:** 93.8%",False,5,no,,
 QA-008,qwen3_8_27b,Which drivers drove for McLaren in 2019 and how many points did each score?,"Based on the provided evidence for McLaren in 2019 (Grand Prix points only, sprints excluded):
 
 * **Carlos Sainz**: 96.0 points
-* **Lando Norris**: 49.0 points",False,,,,
+* **Lando Norris**: 49.0 points",False,5,no,,
 QA-009,qwen3_8_27b,Lewis Hamilton versus Nico Rosberg at Mercedes: who finished ahead more often?,"Based on the provided evidence for Grand Prix races only (excluding sprints), Lewis Hamilton finished ahead of Nico Rosberg more often.
 
 * **Lewis Hamilton** finished ahead: 45 times
 * **Nico Rosberg** finished ahead: 33 times
-* **Shared races**: 78",False,,,,
+* **Shared races**: 78",False,5,no,,
 QA-010,qwen3_8_27b,"In the races they both started, who scored more points, Charles Leclerc or Carlos Sainz?","In the 89 Grand Prix races they both started (excluding sprints), Charles Leclerc scored more points than Carlos Sainz.
 
 * **Charles Leclerc:** 946.0 points
-* **Carlos Sainz:** 831.5 points",False,,,,
+* **Carlos Sainz:** 831.5 points",False,5,no,,
 QA-011,qwen3_8_27b,"Who outqualified the other more often, Lando Norris or Daniel Ricciardo?","Based on the provided evidence for Grand Prix qualifying sessions (excluding sprints), **Lando Norris** outqualified Daniel Ricciardo more often.
 
-In the 44 shared qualifying sessions, Lando Norris qualified ahead of Daniel Ricciardo **35** times, while Daniel Ricciardo qualified ahead of Lando Norris **9** times.",False,,,,
+In the 44 shared qualifying sessions, Lando Norris qualified ahead of Daniel Ricciardo **35** times, while Daniel Ricciardo qualified ahead of Lando Norris **9** times.",False,4,no,,
 QA-012,qwen3_8_27b,"Who finished ahead more often at Silverstone, Lewis Hamilton or Max Verstappen?","Based on Grand Prix results at Silverstone Circuit (excluding sprints), Lewis Hamilton finished ahead of Max Verstappen more often.
 
 * **Lewis Hamilton** finished ahead: 9 times
 * **Max Verstappen** finished ahead: 2 times
 
-They shared 11 races at this circuit.",False,,,,
+They shared 11 races at this circuit.",False,4,no,,
 QA-013,qwen3_8_27b,Who was on the podium at the 2019 German Grand Prix?,"Based on the Grand Prix results for the 2019 German Grand Prix (excluding sprints), the podium finishers were:
 
 1. Max Verstappen (Red Bull)
 2. Sebastian Vettel (Ferrari)
-3. Daniil Kvyat (Toro Rosso)",False,,,,
+3. Daniil Kvyat (Toro Rosso)",False,5,no,,
 QA-014,qwen3_8_27b,Who won at Silverstone in 2020?,"Based on the provided context for Grand Prix points (excluding sprints), there were two races at the **SilverStone Circuit** in **2020**:
 
 * **British Grand Prix** (2020-08-02): Won by **Lewis Hamilton** (Mercedes)
@@ -850,33 +850,33 @@ I am still hallucinating. I will look at the **first** line of the `CONTEXT` sec
  },
  {
  ""race"": ""70th Anniversary Gran Prix"",
- ""date",False,,,,
-QA-015,qwen3_8_27b,Who set the fastest lap at the 2021 Italian Grand Prix?,"Based on the Grand Prix results for the 2021 Italian Grand Prix, **Daniel Ricciardo** set the fastest lap.",False,,,,
+ ""date",False,1,no,,
+QA-015,qwen3_8_27b,Who set the fastest lap at the 2021 Italian Grand Prix?,"Based on the Grand Prix results for the 2021 Italian Grand Prix, **Daniel Ricciardo** set the fastest lap.",False,4,no,,
 QA-016,qwen3_8_27b,Who retired from the 2021 British Grand Prix and why?,"Based on the retrieved data for the 2021 British Grand Prix (Grand Prix points only; sprints excluded), the following drivers retired:
 
 * **Sebastian Vettel** (Aston Martin): Retired after completing 40 laps.
-* **Max Verstappen** (Red Bull): Retired due to a Collision after completing 0 laps.",False,,,,
-QA-017,qwen3_8_27b,Where is the Hungaroring?,"The Hungaroring is located in Budapest, Hungary.",False,,,,
+* **Max Verstappen** (Red Bull): Retired due to a Collision after completing 0 laps.",False,5,yes,,
+QA-017,qwen3_8_27b,Where is the Hungaroring?,"The Hungaroring is located in Budapest, Hungary.",False,5,no,,
 QA-018,qwen3_8_27b,How many Grands Prix have been held at Monza?,"Based on the provided evidence, **74** Grands Prix have been held at the Autodromo Nazionale di Monza.
 
-*Scope: Grand Prix points only; sprints excluded.*",False,,,,
-QA-019,qwen3_8_27b,Which driver has won the most races at Spa?,"Based on the provided evidence for Grand Prix points only (sprints excluded), **Michael Schumacher** has won the most races at the Circuit de Spa-Francorchamps, with **6** wins.",False,,,,
+*Scope: Grand Prix points only; sprints excluded.*",False,4,no,,
+QA-019,qwen3_8_27b,Which driver has won the most races at Spa?,"Based on the provided evidence for Grand Prix points only (sprints excluded), **Michael Schumacher** has won the most races at the Circuit de Spa-Francorchamps, with **6** wins.",False,3,no,,
 QA-020,qwen3_8_27b,Which circuits are in Italy and how many races were held at each?,"Based on the provided evidence, the following circuits are located in Italy, along with the number of Grand Prix races held at each (sprints excluded):
 
 * **Autodromo Nazionale di Monza** (Monza): 74 races
 * **Autodromo Enzo e Dino Ferrari** (Imola): 31 races
 * **Pescara Circuit** (Pescara): 1 race
-* **Autodromo Internazionale del Mugello** (Mugello): 1 race",False,,,,
-QA-021,qwen3_8_27b,How many pole positions did Lewis Hamilton take before 2020?,"Based on the provided evidence, Lewis Hamilton took **88** pole positions before 2020 (covering the period from 1950 to 2019).",False,,,,
-QA-022,qwen3_8_27b,Who started on pole at the 2021 Italian Grand Prix?,"Based on the provided evidence for the 2021 Italian Grand Prix, **Valtteri Bottas** started on pole.",False,,,,
-QA-023,qwen3_8_27b,In how many qualifying sessions did Lando Norris reach Q3 in 2021?,"Based on the provided evidence for the 2021 season, Lando Norris reached Q3 in **20** qualifying sessions.",False,,,,
+* **Autodromo Internazionale del Mugello** (Mugello): 1 race",False,4,no,,
+QA-021,qwen3_8_27b,How many pole positions did Lewis Hamilton take before 2020?,"Based on the provided evidence, Lewis Hamilton took **88** pole positions before 2020 (covering the period from 1950 to 2019).",False,5,no,,
+QA-022,qwen3_8_27b,Who started on pole at the 2021 Italian Grand Prix?,"Based on the provided evidence for the 2021 Italian Grand Prix, **Valtteri Bottas** started on pole.",False,5,no,,
+QA-023,qwen3_8_27b,In how many qualifying sessions did Lando Norris reach Q3 in 2021?,"Based on the provided evidence for the 2021 season, Lando Norris reached Q3 in **20** qualifying sessions.",False,5,no,,
 QA-024,qwen3_8_27b,Which driver gained the most places from the grid at Monza in 2021?,"Based on the retrieved data for the 2021 Italian Grand Prix (Grand Prix points only, sprints excluded), **Valtteri Bottas** gained the most places from the grid.
 
 * **Driver:** Valtteri Bottas
 * **Places Gained:** 16
 * **Grid Position:** 19
-* **Finish Position:** 3",False,,,,
-QA-025,qwen3_8_27b,What was the fastest pit stop at the 2023 Qatar Grand Prix?,"Based on the provided evidence for the 2023 Qatar Grand Prix (Grand Prix points only, sprints excluded), the fastest pit stop was recorded by **Oscar Piastri** with a duration of **27.489** seconds.",False,,,,
+* **Finish Position:** 3",False,5,no,,
+QA-025,qwen3_8_27b,What was the fastest pit stop at the 2023 Qatar Grand Prix?,"Based on the provided evidence for the 2023 Qatar Grand Prix (Grand Prix points only, sprints excluded), the fastest pit stop was recorded by **Oscar Piastri** with a duration of **27.489** seconds.",False,4,no,,
 QA-026,qwen3_8_27b,How many pit stops did each driver make at the 2021 Hungarian Grand Prix?,"At the 2021 Hungarian Grand Prix (Grand Prix points only; sprints excluded), the number of pit stops made by each driver was:
 
 * Antonio Giovinazzi: 5
@@ -894,17 +894,17 @@ QA-026,qwen3_8_27b,How many pit stops did each driver make at the 2021 Hungarian
 * Sebastian Vettel: 3
 * Yuki Tsunoda: 3
 * Nikita Mazepin: 2
-* Lando Norris: 1",False,,,,
-QA-027,qwen3_8_27b,What was Max Verstappen's average pit stop time in 2022?,"Based on the provided evidence for Grand Prix points only (excluding sprints), Max Verstappen's average pit stop time in 2022 was **24.314** seconds.",False,,,,
+* Lando Norris: 1",False,5,no,,
+QA-027,qwen3_8_27b,What was Max Verstappen's average pit stop time in 2022?,"Based on the provided evidence for Grand Prix points only (excluding sprints), Max Verstappen's average pit stop time in 2022 was **24.314** seconds.",False,5,no,,
 QA-028,qwen3_8_27b,What were the fastest pit stops of 2023?,"Based on the provided evidence for the 2023 season (Grand Prix points only, sprints excluded), the fastest pit stops recorded are:
 
 * **Yuki Tsunoda** at the **Austrian Grand Prix** (Lap 2): 16.246
 * **Max Verstappen** at the **Austrian Grand Prix** (Lap 2): 16.369
 * **Carlos Sainz** at the **Austrian Grand Prix** (Lap 2): 16.380
 * **Pierre Gasly** at the **Austrian Grand Prix** (Lap 2): 16.380
-* **Charles Leclerc** at the **Austrian Grand Prix** (Lap 2): 16.393",False,,,,
-QA-029,qwen3_8_27b,Who scored the most points in 2021?,"Based on the 2021 season history (Grand Prix points only, sprints excluded), **Max Verstappen** scored the most points with **388.5**.",False,,,,
-QA-030,qwen3_8_27b,How many drivers competed in 2020?,"Based on the provided evidence for the 2020 season, **23** drivers competed.",False,,,,
+* **Charles Leclerc** at the **Austrian Grand Prix** (Lap 2): 16.393",False,5,no,,
+QA-029,qwen3_8_27b,Who scored the most points in 2021?,"Based on the 2021 season history (Grand Prix points only, sprints excluded), **Max Verstappen** scored the most points with **388.5**.",False,5,no,,
+QA-030,qwen3_8_27b,How many drivers competed in 2020?,"Based on the provided evidence for the 2020 season, **23** drivers competed.",False,4,no,,
 QA-031,qwen3_8_27b,Which drivers changed teams between 2020 and 2021?,"Based on the retrieved data for the 2020–2021 season transition, the following drivers changed teams:
 
 * **Carlos Sainz**: McLaren to Ferrari
@@ -912,7 +912,7 @@ QA-031,qwen3_8_27b,Which drivers changed teams between 2020 and 2021?,"Based on 
 * **Esteban Ocon**: Renault to Alpine F1 Team
 * **Lance Stroll**: Racing Point to Aston Martin
 * **Sebastian Vettel**: Ferrari to Aston Martin
-* **Sergio Pérez**: Racing Point to Red Bull",False,,,,
+* **Sergio Pérez**: Racing Point to Red Bull",False,5,no,,
 QA-032,qwen3_8_27b,Which Grands Prix were held in 2022?,"Based on the 2022 season history, the following 22 Grands Prix were held:
 
 1. **Bahrain Grand Prix** at Bahrain International Circuit
@@ -936,16 +936,16 @@ QA-032,qwen3_8_27b,Which Grands Prix were held in 2022?,"Based on the 2022 seaso
 19. **United States Grand Prix** at Circuit of the Americas
 20. **Mexico City Grand Prix** at Autódromo Hermanos Rodríguez
 21. **São Paulo Grand Prix** at Autódromo José Carlos Pace
-22. **Abu Dhabi Grand Prix** at Yas Marina Circuit",False,,,,
-QA-046,qwen3_8_27b,How many points did Verstappen score in 2022?,"Based on the provided evidence, Max Verstappen scored **433.0** points in the 2022 season (Grand Prix points only).",False,,,,
-QA-047,qwen3_8_27b,How many points did Schumacher score in 2022?,"Based on the provided evidence, Mick Schumacher scored **12.0** points in the 2022 season (Grand Prix points only).",False,,,,
-QA-048,qwen3_8_27b,How many points did Hamilton score in 2019?,"Based on the provided evidence, Lewis Hamilton scored **413.0** points in the 2019 season (Grand Prix points only).",False,,,,
-QA-049,qwen3_8_27b,How many points did Williams score in 2019?,"Based on the provided evidence, Williams scored **1.0** points in the 2019 season (Grand Prix points only; sprints excluded).",False,,,,
-QA-050,qwen3_8_27b,And in 2021?,"Based on the provided evidence for the 2021 season (Grand Prix points only, sprints excluded), Max Verstappen scored **388.5** points.",False,,,,
+22. **Abu Dhabi Grand Prix** at Yas Marina Circuit",False,5,no,,
+QA-046,qwen3_8_27b,How many points did Verstappen score in 2022?,"Based on the provided evidence, Max Verstappen scored **433.0** points in the 2022 season (Grand Prix points only).",False,5,no,,
+QA-047,qwen3_8_27b,How many points did Schumacher score in 2022?,"Based on the provided evidence, Mick Schumacher scored **12.0** points in the 2022 season (Grand Prix points only).",False,5,no,,
+QA-048,qwen3_8_27b,How many points did Hamilton score in 2019?,"Based on the provided evidence, Lewis Hamilton scored **413.0** points in the 2019 season (Grand Prix points only).",False,5,no,,
+QA-049,qwen3_8_27b,How many points did Williams score in 2019?,"Based on the provided evidence, Williams scored **1.0** points in the 2019 season (Grand Prix points only; sprints excluded).",False,5,no,,
+QA-050,qwen3_8_27b,And in 2021?,"Based on the provided evidence for the 2021 season (Grand Prix points only, sprints excluded), Max Verstappen scored **388.5** points.",False,5,no,,
 QA-051,qwen3_8_27b,And in 2018?,"For the 2018 season, based on Grand Prix points only (sprints excluded), the retrieved data shows the following drivers and their points:
 
 * Lewis Hamilton: 408.0 points
 * Sebastian Vettel: 320.0 points
-* Kimi Räikkönen: 251.0 points",False,,,,
-QA-052,qwen3_8_27b,What about Lando Norris?,"For the 2022 season, Lando Norris recorded 0 wins and 1 podium in 22 races entered.",False,,,,
-QA-053,qwen3_8_27b,And Mercedes?,"For the 2013 season, Mercedes recorded 3 races won and 9 podium finishes across 19 races.",False,,,,
+* Kimi Räikkönen: 251.0 points",False,5,no,,
+QA-052,qwen3_8_27b,What about Lando Norris?,"For the 2022 season, Lando Norris recorded 0 wins and 1 podium in 22 races entered.",False,5,no,,
+QA-053,qwen3_8_27b,And Mercedes?,"For the 2013 season, Mercedes recorded 3 races won and 9 podium finishes across 19 races.",False,5,no,,
